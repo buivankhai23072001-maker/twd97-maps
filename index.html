@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TWD97 Maps" />
+  <meta name="theme-color" content="#1a56db" />
+  <title>TWD97 TM2 座標轉換工具 → Google My Maps</title>
+  <!-- SheetJS (xlsx) 主 CDN + 備援 CDN -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
+          onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';document.head.appendChild(s);"></script>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-hover: #1e429f;
+      --primary-soft: #ebf5ff;
+      --success: #057a55;
+      --success-hover: #046c4e;
+      --kml: #7e3af2;
+      --kml-hover: #6c2bd9;
+      --warn-bg: #fefce8;
+      --warn-border: #facc15;
+      --warn-text: #854d0e;
+      --danger: #dc2626;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --border: #d8e1ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f2964 0%, #1a56db 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-main {
+      flex: 1 1 360px;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 4px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-crs {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      color: #ffffff;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: #0f2964;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Input layout */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .input-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed #93b4f0;
+      background: #f8fbff;
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 176px;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dropzone-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    .dropzone-text {
+      font-size: 0.94rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .dropzone-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .file-info {
+      font-size: 0.84rem;
+      color: var(--success);
+      font-weight: 600;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: none;
+      max-width: 100%;
+      word-break: break-all;
+    }
+
+    /* Textarea */
+    .paste-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .paste-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .paste-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .paste-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    textarea#rawInput {
+      width: 100%;
+      min-height: 144px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--text);
+      background: #fcfdff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea#rawInput:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.12);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) {
+      background: var(--success-hover);
+    }
+
+    .btn-kml {
+      background: var(--kml);
+      color: #fff;
+    }
+    .btn-kml:hover:not(:disabled) {
+      background: var(--kml-hover);
+    }
+
+    .btn-ghost {
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    /* Column Presets */
+    .preset-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .preset-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+
+    .preset-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.12);
+    }
+
+    .crs-select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: #fff;
+      font-weight: 600;
+    }
+
+    /* Alert */
+    .alert {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .alert-danger {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    /* Action Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .stat-pill.good {
+      background: #ecfdf5;
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .stat-pill.skip {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      display: none;
+    }
+
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      width: 260px;
+      max-width: 100%;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .table-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Table */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      max-height: 460px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 680px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    tbody td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eef2f7;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    tbody tr:hover {
+      background: #eef6ff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Quick Single-Point Field Lookup */
+    .quick-card {
+      border: 1.5px solid #bfdbfe;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .step-badge-quick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .quick-msg-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-msg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-msg-input {
+      width: 100%;
+      min-height: 68px;
+      resize: vertical;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .quick-msg-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.14);
+    }
+
+    .quick-xy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .quick-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .quick-field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .quick-num-input {
+      width: 100%;
+      min-height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .quick-num-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.14);
+    }
+
+    .quick-detect-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .quick-detect-note.ok {
+      color: var(--success);
+      font-weight: 600;
+      display: block;
+    }
+
+    .quick-detect-note.warn {
+      color: #b45309;
+      font-weight: 600;
+      display: block;
+    }
+
+    .quick-result-box {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quick-result-box.visible {
+      display: flex;
+    }
+
+    .quick-coords-display {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quick-coord-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .quick-coord-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quick-coord-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #1e40af;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .quick-coord-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .btn-quick-lg {
+      min-height: 48px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .btn-gmaps {
+      background: #1a73e8;
+      color: #ffffff;
+    }
+    .btn-gmaps:hover {
+      background: #1557b0;
+    }
+
+    .btn-nav {
+      background: #059669;
+      color: #ffffff;
+    }
+    .btn-nav:hover {
+      background: #047857;
+    }
+
+    .btn-copy {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-copy:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .btn-copy.copied {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #6ee7b7;
+    }
+
+    /* Mini Maps button inside preview table */
+    .btn-map-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-map-mini:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-bottom: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .quick-actions {
+        grid-template-columns: 1fr;
+      }
+      .quick-coord-val {
+        font-size: 1.16rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+        overflow-x: hidden;
+      }
+      .header {
+        padding: 16px;
+      }
+      .header h1 {
+        font-size: 1.12rem;
+      }
+      .card {
+        padding: 14px;
+      }
+      .quick-xy-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .quick-msg-input,
+      .quick-num-input,
+      .search-input,
+      textarea#rawInput {
+        font-size: 16px;
+      }
+      .export-group {
+        width: 100%;
+      }
+      .export-group .btn {
+        flex: 1;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-main">
+        <h1 id="txtTitle">TWD97 TM2 座標轉換工具 → Google My Maps</h1>
+        <p id="txtSubtitle">高精度大地測量座標轉換工具（誤差 &lt; 1 mm），由 TWD97 TM2 (121°E) 轉換至 WGS84，並直接匯出 Excel (.xlsx) / KML (.kml)</p>
+      </div>
+      <div class="header-right">
+        <div id="badgeCrs" class="badge-crs">EPSG:3826 → EPSG:4326</div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="langZhBtn" data-lang="zh-TW">繁體中文</button>
+          <button type="button" class="lang-btn" id="langViBtn" data-lang="vi">Tiếng Việt</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Single-Point Field Lookup -->
+    <section class="card quick-card">
+      <div class="card-title">
+        <span class="step-badge-quick">⚡</span>
+        <span id="txtQuickTitle">單點快速定位 / 貼上座標訊息（工地手機速查）</span>
+      </div>
+
+      <div class="quick-msg-wrap">
+        <div class="quick-msg-header">
+          <label for="quickMsgInput" id="txtQuickMsgLabel" class="paste-label">直接貼上 LINE 座標訊息（自動辨識 Y 北距與 X 東距）：</label>
+          <div class="paste-actions">
+            <button type="button" class="btn btn-ghost" id="btnQuickPaste">📋 貼上</button>
+            <button type="button" class="btn btn-ghost" id="btnQuickSample">範例</button>
+            <button type="button" class="btn btn-ghost" id="btnQuickClear">清除</button>
+          </div>
+        </div>
+        <textarea id="quickMsgInput" class="quick-msg-input" spellcheck="false"
+          placeholder="例如貼上：MAW01AC-0.2 Y=2769941.038 X=271016.023 或 2769941.038, 271016.023"></textarea>
+      </div>
+
+      <div class="quick-xy-grid">
+        <div class="quick-field">
+          <label for="quickY" id="txtQuickYLabel">Y 座標（北距 / N，約 27xxxxx）</label>
+          <input type="text" id="quickY" class="quick-num-input" inputmode="decimal" autocomplete="off" placeholder="2769941.038" />
+        </div>
+        <div class="quick-field">
+          <label for="quickX" id="txtQuickXLabel">X 座標（東距 / E，約 2xxxxx）</label>
+          <input type="text" id="quickX" class="quick-num-input" inputmode="decimal" autocomplete="off" placeholder="271016.023" />
+        </div>
+      </div>
+
+      <div id="quickDetectNote" class="quick-detect-note"></div>
+
+      <div id="quickResultBox" class="quick-result-box">
+        <div class="quick-coords-display">
+          <div class="quick-coord-pair">
+            <div class="quick-coord-item">
+              <span class="quick-coord-label">Latitude (WGS84)</span>
+              <span id="quickLatVal" class="quick-coord-val">—</span>
+            </div>
+            <div class="quick-coord-item">
+              <span class="quick-coord-label">Longitude (WGS84)</span>
+              <span id="quickLonVal" class="quick-coord-val">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <a id="btnQuickGmaps" class="btn btn-quick-lg btn-gmaps" href="#" target="_blank" rel="noopener noreferrer">
+            📍 開啟 Google 地圖
+          </a>
+          <a id="btnQuickNav" class="btn btn-quick-lg btn-nav" href="#" target="_blank" rel="noopener noreferrer">
+            🧭 導航前往
+          </a>
+          <button type="button" id="btnQuickCopy" class="btn btn-quick-lg btn-copy">
+            📋 複製經緯度
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1: Input -->
+    <section class="card">
+      <div class="card-title">
+        <span class="step-num">1</span>
+        <span id="txtStep1">匯入測量資料（.txt / .csv 或直接貼上文字）</span>
+      </div>
+
+      <div class="input-grid">
+        <!-- Dropzone -->
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="選擇測量檔案">
+          <div class="dropzone-icon">📂</div>
+          <div id="txtDropMain" class="dropzone-text">將檔案拖曳至此處，或點擊選擇檔案</div>
+          <div id="txtDropSub" class="dropzone-sub">支援 .txt、.csv 格式（以逗號、Tab 或空白分隔）</div>
+          <button type="button" class="btn btn-primary" id="btnPickFile">選擇測量檔案 (.txt / .csv)</button>
+          <div id="fileInfo" class="file-info"></div>
+          <input type="file" id="fileInput" accept=".txt,.csv,.xyz,.dat,text/plain,text/csv" hidden />
+        </div>
+
+        <!-- Quick paste -->
+        <div class="paste-box">
+          <div class="paste-header">
+            <label for="rawInput" id="txtPasteLabel" class="paste-label">或於下方直接貼上文字資料：</label>
+            <div class="paste-actions">
+              <button type="button" class="btn btn-ghost" id="btnSample">載入範例資料</button>
+              <button type="button" class="btn btn-ghost" id="btnClear">清除資料</button>
+            </div>
+          </div>
+          <textarea id="rawInput" spellcheck="false"
+            placeholder="範例（點名, Y 北距/N, X 東距/E, Z 高程）：&#10;MAW01AC-0.2,2769941.038,271016.023,57.264,&#10;MAW02AC-0.2,2769879.553,271050.898,57.514,"></textarea>
+        </div>
+      </div>
+
+      <!-- Column structure selector -->
+      <div class="preset-section">
+        <div class="preset-label">
+          <span id="txtPresetLabel">快速選擇欄位格式：</span>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-weight:500;">
+            <span id="txtCrsLabel">來源座標系統：</span>
+            <select id="crsSelect" class="crs-select">
+              <option value="3826" id="opt3826" selected>TWD97 TM2 121°E (EPSG:3826 - 台灣本島)</option>
+              <option value="3825" id="opt3825">TWD97 TM2 119°E (EPSG:3825 - 澎湖地區)</option>
+            </select>
+          </label>
+        </div>
+        <div class="preset-group" id="presetGroup">
+          <button type="button" class="preset-btn active" data-preset="NYXZ">點名, Y (北距/N), X (東距/E), Z (高程)</button>
+          <button type="button" class="preset-btn" data-preset="NXYZ">點名, X (東距/E), Y (北距/N), Z (高程)</button>
+          <button type="button" class="preset-btn" data-preset="INYXZ">序號, 點名, Y (北距/N), X (東距/E), Z (高程)</button>
+          <button type="button" class="preset-btn" data-preset="NYX">點名, Y (北距/N), X (東距/E)</button>
+          <button type="button" class="preset-btn" data-preset="NXY">點名, X (東距/E), Y (北距/N)</button>
+        </div>
+
+        <div id="swapAlert" class="alert alert-warn">
+          <span id="swapAlertMsg">警告：Y（北距/N）與 X（東距/E）數值似乎與台灣地區相反（Y 通常介於 2,400,000～2,850,000，X 介於 100,000～400,000）。</span>
+          <button type="button" class="btn btn-primary" id="btnAutoSwap" style="padding:6px 12px;font-size:0.82rem;">快速互換 X ↔ Y</button>
+        </div>
+
+        <div id="errorAlert" class="alert alert-danger">
+          <span id="errorAlertMsg"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Preview & Export -->
+    <section class="card">
+      <div class="card-title">
+        <span class="step-num">2</span>
+        <span id="txtStep2">預覽轉換結果 &amp; 匯出 Google My Maps 檔案</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="stats">
+          <div class="stat-pill good" id="statValid">已讀取總點數：0</div>
+          <div class="stat-pill skip" id="statSkipped">已略過：0 列</div>
+        </div>
+        <div class="export-group">
+          <button type="button" class="btn btn-success" id="btnExportXlsx" disabled>
+            📊 下載 Excel 檔案 (.xlsx) 供 Google My Maps 使用
+          </button>
+          <button type="button" class="btn btn-kml" id="btnExportKml" disabled>
+            📍 下載 KML 檔案 (.kml) 供 Google My Maps 使用
+          </button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="依點名 (Name) 快速搜尋..." />
+        <div id="txtTableHint" class="table-hint">Excel 匯出將完整保留 Lat/Lon 小數位（通用格式 General），並以小數點後 3 位（0.000）格式化 Y、X、Z。</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:52px;">#</th>
+              <th>Name</th>
+              <th style="width:86px;text-align:center;" id="thMaps">Maps</th>
+              <th class="num">Latitude</th>
+              <th class="num">Longitude</th>
+              <th class="num">Y</th>
+              <th class="num">X</th>
+              <th class="num">Z</th>
+            </tr>
+          </thead>
+          <tbody id="previewBody">
+            <tr>
+              <td colspan="8" class="empty-state">
+                尚未匯入資料。請選擇測量檔案 (.txt / .csv) 或直接於上方貼上文字資料。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="txtFooter" class="footer-note">
+      轉換演算法：Krüger / Karney 橫麥卡托反算（GRS80，k₀ = 0.9999，橫坐標偏移 FE = 250000 m）— 與 PROJ / pyproj EPSG:3826 → EPSG:4326 一致。全程於瀏覽器本機端運算，不需上傳資料。
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+       * 0. 多語系設定（預設：繁體中文 zh-TW，可即時切換 Tiếng Việt）
+       * ===================================================================== */
+      const I18N = {
+        "zh-TW": {
+          htmlLang: "zh-Hant",
+          locale: "zh-TW",
+          pageTitle: "TWD97 TM2 座標轉換工具 → Google My Maps",
+          title: "TWD97 TM2 座標轉換工具 → Google My Maps",
+          subtitle: "高精度大地測量座標轉換工具（誤差 < 1 mm），由 TWD97 TM2 (121°E) 轉換至 WGS84，並直接匯出 Excel (.xlsx) / KML (.kml)",
+          step1: "匯入測量資料（.txt / .csv 或直接貼上文字）",
+          dropAria: "選擇測量檔案",
+          dropMain: "將檔案拖曳至此處，或點擊選擇檔案",
+          dropSub: "支援 .txt、.csv 格式（以逗號、Tab 或空白分隔）",
+          btnPickFile: "選擇測量檔案 (.txt / .csv)",
+          pasteLabel: "或於下方直接貼上文字資料：",
+          btnSample: "載入範例資料",
+          btnClear: "清除資料",
+          rawPlaceholder: "範例（點名, Y 北距/N, X 東距/E, Z 高程）：\nMAW01AC-0.2,2769941.038,271016.023,57.264,\nMAW02AC-0.2,2769879.553,271050.898,57.514,",
+          presetLabel: "快速選擇欄位格式：",
+          crsLabel: "來源座標系統：",
+          opt3826: "TWD97 TM2 121°E (EPSG:3826 - 台灣本島)",
+          opt3825: "TWD97 TM2 119°E (EPSG:3825 - 澎湖地區)",
+          presets: {
+            NYXZ: "點名, Y (北距/N), X (東距/E), Z (高程)",
+            NXYZ: "點名, X (東距/E), Y (北距/N), Z (高程)",
+            INYXZ: "序號, 點名, Y (北距/N), X (東距/E), Z (高程)",
+            NYX: "點名, Y (北距/N), X (東距/E)",
+            NXY: "點名, X (東距/E), Y (北距/N)"
+          },
+          swapAlertMsg: "警告：Y（北距/N）與 X（東距/E）數值似乎與台灣地區相反（Y 通常介於 2,400,000～2,850,000，X 介於 100,000～400,000）。",
+          btnAutoSwap: "快速互換 X ↔ Y",
+          step2: "預覽轉換結果 & 匯出 Google My Maps 檔案",
+          statValid: n => `已讀取總點數：${n}`,
+          statSkipped: n => `已略過：${n} 列（標題／無效資料）`,
+          btnExportXlsx: "📊 下載 Excel 檔案 (.xlsx) 供 Google My Maps 使用",
+          btnExportKml: "📍 下載 KML 檔案 (.kml) 供 Google My Maps 使用",
+          searchPlaceholder: "依點名 (Name) 快速搜尋...",
+          tableHint: "Excel 匯出將完整保留 Lat/Lon 小數位（通用格式 General），並以小數點後 3 位（0.000）格式化 Y、X、Z。",
+          emptyNoData: "尚未匯入資料。請選擇測量檔案 (.txt / .csv) 或直接於上方貼上文字資料。",
+          emptyNoMatch: "找不到符合搜尋關鍵字的點位。",
+          limitNote: (shown, filtered, total) => `目前預覽前 ${shown} / ${filtered} 點。下載的 Excel / KML 檔案將完整匯出全部 ${total} 點。`,
+          fileLoaded: (name, kb) => `已載入：${name} (${kb} KB)`,
+          sampleLoaded: "目前使用 TWD97 TM2 (121°E) 範例資料",
+          errNoXlsx: "無法從網路載入 SheetJS (xlsx) 套件。請檢查網路連線後重新整理頁面，或改用「下載 KML 檔案」（支援離線使用）。",
+          errReadFile: "無法讀取檔案，請確認檔案為 .txt 或 .csv 純文字格式後重試。",
+          kmlLabels: { name: "點名", y: "Y (北距/N)", x: "X (東距/E)", z: "高程 Z" },
+          footer: "轉換演算法：Krüger / Karney 橫麥卡托反算（GRS80，k₀ = 0.9999，橫坐標偏移 FE = 250000 m）— 與 PROJ / pyproj EPSG:3826 → EPSG:4326 一致。全程於瀏覽器本機端運算，不需上傳資料。",
+          quickTitle: "單點快速定位 / 貼上座標訊息（工地手機速查）",
+          quickMsgLabel: "直接貼上 LINE 座標訊息（自動辨識 Y 北距與 X 東距）：",
+          quickMsgPlaceholder: "例如貼上：MAW01AC-0.2 Y=2769941.038 X=271016.023 或 2769941.038, 271016.023",
+          btnQuickPaste: "📋 貼上",
+          btnQuickSample: "範例",
+          btnQuickClear: "清除",
+          quickYLabel: "Y 座標（北距 / N，約 27xxxxx）",
+          quickXLabel: "X 座標（東距 / E，約 2xxxxx）",
+          btnQuickGmaps: "📍 開啟 Google 地圖",
+          btnQuickNav: "🧭 導航前往",
+          btnQuickCopy: "📋 複製經緯度",
+          btnQuickCopied: "✓ 已複製經緯度！",
+          quickDetectOk: (y, x) => `✓ 已自動辨識：Y = ${y}、X = ${x}`,
+          quickDetectFail: "尚未從文字中偵測到完整的台灣 TWD97 座標（Y 約 2300000～2950000，X 約 50000～450000），您也可直接輸入下方 Y、X 欄位。",
+          quickSwapHint: "⚠ 偵測到 Y 與 X 數值可能輸入相反，請確認 Y 為北距（約 27xxxxx）、X 為東距（約 2xxxxx）。",
+          quickPasteDenied: "瀏覽器限制自動讀取剪貼簿，請長按輸入框手動選擇「貼上」。",
+          rowMapBtn: "📍 Maps",
+          rowMapTitle: "在 Google 地圖開啟此點位"
+        },
+        "vi": {
+          htmlLang: "vi",
+          locale: "vi-VN",
+          pageTitle: "Chuyển đổi tọa độ TWD97 TM2 (121°E) sang Google My Maps",
+          title: "Chuyển đổi tọa độ TWD97 TM2 → Google My Maps",
+          subtitle: "Công cụ chuyển đổi trắc địa độ chính xác cao (< 1 mm) từ TWD97 TM2 (121°E) sang WGS84 và xuất trực tiếp Excel (.xlsx) / KML (.kml)",
+          step1: "Nhập dữ liệu đo đạc (.txt / .csv hoặc dán trực tiếp)",
+          dropAria: "Chọn file đo đạc",
+          dropMain: "Kéo thả file vào đây hoặc bấm để chọn",
+          dropSub: "Hỗ trợ định dạng .txt, .csv (ngăn cách bằng dấu phẩy, Tab hoặc khoảng trắng)",
+          btnPickFile: "Chọn file đo đạc (.txt / .csv)",
+          pasteLabel: "Hoặc dán nhanh dữ liệu text vào ô bên dưới:",
+          btnSample: "Dữ liệu mẫu",
+          btnClear: "Xóa dữ liệu",
+          rawPlaceholder: "Ví dụ (Tên điểm, Y Bắc, X Đông, Cao độ Z):\nMAW01AC-0.2,2769941.038,271016.023,57.264,\nMAW02AC-0.2,2769879.553,271050.898,57.514,",
+          presetLabel: "Chọn nhanh cấu trúc cột đầu vào:",
+          crsLabel: "Hệ tọa độ nguồn:",
+          opt3826: "TWD97 TM2 121°E (EPSG:3826 - Đài Loan)",
+          opt3825: "TWD97 TM2 119°E (EPSG:3825 - Bành Hồ)",
+          presets: {
+            NYXZ: "Tên điểm, Y (Bắc), X (Đông), Z",
+            NXYZ: "Tên điểm, X (Đông), Y (Bắc), Z",
+            INYXZ: "STT, Tên điểm, Y (Bắc), X (Đông), Z",
+            NYX: "Tên điểm, Y (Bắc), X (Đông)",
+            NXY: "Tên điểm, X (Đông), Y (Bắc)"
+          },
+          swapAlertMsg: "Cảnh báo: Giá trị Y (Bắc) và X (Đông) có vẻ đang bị đảo ngược so với khu vực Đài Loan (Y thường khoảng 2.400.000–2.850.000, X khoảng 100.000–400.000).",
+          btnAutoSwap: "Đảo nhanh X ↔ Y",
+          step2: "Xem trước kết quả & Xuất file cho Google My Maps",
+          statValid: n => `Tổng số điểm đã đọc: ${n}`,
+          statSkipped: n => `Bỏ qua: ${n} dòng (tiêu đề/không hợp lệ)`,
+          btnExportXlsx: "📊 Tải file Excel (.xlsx) cho Google My Maps",
+          btnExportKml: "📍 Tải file KML (.kml) cho Google My Maps",
+          searchPlaceholder: "Tìm nhanh theo Tên điểm (Name)...",
+          tableHint: "Excel xuất đủ chữ số lẻ (General) cho Lat/Lon và 3 chữ số thập phân (0.000) cho Y, X, Z.",
+          emptyNoData: "Chưa có dữ liệu. Hãy chọn file đo đạc (.txt / .csv) hoặc dán dữ liệu vào ô phía trên.",
+          emptyNoMatch: "Không tìm thấy điểm nào khớp với từ khóa tìm kiếm.",
+          limitNote: (shown, filtered, total) => `Đang hiển thị ${shown} / ${filtered} điểm. File Excel / KML khi tải xuống vẫn xuất đầy đủ toàn bộ ${total} điểm.`,
+          fileLoaded: (name, kb) => `Đã nạp: ${name} (${kb} KB)`,
+          sampleLoaded: "Đang dùng dữ liệu mẫu TWD97 TM2 (121°E)",
+          errNoXlsx: "Không tải được thư viện SheetJS (xlsx) từ Internet. Vui lòng kiểm tra kết nối mạng rồi tải lại trang, hoặc dùng nút tải file KML (hoạt động không cần mạng).",
+          errReadFile: "Không thể đọc file. Vui lòng thử lại với file định dạng .txt hoặc .csv.",
+          kmlLabels: { name: "Tên điểm", y: "Y (Bắc)", x: "X (Đông)", z: "Cao độ Z" },
+          footer: "Công thức chuyển đổi: Krüger / Karney Transverse Mercator nghịch (GRS80, k₀ = 0.9999, FE = 250000 m) — tương đương PROJ / pyproj EPSG:3826 → EPSG:4326. Xử lý 100% cục bộ trên trình duyệt.",
+          quickTitle: "Tra cứu nhanh 1 điểm / Dán tin nhắn tọa độ (Dùng nhanh trên điện thoại)",
+          quickMsgLabel: "Dán thẳng tin nhắn tọa độ từ LINE (tự động nhận diện Y Bắc & X Đông):",
+          quickMsgPlaceholder: "Ví dụ dán: MAW01AC-0.2 Y=2769941.038 X=271016.023 hoặc 2769941.038, 271016.023",
+          btnQuickPaste: "📋 Dán",
+          btnQuickSample: "Mẫu",
+          btnQuickClear: "Xóa",
+          quickYLabel: "Tọa độ Y (Bắc / N, ~27xxxxx)",
+          quickXLabel: "Tọa độ X (Đông / E, ~2xxxxx)",
+          btnQuickGmaps: "📍 Mở trên Google Maps",
+          btnQuickNav: "🧭 Dẫn đường tới điểm",
+          btnQuickCopy: "📋 Sao chép tọa độ",
+          btnQuickCopied: "✓ Đã sao chép!",
+          quickDetectOk: (y, x) => `✓ Đã tự động nhận diện: Y = ${y}, X = ${x}`,
+          quickDetectFail: "Chưa tìm thấy đủ cặp tọa độ TWD97 Đài Loan (Y ~2300000–2950000, X ~50000–450000) trong tin nhắn. Bạn cũng có thể nhập trực tiếp vào 2 ô Y, X bên dưới.",
+          quickSwapHint: "⚠ Giá trị Y và X có vẻ đang nhập ngược. Hãy kiểm tra lại: Y là Bắc (~27xxxxx), X là Đông (~2xxxxx).",
+          quickPasteDenied: "Trình duyệt chặn tự động dán từ bộ nhớ tạm. Hãy chạm giữ vào ô nhập và chọn \"Dán\".",
+          rowMapBtn: "📍 Maps",
+          rowMapTitle: "Mở điểm này trên Google Maps"
+        }
+      };
+
+      let currentLang = "zh-TW";
+      let fileInfoState = null; // null | { type: "file", name, kb } | { type: "sample" }
+      let lastErrorKey = null;  // null | "errNoXlsx" | "errReadFile"
+
+      function t() {
+        return I18N[currentLang];
+      }
+
+      /* =====================================================================
+       * 1. 高精度大地測量公式：TWD97 TM2 -> WGS84 (EPSG:4326)
+       *    採用 Krüger 6 階反算級數（等同 PROJ etmerc / Karney）
+       *    於 GRS80 橢球體。誤差 < 0.001 mm（相較 pyproj EPSG:3826->4326）。
+       * ===================================================================== */
+      const GRS80 = (function initGRS80() {
+        const a = 6378137.0;
+        const f = 1.0 / 298.257222101;
+        const n = f / (2.0 - f);
+        const n2 = n * n;
+        const n3 = n2 * n;
+        const n4 = n3 * n;
+        const n5 = n4 * n;
+        const n6 = n5 * n;
+
+        const A = (a / (1.0 + n)) * (1.0 + n2 / 4.0 + n4 / 64.0 + n6 / 256.0);
+
+        const beta1 = (1 / 2) * n - (2 / 3) * n2 + (37 / 96) * n3 - (1 / 360) * n4 - (81 / 512) * n5 + (96199 / 604800) * n6;
+        const beta2 = (1 / 48) * n2 + (1 / 15) * n3 - (437 / 1440) * n4 + (46 / 105) * n5 - (1118711 / 3870720) * n6;
+        const beta3 = (17 / 480) * n3 - (37 / 840) * n4 - (209 / 4480) * n5 + (5569 / 90720) * n6;
+        const beta4 = (4397 / 161280) * n4 - (11 / 504) * n5 - (830251 / 7257600) * n6;
+        const beta5 = (4583 / 161280) * n5 - (108847 / 3991680) * n6;
+        const beta6 = (20648693 / 638668800) * n6;
+
+        const delta1 = 2 * n - (2 / 3) * n2 - 2 * n3 + (116 / 45) * n4 + (26 / 45) * n5 - (2854 / 675) * n6;
+        const delta2 = (7 / 3) * n2 - (8 / 5) * n3 - (227 / 45) * n4 + (2704 / 315) * n5 + (2323 / 945) * n6;
+        const delta3 = (56 / 15) * n3 - (136 / 35) * n4 - (1262 / 105) * n5 + (73814 / 2835) * n6;
+        const delta4 = (4279 / 630) * n4 - (332 / 35) * n5 - (399572 / 14175) * n6;
+        const delta5 = (4174 / 315) * n5 - (144838 / 6237) * n6;
+        const delta6 = (601676 / 22275) * n6;
+
+        return {
+          a, f, A,
+          beta: [0, beta1, beta2, beta3, beta4, beta5, beta6],
+          delta: [0, delta1, delta2, delta3, delta4, delta5, delta6]
+        };
+      })();
+
+      function twd97ToWgs84(xEast, yNorth, lon0Deg) {
+        const k0 = 0.9999;
+        const dx = 250000.0;
+        const dy = 0.0;
+        const lon0 = (lon0Deg * Math.PI) / 180.0;
+
+        const xi = (yNorth - dy) / (k0 * GRS80.A);
+        const eta = (xEast - dx) / (k0 * GRS80.A);
+
+        const b = GRS80.beta;
+        let xiPrime = xi;
+        let etaPrime = eta;
+
+        for (let j = 1; j <= 6; j++) {
+          const twoJ = 2 * j;
+          xiPrime -= b[j] * Math.sin(twoJ * xi) * Math.cosh(twoJ * eta);
+          etaPrime -= b[j] * Math.cos(twoJ * xi) * Math.sinh(twoJ * eta);
+        }
+
+        const chi = Math.asin(Math.sin(xiPrime) / Math.cosh(etaPrime));
+
+        const d = GRS80.delta;
+        let phi = chi;
+        for (let j = 1; j <= 6; j++) {
+          phi += d[j] * Math.sin(2 * j * chi);
+        }
+
+        const lam = lon0 + Math.atan2(Math.sinh(etaPrime), Math.cos(xiPrime));
+
+        const RAD2DEG = 180.0 / Math.PI;
+        return {
+          lat: phi * RAD2DEG,
+          lon: lam * RAD2DEG
+        };
+      }
+
+      /* =====================================================================
+       * 2. 狀態與 DOM 元素參照
+       * ===================================================================== */
+      let currentPreset = "NYXZ";
+      let currentFileBaseName = "toa_do";
+      let parsedPoints = [];
+      let skippedCount = 0;
+
+      const dropzone = document.getElementById("dropzone");
+      const btnPickFile = document.getElementById("btnPickFile");
+      const fileInput = document.getElementById("fileInput");
+      const fileInfo = document.getElementById("fileInfo");
+      const rawInput = document.getElementById("rawInput");
+      const btnSample = document.getElementById("btnSample");
+      const btnClear = document.getElementById("btnClear");
+      const presetGroup = document.getElementById("presetGroup");
+      const crsSelect = document.getElementById("crsSelect");
+      const badgeCrs = document.getElementById("badgeCrs");
+      const swapAlert = document.getElementById("swapAlert");
+      const swapAlertMsg = document.getElementById("swapAlertMsg");
+      const btnAutoSwap = document.getElementById("btnAutoSwap");
+      const errorAlert = document.getElementById("errorAlert");
+      const errorAlertMsg = document.getElementById("errorAlertMsg");
+      const statValid = document.getElementById("statValid");
+      const statSkipped = document.getElementById("statSkipped");
+      const btnExportXlsx = document.getElementById("btnExportXlsx");
+      const btnExportKml = document.getElementById("btnExportKml");
+      const searchInput = document.getElementById("searchInput");
+      const previewBody = document.getElementById("previewBody");
+      const langZhBtn = document.getElementById("langZhBtn");
+      const langViBtn = document.getElementById("langViBtn");
+
+      // Quick Single-Point Lookup DOM refs
+      const quickMsgInput = document.getElementById("quickMsgInput");
+      const btnQuickPaste = document.getElementById("btnQuickPaste");
+      const btnQuickSample = document.getElementById("btnQuickSample");
+      const btnQuickClear = document.getElementById("btnQuickClear");
+      const quickY = document.getElementById("quickY");
+      const quickX = document.getElementById("quickX");
+      const quickDetectNote = document.getElementById("quickDetectNote");
+      const quickResultBox = document.getElementById("quickResultBox");
+      const quickLatVal = document.getElementById("quickLatVal");
+      const quickLonVal = document.getElementById("quickLonVal");
+      const btnQuickGmaps = document.getElementById("btnQuickGmaps");
+      const btnQuickNav = document.getElementById("btnQuickNav");
+      const btnQuickCopy = document.getElementById("btnQuickCopy");
+
+      let quickLastResult = null; // null | { lat, lon, y, x }
+      let quickNoteState = null;  // null | { type: "ok", y, x } | { type: "fail" } | { type: "swap" } | { type: "pasteDenied" }
+      let copyResetTimer = null;
+
+      /* =====================================================================
+       * 3. 套用語言切換（不影響已匯入資料）
+       * ===================================================================== */
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = t();
+
+        document.documentElement.lang = dict.htmlLang;
+        document.title = dict.pageTitle;
+        document.getElementById("txtTitle").textContent = dict.title;
+        document.getElementById("txtSubtitle").textContent = dict.subtitle;
+        document.getElementById("txtStep1").textContent = dict.step1;
+        dropzone.setAttribute("aria-label", dict.dropAria);
+        document.getElementById("txtDropMain").textContent = dict.dropMain;
+        document.getElementById("txtDropSub").textContent = dict.dropSub;
+        btnPickFile.textContent = dict.btnPickFile;
+        document.getElementById("txtPasteLabel").textContent = dict.pasteLabel;
+        btnSample.textContent = dict.btnSample;
+        btnClear.textContent = dict.btnClear;
+        rawInput.placeholder = dict.rawPlaceholder;
+        document.getElementById("txtPresetLabel").textContent = dict.presetLabel;
+        document.getElementById("txtCrsLabel").textContent = dict.crsLabel;
+        document.getElementById("opt3826").textContent = dict.opt3826;
+        document.getElementById("opt3825").textContent = dict.opt3825;
+
+        presetGroup.querySelectorAll(".preset-btn").forEach(btn => {
+          const key = btn.dataset.preset;
+          if (dict.presets[key]) btn.textContent = dict.presets[key];
+        });
+
+        swapAlertMsg.textContent = dict.swapAlertMsg;
+        btnAutoSwap.textContent = dict.btnAutoSwap;
+        document.getElementById("txtStep2").textContent = dict.step2;
+        btnExportXlsx.textContent = dict.btnExportXlsx;
+        btnExportKml.textContent = dict.btnExportKml;
+        searchInput.placeholder = dict.searchPlaceholder;
+        document.getElementById("txtTableHint").textContent = dict.tableHint;
+        document.getElementById("txtFooter").textContent = dict.footer;
+
+        // Quick Single-Point Lookup i18n
+        document.getElementById("txtQuickTitle").textContent = dict.quickTitle;
+        document.getElementById("txtQuickMsgLabel").textContent = dict.quickMsgLabel;
+        quickMsgInput.placeholder = dict.quickMsgPlaceholder;
+        btnQuickPaste.textContent = dict.btnQuickPaste;
+        btnQuickSample.textContent = dict.btnQuickSample;
+        btnQuickClear.textContent = dict.btnQuickClear;
+        document.getElementById("txtQuickYLabel").textContent = dict.quickYLabel;
+        document.getElementById("txtQuickXLabel").textContent = dict.quickXLabel;
+        btnQuickGmaps.textContent = dict.btnQuickGmaps;
+        btnQuickNav.textContent = dict.btnQuickNav;
+        if (!copyResetTimer) {
+          btnQuickCopy.textContent = dict.btnQuickCopy;
+        }
+        renderQuickNote();
+
+        langZhBtn.classList.toggle("active", lang === "zh-TW");
+        langViBtn.classList.toggle("active", lang === "vi");
+
+        renderFileInfo();
+        if (lastErrorKey) {
+          errorAlertMsg.textContent = dict[lastErrorKey];
+        }
+        updateStats();
+        renderTable();
+      }
+
+      function renderFileInfo() {
+        const dict = t();
+        if (!fileInfoState) {
+          fileInfo.textContent = "";
+          fileInfo.style.display = "none";
+          return;
+        }
+        if (fileInfoState.type === "file") {
+          fileInfo.textContent = dict.fileLoaded(fileInfoState.name, fileInfoState.kb);
+        } else {
+          fileInfo.textContent = dict.sampleLoaded;
+        }
+        fileInfo.style.display = "inline-block";
+      }
+
+      /* =====================================================================
+       * 4. 解析輸入資料
+       * ===================================================================== */
+      function tokenizeLine(line) {
+        const trimmed = line.trim();
+        if (!trimmed) return [];
+
+        if (trimmed.includes(",")) {
+          const parts = trimmed.split(",").map(s => s.trim());
+          while (parts.length > 0 && parts[parts.length - 1] === "") {
+            parts.pop();
+          }
+          return parts;
+        }
+        if (trimmed.includes(";")) {
+          const parts = trimmed.split(";").map(s => s.trim());
+          while (parts.length > 0 && parts[parts.length - 1] === "") {
+            parts.pop();
+          }
+          return parts;
+        }
+        if (trimmed.includes("\t")) {
+          return trimmed.split("\t").map(s => s.trim()).filter((_, idx, arr) => !(idx === arr.length - 1 && arr[idx] === ""));
+        }
+        return trimmed.split(/\s+/);
+      }
+
+      function parseNumberStrict(str) {
+        if (str === undefined || str === null) return NaN;
+        const s = String(str).trim();
+        if (s === "") return NaN;
+        const val = Number(s);
+        return Number.isFinite(val) ? val : NaN;
+      }
+
+      function processData() {
+        hideError();
+        const text = rawInput.value.replace(/^\uFEFF/, "");
+        const lines = text.split(/\r?\n/);
+        const is119 = crsSelect.value === "3825";
+        const lon0Deg = is119 ? 119.0 : 121.0;
+        badgeCrs.textContent = is119 ? "EPSG:3825 → EPSG:4326" : "EPSG:3826 → EPSG:4326";
+
+        const points = [];
+        let skipped = 0;
+
+        for (let i = 0; i < lines.length; i++) {
+          const rawLine = lines[i].trim();
+          if (!rawLine) continue;
+
+          const cols = tokenizeLine(rawLine);
+          let name = "";
+          let y = NaN;
+          let x = NaN;
+          let z = 0;
+
+          if (currentPreset === "NYXZ") {
+            if (cols.length < 3) { skipped++; continue; }
+            name = cols[0];
+            y = parseNumberStrict(cols[1]);
+            x = parseNumberStrict(cols[2]);
+            z = cols.length >= 4 && cols[3] !== "" ? parseNumberStrict(cols[3]) : 0;
+          } else if (currentPreset === "NXYZ") {
+            if (cols.length < 3) { skipped++; continue; }
+            name = cols[0];
+            x = parseNumberStrict(cols[1]);
+            y = parseNumberStrict(cols[2]);
+            z = cols.length >= 4 && cols[3] !== "" ? parseNumberStrict(cols[3]) : 0;
+          } else if (currentPreset === "INYXZ") {
+            if (cols.length < 4) { skipped++; continue; }
+            name = cols[1];
+            y = parseNumberStrict(cols[2]);
+            x = parseNumberStrict(cols[3]);
+            z = cols.length >= 5 && cols[4] !== "" ? parseNumberStrict(cols[4]) : 0;
+          } else if (currentPreset === "NYX") {
+            if (cols.length < 3) { skipped++; continue; }
+            name = cols[0];
+            y = parseNumberStrict(cols[1]);
+            x = parseNumberStrict(cols[2]);
+            z = 0;
+          } else if (currentPreset === "NXY") {
+            if (cols.length < 3) { skipped++; continue; }
+            name = cols[0];
+            x = parseNumberStrict(cols[1]);
+            y = parseNumberStrict(cols[2]);
+            z = 0;
+          }
+
+          if (!name || Number.isNaN(y) || Number.isNaN(x) || Number.isNaN(z)) {
+            skipped++;
+            continue;
+          }
+
+          const { lat, lon } = twd97ToWgs84(x, y, lon0Deg);
+          if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+            skipped++;
+            continue;
+          }
+
+          points.push({
+            name: String(name),
+            lat: lat,
+            lon: lon,
+            y: y,
+            x: x,
+            z: z
+          });
+        }
+
+        parsedPoints = points;
+        skippedCount = skipped;
+
+        checkSwapWarning(points);
+        updateStats();
+        renderTable();
+      }
+
+      function checkSwapWarning(points) {
+        if (points.length === 0) {
+          swapAlert.style.display = "none";
+          return;
+        }
+        let swappedCount = 0;
+        const sampleLen = Math.min(points.length, 30);
+        for (let i = 0; i < sampleLen; i++) {
+          const p = points[i];
+          if (p.y < 1000000 && p.x > 2000000) {
+            swappedCount++;
+          }
+        }
+        swapAlert.style.display = swappedCount > sampleLen / 2 ? "flex" : "none";
+      }
+
+      function updateStats() {
+        const dict = t();
+        statValid.textContent = dict.statValid(parsedPoints.length.toLocaleString(dict.locale));
+        if (skippedCount > 0) {
+          statSkipped.textContent = dict.statSkipped(skippedCount.toLocaleString(dict.locale));
+          statSkipped.style.display = "inline-block";
+        } else {
+          statSkipped.style.display = "none";
+        }
+
+        const hasData = parsedPoints.length > 0;
+        btnExportXlsx.disabled = !hasData;
+        btnExportKml.disabled = !hasData;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderTable() {
+        const dict = t();
+        const keyword = searchInput.value.trim().toLowerCase();
+        const filtered = keyword
+          ? parsedPoints.filter(p => p.name.toLowerCase().includes(keyword))
+          : parsedPoints;
+
+        if (filtered.length === 0) {
+          previewBody.innerHTML = `
+            <tr>
+              <td colspan="8" class="empty-state">
+                ${parsedPoints.length === 0 ? dict.emptyNoData : dict.emptyNoMatch}
+              </td>
+            </tr>`;
+          return;
+        }
+
+        const MAX_RENDER = 2000;
+        const displayList = filtered.slice(0, MAX_RENDER);
+        const rowsHtml = new Array(displayList.length);
+
+        for (let i = 0; i < displayList.length; i++) {
+          const p = displayList[i];
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
+          rowsHtml[i] =
+            `<tr>` +
+            `<td style="color:#64748b;">${i + 1}</td>` +
+            `<td><strong>${escapeHtml(p.name)}</strong></td>` +
+            `<td style="text-align:center;"><a class="btn-map-mini" href="${mapUrl}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(dict.rowMapTitle)}">${dict.rowMapBtn}</a></td>` +
+            `<td class="num" title="${p.lat}">${p.lat.toFixed(10)}</td>` +
+            `<td class="num" title="${p.lon}">${p.lon.toFixed(10)}</td>` +
+            `<td class="num">${p.y.toFixed(3)}</td>` +
+            `<td class="num">${p.x.toFixed(3)}</td>` +
+            `<td class="num">${p.z.toFixed(3)}</td>` +
+            `</tr>`;
+        }
+
+        if (filtered.length > MAX_RENDER) {
+          rowsHtml.push(
+            `<tr><td colspan="8" class="empty-state" style="padding:14px;">${dict.limitNote(
+              MAX_RENDER.toLocaleString(dict.locale),
+              filtered.length.toLocaleString(dict.locale),
+              parsedPoints.length.toLocaleString(dict.locale)
+            )}</td></tr>`
+          );
+        }
+
+        previewBody.innerHTML = rowsHtml.join("");
+      }
+
+      function showErrorKey(key) {
+        lastErrorKey = key;
+        errorAlertMsg.textContent = t()[key];
+        errorAlert.style.display = "flex";
+      }
+
+      function hideError() {
+        lastErrorKey = null;
+        errorAlert.style.display = "none";
+      }
+
+      /* =====================================================================
+       * 5. 匯出 Excel (.xlsx) 供 Google My Maps 使用
+       *    - 固定 6 欄標題：Name, Latitude, Longitude, Y, X, Z
+       *    - A 欄 (Name)：文字格式 ('@')
+       *    - B 欄 (Latitude)、C 欄 (Longitude)：通用格式 ('General')，保留小數點與完整位數
+       *    - D、E、F 欄 (Y, X, Z)：數值格式 ('0.000')
+       * ===================================================================== */
+      function exportExcel() {
+        if (parsedPoints.length === 0) return;
+        if (typeof XLSX === "undefined") {
+          showErrorKey("errNoXlsx");
+          return;
+        }
+
+        const ws = {};
+        const headers = ["Name", "Latitude", "Longitude", "Y", "X", "Z"];
+
+        for (let c = 0; c < headers.length; c++) {
+          const ref = XLSX.utils.encode_cell({ r: 0, c });
+          ws[ref] = { v: headers[c], t: "s", z: "General" };
+        }
+
+        for (let i = 0; i < parsedPoints.length; i++) {
+          const r = i + 1;
+          const p = parsedPoints[i];
+
+          ws[XLSX.utils.encode_cell({ r, c: 0 })] = { v: String(p.name), t: "s", z: "@" };
+          ws[XLSX.utils.encode_cell({ r, c: 1 })] = { v: p.lat, t: "n", z: "General" };
+          ws[XLSX.utils.encode_cell({ r, c: 2 })] = { v: p.lon, t: "n", z: "General" };
+          ws[XLSX.utils.encode_cell({ r, c: 3 })] = { v: p.y, t: "n", z: "0.000" };
+          ws[XLSX.utils.encode_cell({ r, c: 4 })] = { v: p.x, t: "n", z: "0.000" };
+          ws[XLSX.utils.encode_cell({ r, c: 5 })] = { v: p.z, t: "n", z: "0.000" };
+        }
+
+        ws["!ref"] = XLSX.utils.encode_range({
+          s: { r: 0, c: 0 },
+          e: { r: parsedPoints.length, c: 5 }
+        });
+
+        ws["!cols"] = [
+          { wch: 20 },
+          { wch: 18 },
+          { wch: 18 },
+          { wch: 15 },
+          { wch: 14 },
+          { wch: 10 }
+        ];
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "MyMaps");
+
+        const outName = `${currentFileBaseName}_mymaps.xlsx`;
+        XLSX.writeFile(wb, outName);
+      }
+
+      /* =====================================================================
+       * 6. 匯出 KML (.kml) 供 Google My Maps 使用（離線可用）
+       * ===================================================================== */
+      function escapeXml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function exportKml() {
+        if (parsedPoints.length === 0) return;
+
+        const lbl = t().kmlLabels;
+        const docName = escapeXml(`${currentFileBaseName}_mymaps`);
+        const chunks = [
+          '<?xml version="1.0" encoding="UTF-8"?>\n',
+          '<kml xmlns="http://www.opengis.net/kml/2.2">\n',
+          '  <Document>\n',
+          `    <name>${docName}</name>\n`,
+          '    <Style id="pointPin">\n',
+          '      <IconStyle>\n',
+          '        <scale>1.0</scale>\n',
+          '        <Icon>\n',
+          '          <href>http://maps.google.com/mapfiles/kml/pushpin/red-pushpin.png</href>\n',
+          '        </Icon>\n',
+          '        <hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>\n',
+          '      </IconStyle>\n',
+          '      <LabelStyle>\n',
+          '        <scale>0.85</scale>\n',
+          '      </LabelStyle>\n',
+          '    </Style>\n'
+        ];
+
+        for (let i = 0; i < parsedPoints.length; i++) {
+          const p = parsedPoints[i];
+          const safeName = escapeXml(p.name);
+          const yStr = p.y.toFixed(3);
+          const xStr = p.x.toFixed(3);
+          const zStr = p.z.toFixed(3);
+
+          chunks.push(
+            '    <Placemark>\n' +
+            `      <name>${safeName}</name>\n` +
+            '      <styleUrl>#pointPin</styleUrl>\n' +
+            `      <description><![CDATA[<b>${lbl.name}:</b> ${escapeHtml(p.name)}<br/><b>${lbl.y}:</b> ${yStr}<br/><b>${lbl.x}:</b> ${xStr}<br/><b>${lbl.z}:</b> ${zStr}<br/><b>Latitude:</b> ${p.lat}<br/><b>Longitude:</b> ${p.lon}]]></description>\n` +
+            '      <ExtendedData>\n' +
+            `        <Data name="Y"><value>${yStr}</value></Data>\n` +
+            `        <Data name="X"><value>${xStr}</value></Data>\n` +
+            `        <Data name="Z"><value>${zStr}</value></Data>\n` +
+            `        <Data name="Latitude"><value>${p.lat}</value></Data>\n` +
+            `        <Data name="Longitude"><value>${p.lon}</value></Data>\n` +
+            '      </ExtendedData>\n' +
+            '      <Point>\n' +
+            `        <coordinates>${p.lon},${p.lat},${zStr}</coordinates>\n` +
+            '      </Point>\n' +
+            '    </Placemark>\n'
+          );
+        }
+
+        chunks.push('  </Document>\n</kml>\n');
+
+        const blob = new Blob(chunks, { type: "application/vnd.google-earth.kml+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${currentFileBaseName}_mymaps.kml`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      /* =====================================================================
+       * 7. 介面事件綁定
+       * ===================================================================== */
+      function handleFile(file) {
+        if (!file) return;
+        const base = file.name.replace(/\.[^/.]+$/, "").trim();
+        currentFileBaseName = base || "toa_do";
+        fileInfoState = { type: "file", name: file.name, kb: (file.size / 1024).toFixed(1) };
+        renderFileInfo();
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          rawInput.value = e.target.result || "";
+          processData();
+        };
+        reader.onerror = function () {
+          showErrorKey("errReadFile");
+        };
+        reader.readAsText(file, "UTF-8");
+      }
+
+      langZhBtn.addEventListener("click", function () { applyLanguage("zh-TW"); });
+      langViBtn.addEventListener("click", function () { applyLanguage("vi"); });
+
+      btnPickFile.addEventListener("click", function (e) {
+        e.stopPropagation();
+        fileInput.click();
+      });
+
+      dropzone.addEventListener("click", function () {
+        fileInput.click();
+      });
+
+      dropzone.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener("change", function () {
+        if (this.files && this.files[0]) {
+          handleFile(this.files[0]);
+          this.value = "";
+        }
+      });
+
+      dropzone.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+
+      dropzone.addEventListener("dragleave", function () {
+        dropzone.classList.remove("dragover");
+      });
+
+      dropzone.addEventListener("drop", function (e) {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      rawInput.addEventListener("input", function () {
+        if (!fileInfoState) {
+          currentFileBaseName = "toa_do";
+        }
+        processData();
+      });
+
+      btnClear.addEventListener("click", function () {
+        rawInput.value = "";
+        fileInfoState = null;
+        renderFileInfo();
+        searchInput.value = "";
+        currentFileBaseName = "toa_do";
+        processData();
+      });
+
+      btnSample.addEventListener("click", function () {
+        currentFileBaseName = "twd97_sample";
+        fileInfoState = { type: "sample" };
+        renderFileInfo();
+        setPreset("NYXZ");
+        rawInput.value = [
+          "MAW01AC-0.2,2769941.038,271016.023,57.264,",
+          "MAW02AC-0.2,2769879.553,271050.898,57.514,",
+          "MAW20AC-0.2,2769954.473,271031.415,57.922,",
+          "MAW21AC-0.2,2769935.825,271095.854,58.646,",
+          "MAW22AC-0.2,2769916.6,271162.12,58.912,"
+        ].join("\n");
+        processData();
+      });
+
+      function setPreset(preset) {
+        currentPreset = preset;
+        const buttons = presetGroup.querySelectorAll(".preset-btn");
+        buttons.forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.preset === preset);
+        });
+      }
+
+      presetGroup.addEventListener("click", function (e) {
+        const btn = e.target.closest(".preset-btn");
+        if (!btn) return;
+        setPreset(btn.dataset.preset);
+        processData();
+      });
+
+      crsSelect.addEventListener("change", function () {
+        processData();
+        computeQuickFromInputs(false);
+      });
+
+      btnAutoSwap.addEventListener("click", function () {
+        if (currentPreset === "NYXZ") setPreset("NXYZ");
+        else if (currentPreset === "NXYZ") setPreset("NYXZ");
+        else if (currentPreset === "NYX") setPreset("NXY");
+        else if (currentPreset === "NXY") setPreset("NYX");
+        processData();
+      });
+
+      searchInput.addEventListener("input", renderTable);
+      btnExportXlsx.addEventListener("click", exportExcel);
+      btnExportKml.addEventListener("click", exportKml);
+
+      /* =====================================================================
+       * 8. 單點快速定位 / 貼上 LINE 座標訊息（工地手機速查）
+       * ===================================================================== */
+      function renderQuickNote() {
+        const dict = t();
+        quickDetectNote.className = "quick-detect-note";
+        if (!quickNoteState) {
+          quickDetectNote.textContent = "";
+          return;
+        }
+        if (quickNoteState.type === "ok") {
+          quickDetectNote.textContent = dict.quickDetectOk(quickNoteState.y, quickNoteState.x);
+          quickDetectNote.classList.add("ok");
+        } else if (quickNoteState.type === "fail") {
+          quickDetectNote.textContent = dict.quickDetectFail;
+          quickDetectNote.classList.add("warn");
+        } else if (quickNoteState.type === "swap") {
+          quickDetectNote.textContent = dict.quickSwapHint;
+          quickDetectNote.classList.add("warn");
+        } else if (quickNoteState.type === "pasteDenied") {
+          quickDetectNote.textContent = dict.quickPasteDenied;
+          quickDetectNote.classList.add("warn");
+        }
+      }
+
+      function extractQuickCoords(text) {
+        if (!text) return null;
+        // 支援帶千分位逗號 (2,769,941.038) 或純數字 (2769941.038)
+        const matches = text.match(/(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g);
+        if (!matches) return null;
+
+        let foundY = null;
+        let foundX = null;
+
+        for (let i = 0; i < matches.length; i++) {
+          const cleanStr = matches[i].replace(/,/g, "");
+          const val = Number(cleanStr);
+          if (!Number.isFinite(val)) continue;
+
+          // 台灣 TWD97 TM2：Y (北距/N) 約 2,300,000 ~ 2,950,000；X (東距/E) 約 50,000 ~ 450,000
+          if (foundY === null && val >= 2300000 && val <= 2950000) {
+            foundY = cleanStr;
+          } else if (foundX === null && val >= 50000 && val <= 450000) {
+            foundX = cleanStr;
+          }
+          if (foundY !== null && foundX !== null) break;
+        }
+
+        if (foundY !== null && foundX !== null) {
+          return { yStr: foundY, xStr: foundX };
+        }
+        return null;
+      }
+
+      function computeQuickFromInputs(clearNoteIfValid) {
+        const yVal = parseNumberStrict(quickY.value.replace(/,/g, ""));
+        const xVal = parseNumberStrict(quickX.value.replace(/,/g, ""));
+
+        if (Number.isNaN(yVal) || Number.isNaN(xVal)) {
+          quickLastResult = null;
+          quickResultBox.classList.remove("visible");
+          if (clearNoteIfValid) {
+            quickNoteState = null;
+            renderQuickNote();
+          }
+          return;
+        }
+
+        // 檢查是否手動輸反 Y 與 X
+        if (yVal < 1000000 && xVal > 2000000) {
+          quickNoteState = { type: "swap" };
+          renderQuickNote();
+        } else if (clearNoteIfValid) {
+          quickNoteState = null;
+          renderQuickNote();
+        }
+
+        const lon0Deg = crsSelect.value === "3825" ? 119.0 : 121.0;
+        const { lat, lon } = twd97ToWgs84(xVal, yVal, lon0Deg);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+          quickLastResult = null;
+          quickResultBox.classList.remove("visible");
+          return;
+        }
+
+        quickLastResult = { lat, lon, y: yVal, x: xVal };
+        const latFixed = lat.toFixed(8);
+        const lonFixed = lon.toFixed(8);
+
+        quickLatVal.textContent = latFixed;
+        quickLonVal.textContent = lonFixed;
+        quickLatVal.title = String(lat);
+        quickLonVal.title = String(lon);
+
+        btnQuickGmaps.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+        btnQuickNav.href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+
+        quickResultBox.classList.add("visible");
+      }
+
+      quickMsgInput.addEventListener("input", function () {
+        const raw = quickMsgInput.value.trim();
+        if (!raw) {
+          quickNoteState = null;
+          renderQuickNote();
+          return;
+        }
+        const detected = extractQuickCoords(raw);
+        if (detected) {
+          quickY.value = detected.yStr;
+          quickX.value = detected.xStr;
+          quickNoteState = { type: "ok", y: detected.yStr, x: detected.xStr };
+          renderQuickNote();
+          computeQuickFromInputs(false);
+        } else {
+          quickNoteState = { type: "fail" };
+          renderQuickNote();
+        }
+      });
+
+      quickY.addEventListener("input", function () { computeQuickFromInputs(true); });
+      quickX.addEventListener("input", function () { computeQuickFromInputs(true); });
+
+      btnQuickPaste.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(function (clipText) {
+            if (clipText) {
+              quickMsgInput.value = clipText;
+              quickMsgInput.dispatchEvent(new Event("input"));
+            }
+          }).catch(function () {
+            quickNoteState = { type: "pasteDenied" };
+            renderQuickNote();
+            quickMsgInput.focus();
+          });
+        } else {
+          quickNoteState = { type: "pasteDenied" };
+          renderQuickNote();
+          quickMsgInput.focus();
+        }
+      });
+
+      btnQuickSample.addEventListener("click", function () {
+        quickMsgInput.value = "MAW01AC-0.2 Y=2769941.038 X=271016.023 Z=57.264";
+        quickMsgInput.dispatchEvent(new Event("input"));
+      });
+
+      btnQuickClear.addEventListener("click", function () {
+        quickMsgInput.value = "";
+        quickY.value = "";
+        quickX.value = "";
+        quickLastResult = null;
+        quickNoteState = null;
+        renderQuickNote();
+        quickResultBox.classList.remove("visible");
+      });
+
+      function fallbackCopyText(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      btnQuickCopy.addEventListener("click", function () {
+        if (!quickLastResult) return;
+        const coordText = `${quickLastResult.lat.toFixed(8)}, ${quickLastResult.lon.toFixed(8)}`;
+
+        const onCopied = function () {
+          btnQuickCopy.textContent = t().btnQuickCopied;
+          btnQuickCopy.classList.add("copied");
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            copyResetTimer = null;
+            btnQuickCopy.textContent = t().btnQuickCopy;
+            btnQuickCopy.classList.remove("copied");
+          }, 2000);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(coordText).then(onCopied).catch(function () {
+            fallbackCopyText(coordText);
+            onCopied();
+          });
+        } else {
+          fallbackCopyText(coordText);
+          onCopied();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
