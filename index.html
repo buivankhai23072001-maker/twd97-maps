@@ -25,13 +25,13 @@
       --warn-border: #facc15;
       --warn-text: #854d0e;
       --danger: #dc2626;
-      --bg: #f3f6fb;
-      --card: #ffffff;
-      --border: #d8e1ee;
+      --bg: #0f172a;
+      --card: rgba(255, 255, 255, 0.85);
+      --border: rgba(203, 213, 225, 0.78);
       --text: #0f172a;
       --muted: #475569;
-      --radius: 12px;
-      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.18);
     }
 
     * {
@@ -42,73 +42,121 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.12)), url("bg_survey.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: var(--text);
-      line-height: 1.5;
-      padding: 16px;
+      line-height: 1.45;
+      padding: 20px 14px 28px;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    /* Header */
-    .header {
-      background: linear-gradient(135deg, #0f2964 0%, #1a56db 100%);
-      color: #ffffff;
-      padding: 22px 26px;
+    /* Slim Top Glass Bar */
+    .hero-banner {
+      min-height: 0;
+      display: flex;
+      align-items: center;
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+    }
+
+    /* Header (Slim Frosted Glass Strip) */
+    .header {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px 12px;
     }
 
     .header-main {
-      flex: 1 1 360px;
+      flex: 1 1 260px;
     }
 
     .header h1 {
-      font-size: 1.35rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: -0.01em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
     }
 
     .header p {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.88);
-      margin-top: 4px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
     }
 
     .header-right {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .header-crs-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 600;
+    }
+
+    .header-crs-wrap .crs-select {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .header-crs-wrap .crs-select option {
+      color: #0f172a;
+      background: #ffffff;
     }
 
     .badge-crs {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 6px 12px;
+      background: rgba(59, 130, 246, 0.28);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       white-space: nowrap;
+      color: #eff6ff;
     }
 
     /* Language Switcher */
     .lang-switch {
       display: inline-flex;
       align-items: center;
-      background: rgba(15, 23, 42, 0.25);
+      background: rgba(15, 23, 42, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 999px;
       padding: 3px;
@@ -118,7 +166,7 @@
     .lang-btn {
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
       font-size: 0.78rem;
       font-weight: 600;
       padding: 4px 10px;
@@ -141,16 +189,18 @@
     /* Card */
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.68);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 20px;
+      padding: 16px 20px;
     }
 
     .card-title {
-      font-size: 1.02rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -171,25 +221,221 @@
       flex-shrink: 0;
     }
 
-    /* Input layout */
+    /* Input layout: 3 equal columns on desktop, stacked on mobile */
     .input-grid {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: stretch;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
       .input-grid {
         grid-template-columns: 1fr;
       }
     }
 
+    /* DXF Dropzone accent */
+    .dropzone-dxf {
+      border-color: #c4b5fd;
+      background: #faf7ff;
+    }
+
+    .dropzone-dxf:hover,
+    .dropzone-dxf.dragover {
+      border-color: var(--kml);
+      background: #f3ecff;
+    }
+
+    .dropzone-dxf .dropzone-icon {
+      background: #ede9fe;
+      color: var(--kml);
+    }
+
+    /* DXF Summary Banner */
+    .dxf-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      color: #4c1d95;
+      font-size: 0.86rem;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dxf-banner.visible {
+      display: flex;
+    }
+
+    .dxf-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .dxf-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dxf-tag {
+      background: #ffffff;
+      border: 1px solid #ddd6fe;
+      color: #5b21b6;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .btn-csv {
+      background: #0284c7;
+      color: #fff;
+    }
+    .btn-csv:hover:not(:disabled) {
+      background: #0369a1;
+    }
+
+    /* Google My Maps Quick Guide Box */
+    .mymaps-guide {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mymaps-guide-text {
+      flex: 1 1 320px;
+      font-size: 0.84rem;
+      color: #0c4a6e;
+      line-height: 1.55;
+    }
+
+    .mymaps-guide-text strong {
+      color: #0369a1;
+    }
+
+    .btn-mymaps-open {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+    }
+    .btn-mymaps-open:hover {
+      background: #115e59;
+    }
+
+    /* AutoCAD SCR Export Bar */
+    .cad-scr-bar {
+      margin-bottom: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cad-scr-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scr-height-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #9a3412;
+    }
+
+    .scr-height-input {
+      width: 74px;
+      border: 1.5px solid #fdba74;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+      text-align: center;
+      outline: none;
+    }
+
+    .scr-height-input:focus {
+      border-color: #ea580c;
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.16);
+    }
+
+    .btn-scr {
+      background: #d97706;
+      color: #ffffff;
+    }
+    .btn-scr:hover:not(:disabled) {
+      background: #b45309;
+    }
+    .btn-scr.copied {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .scr-copy-toast {
+      width: 100%;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 6px 11px;
+      border-radius: 7px;
+      display: none;
+    }
+    .scr-copy-toast.visible {
+      display: block;
+    }
+
+    .cad-scr-hint {
+      flex: 1 1 280px;
+      font-size: 0.82rem;
+      color: #7c2d12;
+      line-height: 1.45;
+    }
+
+    .cad-scr-hint code {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #fed7aa;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: #9a3412;
+    }
+
     /* Dropzone */
     .dropzone {
-      border: 2px dashed #93b4f0;
-      background: #f8fbff;
+      border: 1.5px dashed #93b4f0;
+      background: rgba(248, 251, 255, 0.78);
       border-radius: 10px;
-      padding: 24px 16px;
+      padding: 12px 10px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -197,8 +443,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      min-height: 176px;
+      gap: 6px;
+      min-height: 132px;
     }
 
     .dropzone:hover,
@@ -208,25 +454,25 @@
     }
 
     .dropzone-icon {
-      width: 44px;
-      height: 44px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #dbeafe;
       color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.1rem;
     }
 
     .dropzone-text {
-      font-size: 0.94rem;
+      font-size: 0.86rem;
       color: var(--text);
       font-weight: 600;
     }
 
     .dropzone-sub {
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
@@ -271,15 +517,15 @@
 
     textarea#rawInput {
       width: 100%;
-      min-height: 144px;
+      min-height: 102px;
       resize: vertical;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 8px 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text);
-      background: #fcfdff;
+      background: rgba(255, 255, 255, 0.9);
       outline: none;
       transition: border-color 0.2s;
     }
@@ -294,11 +540,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       border: none;
       border-radius: 8px;
-      padding: 9px 15px;
-      font-size: 0.9rem;
+      padding: 7px 12px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -562,28 +808,28 @@
 
     /* Quick Single-Point Field Lookup */
     .quick-card {
-      border: 1.5px solid #bfdbfe;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border-top: 3px solid var(--primary);
+      background: var(--card);
     }
 
     .step-badge-quick {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: #ea580c;
       color: #fff;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       flex-shrink: 0;
     }
 
     .quick-msg-wrap {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .quick-msg-header {
@@ -596,15 +842,15 @@
 
     .quick-msg-input {
       width: 100%;
-      min-height: 68px;
+      min-height: 44px;
       resize: vertical;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       color: var(--text);
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -617,8 +863,8 @@
     .quick-xy-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .quick-field {
@@ -791,10 +1037,55 @@
       border-color: #1d4ed8;
     }
 
+    /* Unified Export + AutoCAD Inline Bar */
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cad-inline-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 4px 3px 9px;
+      border-radius: 9px;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+    }
+
+    .cad-scr-hint-row {
+      margin-top: -6px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cad-scr-hint {
+      font-size: 0.8rem;
+      color: #9a3412;
+      line-height: 1.4;
+    }
+
+    .cad-scr-hint code {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: #9a3412;
+    }
+
     .footer-note {
       text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
       padding-bottom: 10px;
     }
 
@@ -812,8 +1103,11 @@
         padding: 10px;
         overflow-x: hidden;
       }
+      .hero-banner {
+        min-height: 0;
+      }
       .header {
-        padding: 16px;
+        padding: 12px 14px;
       }
       .header h1 {
         font-size: 1.12rem;
@@ -843,20 +1137,29 @@
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <div class="header-main">
-        <h1 id="txtTitle">TWD97 TM2 座標轉換工具 → Google My Maps</h1>
-        <p id="txtSubtitle">高精度大地測量座標轉換工具（誤差 &lt; 1 mm），由 TWD97 TM2 (121°E) 轉換至 WGS84，並直接匯出 Excel (.xlsx) / KML (.kml)</p>
-      </div>
-      <div class="header-right">
-        <div id="badgeCrs" class="badge-crs">EPSG:3826 → EPSG:4326</div>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" id="langZhBtn" data-lang="zh-TW">繁體中文</button>
-          <button type="button" class="lang-btn" id="langViBtn" data-lang="vi">Tiếng Việt</button>
+    <!-- Hero Banner + Frosted Glass Header -->
+    <div class="hero-banner">
+      <header class="header">
+        <div class="header-main">
+          <h1 id="txtTitle">TWD97 TM2 座標轉換工具 → Google My Maps</h1>
+          <p id="txtSubtitle">高精度大地測量座標轉換工具（誤差 &lt; 1 mm），由 TWD97 TM2 (121°E) 轉換至 WGS84，並直接匯出 Excel (.xlsx) / KML (.kml)</p>
         </div>
-      </div>
-    </header>
+        <div class="header-right">
+          <label class="header-crs-wrap">
+            <span id="txtCrsLabel">來源座標系統：</span>
+            <select id="crsSelect" class="crs-select">
+              <option value="3826" id="opt3826" selected>TWD97 TM2 121°E (EPSG:3826 - 台灣本島)</option>
+              <option value="3825" id="opt3825">TWD97 TM2 119°E (EPSG:3825 - 澎湖地區)</option>
+            </select>
+          </label>
+          <div id="badgeCrs" class="badge-crs">EPSG:3826 → EPSG:4326</div>
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" id="langZhBtn" data-lang="zh-TW">繁體中文</button>
+            <button type="button" class="lang-btn" id="langViBtn" data-lang="vi">Tiếng Việt</button>
+          </div>
+        </div>
+      </header>
+    </div>
 
     <!-- Quick Single-Point Field Lookup -->
     <section class="card quick-card">
@@ -923,11 +1226,11 @@
     <section class="card">
       <div class="card-title">
         <span class="step-num">1</span>
-        <span id="txtStep1">匯入測量資料（.txt / .csv 或直接貼上文字）</span>
+        <span id="txtStep1">匯入測量資料（.txt / .csv / .dxf 或直接貼上文字）</span>
       </div>
 
       <div class="input-grid">
-        <!-- Dropzone -->
+        <!-- Dropzone TXT/CSV -->
         <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="選擇測量檔案">
           <div class="dropzone-icon">📂</div>
           <div id="txtDropMain" class="dropzone-text">將檔案拖曳至此處，或點擊選擇檔案</div>
@@ -935,6 +1238,16 @@
           <button type="button" class="btn btn-primary" id="btnPickFile">選擇測量檔案 (.txt / .csv)</button>
           <div id="fileInfo" class="file-info"></div>
           <input type="file" id="fileInput" accept=".txt,.csv,.xyz,.dat,text/plain,text/csv" hidden />
+        </div>
+
+        <!-- Dropzone DXF -->
+        <div id="dxfDropzone" class="dropzone dropzone-dxf" tabindex="0" role="button" aria-label="選擇 DXF 圖面檔案">
+          <div class="dropzone-icon">📐</div>
+          <div id="txtDxfDropMain" class="dropzone-text">拖曳或選擇 CAD 圖面檔 (.dxf)</div>
+          <div id="txtDxfDropSub" class="dropzone-sub">支援 POINT、LINE、LWPOLYLINE、POLYLINE、ARC、CIRCLE、TEXT/MTEXT</div>
+          <button type="button" class="btn btn-kml" id="btnPickDxf">選擇 DXF 圖面檔 (.dxf)</button>
+          <div id="dxfFileInfo" class="file-info"></div>
+          <input type="file" id="dxfFileInput" accept=".dxf,application/dxf,image/vnd.dxf" hidden />
         </div>
 
         <!-- Quick paste -->
@@ -955,13 +1268,6 @@
       <div class="preset-section">
         <div class="preset-label">
           <span id="txtPresetLabel">快速選擇欄位格式：</span>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-weight:500;">
-            <span id="txtCrsLabel">來源座標系統：</span>
-            <select id="crsSelect" class="crs-select">
-              <option value="3826" id="opt3826" selected>TWD97 TM2 121°E (EPSG:3826 - 台灣本島)</option>
-              <option value="3825" id="opt3825">TWD97 TM2 119°E (EPSG:3825 - 澎湖地區)</option>
-            </select>
-          </label>
         </div>
         <div class="preset-group" id="presetGroup">
           <button type="button" class="preset-btn active" data-preset="NYXZ">點名, Y (北距/N), X (東距/E), Z (高程)</button>
@@ -989,19 +1295,46 @@
         <span id="txtStep2">預覽轉換結果 &amp; 匯出 Google My Maps 檔案</span>
       </div>
 
+      <div id="dxfBanner" class="dxf-banner">
+        <div class="dxf-banner-top">
+          <span id="dxfBannerTitle">📐 DXF 圖面模式</span>
+          <button type="button" class="btn btn-ghost" id="btnClearDxf">清除 DXF</button>
+        </div>
+        <div id="dxfTags" class="dxf-tags"></div>
+      </div>
+
       <div class="toolbar">
         <div class="stats">
           <div class="stat-pill good" id="statValid">已讀取總點數：0</div>
           <div class="stat-pill skip" id="statSkipped">已略過：0 列</div>
         </div>
         <div class="export-group">
-          <button type="button" class="btn btn-success" id="btnExportXlsx" disabled>
-            📊 下載 Excel 檔案 (.xlsx) 供 Google My Maps 使用
-          </button>
           <button type="button" class="btn btn-kml" id="btnExportKml" disabled>
             📍 下載 KML 檔案 (.kml) 供 Google My Maps 使用
           </button>
+          <button type="button" class="btn btn-success" id="btnExportXlsx" disabled>
+            📊 下載 Excel 檔案 (.xlsx)
+          </button>
+          <button type="button" class="btn btn-csv" id="btnExportCsv" disabled>
+            📄 下載 CSV 檔案 (.csv)
+          </button>
+          <div class="cad-inline-group">
+            <label class="scr-height-wrap" for="scrTextHeight">
+              <span id="txtScrHeightLabel">字高：</span>
+              <input type="number" id="scrTextHeight" class="scr-height-input" value="1.0" min="0.05" step="0.1" />
+            </label>
+            <button type="button" class="btn btn-scr" id="btnCopyScr" disabled>
+              📋 複製 AutoCAD 指令
+            </button>
+          </div>
         </div>
+      </div>
+
+      <div class="cad-scr-hint-row">
+        <div id="txtScrHint" class="cad-scr-hint">
+          點擊複製後，切換至 AutoCAD 下方指令列按 <code>Ctrl + V</code> 即可自動繪製
+        </div>
+        <div id="scrCopyToast" class="scr-copy-toast"></div>
       </div>
 
       <div class="search-row">
@@ -1032,6 +1365,16 @@
           </tbody>
         </table>
       </div>
+
+      <!-- Quick Open Google My Maps + KML Import Guide -->
+      <div class="mymaps-guide">
+        <div id="txtMyMapsGuide" class="mymaps-guide-text">
+          <strong>匯入 Google My Maps 步驟：</strong>① 點擊右側按鈕開啟 Google My Maps → ② 建立新地圖（或開啟現有地圖）→ ③ 在左側圖層點擊「<strong>匯入</strong>」，直接拖曳剛剛下載的 <strong>.kml</strong>（推薦，完整保留點、線、弧與文字）或 <strong>.xlsx / .csv</strong> 檔案即可顯示。
+        </div>
+        <a id="btnOpenMyMaps" class="btn btn-mymaps-open" href="https://mymaps.google.com" target="_blank" rel="noopener noreferrer">
+          🗺️ 開啟 Google My Maps
+        </a>
+      </div>
     </section>
 
     <div id="txtFooter" class="footer-note">
@@ -1053,11 +1396,29 @@
           pageTitle: "TWD97 TM2 座標轉換工具 → Google My Maps",
           title: "TWD97 TM2 座標轉換工具 → Google My Maps",
           subtitle: "高精度大地測量座標轉換工具（誤差 < 1 mm），由 TWD97 TM2 (121°E) 轉換至 WGS84，並直接匯出 Excel (.xlsx) / KML (.kml)",
-          step1: "匯入測量資料（.txt / .csv 或直接貼上文字）",
+          step1: "匯入測量資料（.txt / .csv / .dxf 或直接貼上文字）",
           dropAria: "選擇測量檔案",
           dropMain: "將檔案拖曳至此處，或點擊選擇檔案",
           dropSub: "支援 .txt、.csv 格式（以逗號、Tab 或空白分隔）",
           btnPickFile: "選擇測量檔案 (.txt / .csv)",
+          dxfDropAria: "選擇 DXF 圖面檔案",
+          dxfDropMain: "拖曳或選擇 CAD 圖面檔 (.dxf)",
+          dxfDropSub: "支援 POINT、LINE、LWPOLYLINE、POLYLINE、ARC、CIRCLE、TEXT/MTEXT",
+          btnPickDxf: "選擇 DXF 圖面檔 (.dxf)",
+          dxfLoaded: (name, kb) => `已載入圖面：${name} (${kb} KB)`,
+          dxfBannerTitle: (count, layers) => `📐 DXF 圖面模式：共轉換 ${count} 個圖元（${layers} 個圖層）`,
+          btnClearDxf: "清除 DXF",
+          btnExportCsv: "📄 下載 CSV 檔案 (.csv)",
+          scrHeightLabel: "字高：",
+          btnCopyScr: "📋 複製 AutoCAD 指令",
+          btnCopyScrDone: "✓ 已複製！",
+          scrCopyToastMsg: "✓ 已複製！請點擊 AutoCAD 指令列並按 Ctrl + V",
+          scrHintHtml: "點擊複製後，切換至 AutoCAD 下方指令列按 <code>Ctrl + V</code> 即可自動繪製",
+          btnOpenMyMaps: "🗺️ 開啟 Google My Maps",
+          myMapsGuideHtml: "<strong>匯入 Google My Maps 步驟：</strong>① 點擊右側按鈕開啟 Google My Maps → ② 建立新地圖（或開啟現有地圖）→ ③ 在左側圖層點擊「<strong>匯入</strong>」，直接拖曳剛剛下載的 <strong>.kml</strong>（推薦，完整保留點、線、弧與文字）或 <strong>.xlsx / .csv</strong> 檔案即可顯示。",
+          errReadDxf: "無法讀取 DXF 檔案，請確認為標準 ASCII 格式之 .dxf 圖面檔。",
+          errEmptyDxf: "此 DXF 檔案中未找到支援的圖元（POINT、LINE、LWPOLYLINE、POLYLINE、ARC、CIRCLE、TEXT/MTEXT），請確認檔案是否為 ASCII DXF 且圖元位於模型空間。",
+          statDxfFeatures: (featCount, ptCount) => `DXF 圖元：${featCount} 個（座標點：${ptCount}）`,
           pasteLabel: "或於下方直接貼上文字資料：",
           btnSample: "載入範例資料",
           btnClear: "清除資料",
@@ -1078,7 +1439,7 @@
           step2: "預覽轉換結果 & 匯出 Google My Maps 檔案",
           statValid: n => `已讀取總點數：${n}`,
           statSkipped: n => `已略過：${n} 列（標題／無效資料）`,
-          btnExportXlsx: "📊 下載 Excel 檔案 (.xlsx) 供 Google My Maps 使用",
+          btnExportXlsx: "📊 下載 Excel 檔案 (.xlsx)",
           btnExportKml: "📍 下載 KML 檔案 (.kml) 供 Google My Maps 使用",
           searchPlaceholder: "依點名 (Name) 快速搜尋...",
           tableHint: "Excel 匯出將完整保留 Lat/Lon 小數位（通用格式 General），並以小數點後 3 位（0.000）格式化 Y、X、Z。",
@@ -1116,11 +1477,29 @@
           pageTitle: "Chuyển đổi tọa độ TWD97 TM2 (121°E) sang Google My Maps",
           title: "Chuyển đổi tọa độ TWD97 TM2 → Google My Maps",
           subtitle: "Công cụ chuyển đổi trắc địa độ chính xác cao (< 1 mm) từ TWD97 TM2 (121°E) sang WGS84 và xuất trực tiếp Excel (.xlsx) / KML (.kml)",
-          step1: "Nhập dữ liệu đo đạc (.txt / .csv hoặc dán trực tiếp)",
+          step1: "Nhập dữ liệu đo đạc (.txt / .csv / .dxf hoặc dán trực tiếp)",
           dropAria: "Chọn file đo đạc",
           dropMain: "Kéo thả file vào đây hoặc bấm để chọn",
           dropSub: "Hỗ trợ định dạng .txt, .csv (ngăn cách bằng dấu phẩy, Tab hoặc khoảng trắng)",
           btnPickFile: "Chọn file đo đạc (.txt / .csv)",
+          dxfDropAria: "Chọn file bản vẽ DXF",
+          dxfDropMain: "Kéo thả hoặc chọn file bản vẽ CAD (.dxf)",
+          dxfDropSub: "Hỗ trợ POINT, LINE, LWPOLYLINE, POLYLINE, ARC, CIRCLE, TEXT/MTEXT",
+          btnPickDxf: "Chọn file bản vẽ (.dxf)",
+          dxfLoaded: (name, kb) => `Đã nạp bản vẽ: ${name} (${kb} KB)`,
+          dxfBannerTitle: (count, layers) => `📐 Chế độ bản vẽ DXF: Đã chuyển ${count} đối tượng (${layers} layer)`,
+          btnClearDxf: "Xóa DXF",
+          btnExportCsv: "📄 Tải file CSV (.csv)",
+          scrHeightLabel: "Chiều cao chữ:",
+          btnCopyScr: "📋 Copy lệnh AutoCAD",
+          btnCopyScrDone: "✓ Đã copy!",
+          scrCopyToastMsg: "✓ Đã copy! Nhấp vào khung lệnh AutoCAD và nhấn Ctrl + V",
+          scrHintHtml: "Bấm Copy, chuyển sang thanh lệnh AutoCAD phía dưới và nhấn <code>Ctrl + V</code> để vẽ ngay",
+          btnOpenMyMaps: "🗺️ Mở Google My Maps",
+          myMapsGuideHtml: "<strong>Cách nhập vào Google My Maps:</strong> ① Bấm nút bên cạnh để mở Google My Maps → ② Tạo bản đồ mới (hoặc mở bản đồ sẵn có) → ③ Ở lớp bản đồ bên trái bấm <strong>Nhập (Import)</strong> và kéo thả file <strong>.kml</strong> vừa tải (khuyên dùng — giữ đủ điểm, đường, cung tròn và chữ) hoặc file <strong>.xlsx / .csv</strong>.",
+          errReadDxf: "Không thể đọc file DXF. Vui lòng kiểm tra file đúng định dạng ASCII .dxf.",
+          errEmptyDxf: "Không tìm thấy đối tượng hỗ trợ (POINT, LINE, LWPOLYLINE, POLYLINE, ARC, CIRCLE, TEXT/MTEXT) trong file DXF này. Hãy kiểm tra file là ASCII DXF và đối tượng nằm trong Model Space.",
+          statDxfFeatures: (featCount, ptCount) => `Đối tượng DXF: ${featCount} (tọa độ: ${ptCount})`,
           pasteLabel: "Hoặc dán nhanh dữ liệu text vào ô bên dưới:",
           btnSample: "Dữ liệu mẫu",
           btnClear: "Xóa dữ liệu",
@@ -1141,7 +1520,7 @@
           step2: "Xem trước kết quả & Xuất file cho Google My Maps",
           statValid: n => `Tổng số điểm đã đọc: ${n}`,
           statSkipped: n => `Bỏ qua: ${n} dòng (tiêu đề/không hợp lệ)`,
-          btnExportXlsx: "📊 Tải file Excel (.xlsx) cho Google My Maps",
+          btnExportXlsx: "📊 Tải file Excel (.xlsx)",
           btnExportKml: "📍 Tải file KML (.kml) cho Google My Maps",
           searchPlaceholder: "Tìm nhanh theo Tên điểm (Name)...",
           tableHint: "Excel xuất đủ chữ số lẻ (General) cho Lat/Lon và 3 chữ số thập phân (0.000) cho Y, X, Z.",
@@ -1265,10 +1644,25 @@
       let parsedPoints = [];
       let skippedCount = 0;
 
+      // DXF state
+      let activeMode = "text"; // "text" | "dxf"
+      let dxfRawText = "";
+      let dxfParsedData = null; // { entities, layerColors, counts, layers }
+      let dxfFeatures = [];     // converted KML-ready features
+      let dxfFileInfoState = null; // null | { name, kb }
+
       const dropzone = document.getElementById("dropzone");
       const btnPickFile = document.getElementById("btnPickFile");
       const fileInput = document.getElementById("fileInput");
       const fileInfo = document.getElementById("fileInfo");
+      const dxfDropzone = document.getElementById("dxfDropzone");
+      const btnPickDxf = document.getElementById("btnPickDxf");
+      const dxfFileInput = document.getElementById("dxfFileInput");
+      const dxfFileInfo = document.getElementById("dxfFileInfo");
+      const dxfBanner = document.getElementById("dxfBanner");
+      const dxfBannerTitle = document.getElementById("dxfBannerTitle");
+      const dxfTags = document.getElementById("dxfTags");
+      const btnClearDxf = document.getElementById("btnClearDxf");
       const rawInput = document.getElementById("rawInput");
       const btnSample = document.getElementById("btnSample");
       const btnClear = document.getElementById("btnClear");
@@ -1284,6 +1678,11 @@
       const statSkipped = document.getElementById("statSkipped");
       const btnExportXlsx = document.getElementById("btnExportXlsx");
       const btnExportKml = document.getElementById("btnExportKml");
+      const btnExportCsv = document.getElementById("btnExportCsv");
+      const btnCopyScr = document.getElementById("btnCopyScr");
+      const scrCopyToast = document.getElementById("scrCopyToast");
+      const scrTextHeight = document.getElementById("scrTextHeight");
+      let scrCopyTimer = null;
       const searchInput = document.getElementById("searchInput");
       const previewBody = document.getElementById("previewBody");
       const langZhBtn = document.getElementById("langZhBtn");
@@ -1324,6 +1723,11 @@
         document.getElementById("txtDropMain").textContent = dict.dropMain;
         document.getElementById("txtDropSub").textContent = dict.dropSub;
         btnPickFile.textContent = dict.btnPickFile;
+        dxfDropzone.setAttribute("aria-label", dict.dxfDropAria);
+        document.getElementById("txtDxfDropMain").textContent = dict.dxfDropMain;
+        document.getElementById("txtDxfDropSub").textContent = dict.dxfDropSub;
+        btnPickDxf.textContent = dict.btnPickDxf;
+        btnClearDxf.textContent = dict.btnClearDxf;
         document.getElementById("txtPasteLabel").textContent = dict.pasteLabel;
         btnSample.textContent = dict.btnSample;
         btnClear.textContent = dict.btnClear;
@@ -1343,6 +1747,17 @@
         document.getElementById("txtStep2").textContent = dict.step2;
         btnExportXlsx.textContent = dict.btnExportXlsx;
         btnExportKml.textContent = dict.btnExportKml;
+        btnExportCsv.textContent = dict.btnExportCsv;
+        document.getElementById("txtScrHeightLabel").textContent = dict.scrHeightLabel;
+        if (!scrCopyTimer) {
+          btnCopyScr.textContent = dict.btnCopyScr;
+        } else {
+          btnCopyScr.textContent = dict.btnCopyScrDone;
+          scrCopyToast.textContent = dict.scrCopyToastMsg;
+        }
+        document.getElementById("txtScrHint").innerHTML = dict.scrHintHtml;
+        document.getElementById("btnOpenMyMaps").textContent = dict.btnOpenMyMaps;
+        document.getElementById("txtMyMapsGuide").innerHTML = dict.myMapsGuideHtml;
         searchInput.placeholder = dict.searchPlaceholder;
         document.getElementById("txtTableHint").textContent = dict.tableHint;
         document.getElementById("txtFooter").textContent = dict.footer;
@@ -1367,6 +1782,8 @@
         langViBtn.classList.toggle("active", lang === "vi");
 
         renderFileInfo();
+        renderDxfFileInfo();
+        renderDxfBanner();
         if (lastErrorKey) {
           errorAlertMsg.textContent = dict[lastErrorKey];
         }
@@ -1387,6 +1804,40 @@
           fileInfo.textContent = dict.sampleLoaded;
         }
         fileInfo.style.display = "inline-block";
+      }
+
+      function renderDxfFileInfo() {
+        const dict = t();
+        if (!dxfFileInfoState) {
+          dxfFileInfo.textContent = "";
+          dxfFileInfo.style.display = "none";
+          return;
+        }
+        dxfFileInfo.textContent = dict.dxfLoaded(dxfFileInfoState.name, dxfFileInfoState.kb);
+        dxfFileInfo.style.display = "inline-block";
+      }
+
+      function renderDxfBanner() {
+        const dict = t();
+        if (activeMode !== "dxf" || !dxfParsedData) {
+          dxfBanner.classList.remove("visible");
+          return;
+        }
+        dxfBannerTitle.textContent = dict.dxfBannerTitle(
+          dxfFeatures.length.toLocaleString(dict.locale),
+          dxfParsedData.layers.size.toLocaleString(dict.locale)
+        );
+        const order = ["POINT", "LINE", "LWPOLYLINE", "POLYLINE", "ARC", "CIRCLE", "TEXT", "MTEXT"];
+        const tags = [];
+        for (let i = 0; i < order.length; i++) {
+          const k = order[i];
+          const cnt = dxfParsedData.counts[k] || 0;
+          if (cnt > 0) {
+            tags.push(`<span class="dxf-tag">${k}: ${cnt.toLocaleString(dict.locale)}</span>`);
+          }
+        }
+        dxfTags.innerHTML = tags.join("");
+        dxfBanner.classList.add("visible");
       }
 
       /* =====================================================================
@@ -1425,6 +1876,8 @@
       }
 
       function processData() {
+        activeMode = "text";
+        dxfBanner.classList.remove("visible");
         hideError();
         const text = rawInput.value.replace(/^\uFEFF/, "");
         const lines = text.split(/\r?\n/);
@@ -1444,25 +1897,35 @@
           let y = NaN;
           let x = NaN;
           let z = 0;
+          let zRaw = "";
 
           if (currentPreset === "NYXZ") {
             if (cols.length < 3) { skipped++; continue; }
             name = cols[0];
             y = parseNumberStrict(cols[1]);
             x = parseNumberStrict(cols[2]);
-            z = cols.length >= 4 && cols[3] !== "" ? parseNumberStrict(cols[3]) : 0;
+            if (cols.length >= 4 && cols[3] !== "") {
+              zRaw = cols[3].trim();
+              z = parseNumberStrict(zRaw);
+            }
           } else if (currentPreset === "NXYZ") {
             if (cols.length < 3) { skipped++; continue; }
             name = cols[0];
             x = parseNumberStrict(cols[1]);
             y = parseNumberStrict(cols[2]);
-            z = cols.length >= 4 && cols[3] !== "" ? parseNumberStrict(cols[3]) : 0;
+            if (cols.length >= 4 && cols[3] !== "") {
+              zRaw = cols[3].trim();
+              z = parseNumberStrict(zRaw);
+            }
           } else if (currentPreset === "INYXZ") {
             if (cols.length < 4) { skipped++; continue; }
             name = cols[1];
             y = parseNumberStrict(cols[2]);
             x = parseNumberStrict(cols[3]);
-            z = cols.length >= 5 && cols[4] !== "" ? parseNumberStrict(cols[4]) : 0;
+            if (cols.length >= 5 && cols[4] !== "") {
+              zRaw = cols[4].trim();
+              z = parseNumberStrict(zRaw);
+            }
           } else if (currentPreset === "NYX") {
             if (cols.length < 3) { skipped++; continue; }
             name = cols[0];
@@ -1494,7 +1957,8 @@
             lon: lon,
             y: y,
             x: x,
-            z: z
+            z: z,
+            zRaw: zRaw
           });
         }
 
@@ -1524,16 +1988,26 @@
 
       function updateStats() {
         const dict = t();
-        statValid.textContent = dict.statValid(parsedPoints.length.toLocaleString(dict.locale));
-        if (skippedCount > 0) {
-          statSkipped.textContent = dict.statSkipped(skippedCount.toLocaleString(dict.locale));
-          statSkipped.style.display = "inline-block";
-        } else {
+        if (activeMode === "dxf" && dxfParsedData) {
+          statValid.textContent = dict.statDxfFeatures(
+            dxfFeatures.length.toLocaleString(dict.locale),
+            parsedPoints.length.toLocaleString(dict.locale)
+          );
           statSkipped.style.display = "none";
+        } else {
+          statValid.textContent = dict.statValid(parsedPoints.length.toLocaleString(dict.locale));
+          if (skippedCount > 0) {
+            statSkipped.textContent = dict.statSkipped(skippedCount.toLocaleString(dict.locale));
+            statSkipped.style.display = "inline-block";
+          } else {
+            statSkipped.style.display = "none";
+          }
         }
 
-        const hasData = parsedPoints.length > 0;
-        btnExportXlsx.disabled = !hasData;
+        const hasData = parsedPoints.length > 0 || (activeMode === "dxf" && dxfFeatures.length > 0);
+        btnExportXlsx.disabled = parsedPoints.length === 0;
+        btnExportCsv.disabled = parsedPoints.length === 0;
+        btnCopyScr.disabled = parsedPoints.length === 0;
         btnExportKml.disabled = !hasData;
       }
 
@@ -1662,7 +2136,121 @@
       }
 
       /* =====================================================================
-       * 6. 匯出 KML (.kml) 供 Google My Maps 使用（離線可用）
+       * 5B. 匯出 CSV (.csv) 供 Google My Maps 使用（UTF-8 BOM，離線可用）
+       * ===================================================================== */
+      function csvEscape(val) {
+        const s = String(val);
+        if (/[",\r\n]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function exportCsv() {
+        if (parsedPoints.length === 0) return;
+        const rows = ["Name,Latitude,Longitude,Y,X,Z"];
+        for (let i = 0; i < parsedPoints.length; i++) {
+          const p = parsedPoints[i];
+          rows.push(
+            `${csvEscape(p.name)},${p.lat},${p.lon},${p.y.toFixed(3)},${p.x.toFixed(3)},${p.z.toFixed(3)}`
+          );
+        }
+        const blob = new Blob(["\uFEFF" + rows.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${currentFileBaseName}_mymaps.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      /* =====================================================================
+       * 5C. 匯出 AutoCAD 腳本 (.scr) — 於 (X, Y, Z) 繪製 POINT 並標註單行 TEXT（點名*高程）
+       *     無 UTF-8 BOM + CRLF，避免 AutoCAD SCRIPT 指令讀取異常
+       * ===================================================================== */
+      function buildAutoCadScript() {
+        let textH = parseFloat(scrTextHeight.value);
+        if (!Number.isFinite(textH) || textH <= 0) textH = 1.0;
+        const hStr = String(Number(textH.toFixed(4)));
+        const dxLabel = textH * 0.5;
+
+        const lines = [];
+        // 關閉物件鎖點避免座標偏移
+        lines.push("_.OSMODE 0");
+        // 建立並切換至單一圖層 POINT_LABEL
+        lines.push("_-LAYER");
+        lines.push("_M");
+        lines.push("POINT_LABEL");
+        lines.push("");
+
+        for (let i = 0; i < parsedPoints.length; i++) {
+          const p = parsedPoints[i];
+          const xStr = p.x.toFixed(3);
+          const yStr = p.y.toFixed(3);
+          const zStr = p.z.toFixed(3);
+          const tx = (p.x + dxLabel).toFixed(3);
+          const cleanName = String(p.name).replace(/[\r\n]+/g, " ").trim() || `P${i + 1}`;
+
+          // 保留原始高程小數位；若無高程則僅顯示點名
+          let zLabel = "";
+          if (typeof p.zRaw === "string" && p.zRaw !== "") {
+            zLabel = p.zRaw;
+          } else if (p.zRaw === undefined && p.z !== 0) {
+            zLabel = zStr;
+          }
+          const singleLineLabel = zLabel !== "" ? `${cleanName}*${zLabel}` : cleanName;
+
+          lines.push("_.POINT");
+          lines.push(`${xStr},${yStr},${zStr}`);
+          lines.push("_-TEXT");
+          lines.push(`${tx},${yStr},${zStr}`);
+          lines.push(hStr);
+          lines.push("0");
+          lines.push(singleLineLabel);
+        }
+
+        // 自動縮放至全部點位範圍
+        lines.push("_.ZOOM");
+        lines.push("_E");
+        lines.push("");
+
+        return lines.join("\r\n");
+      }
+
+      function copyAutoCadCommands() {
+        if (parsedPoints.length === 0) return;
+        const scriptText = buildAutoCadScript();
+
+        const onCopied = function () {
+          const dict = t();
+          btnCopyScr.textContent = dict.btnCopyScrDone;
+          btnCopyScr.classList.add("copied");
+          scrCopyToast.textContent = dict.scrCopyToastMsg;
+          scrCopyToast.classList.add("visible");
+          if (scrCopyTimer) clearTimeout(scrCopyTimer);
+          scrCopyTimer = setTimeout(function () {
+            scrCopyTimer = null;
+            btnCopyScr.textContent = t().btnCopyScr;
+            btnCopyScr.classList.remove("copied");
+            scrCopyToast.classList.remove("visible");
+          }, 4000);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(scriptText).then(onCopied).catch(function () {
+            fallbackCopyText(scriptText);
+            onCopied();
+          });
+        } else {
+          fallbackCopyText(scriptText);
+          onCopied();
+        }
+      }
+
+      /* =====================================================================
+       * 6. 匯出 KML (.kml) 供 Google My Maps 使用（支援文字點位與 DXF 圖元）
        * ===================================================================== */
       function escapeXml(str) {
         return String(str)
@@ -1673,7 +2261,30 @@
           .replace(/'/g, "&apos;");
       }
 
+      // AutoCAD ACI 顏色轉 KML AABBGGRR 格式（高對比適合衛星圖檢視）
+      function aciToKmlColor(aci) {
+        const map = {
+          1: "ff2b2bff", // 紅 (Red)
+          2: "ff00e5ff", // 黃 (Yellow)
+          3: "ff22c55e", // 綠 (Green)
+          4: "ffffe600", // 青 (Cyan)
+          5: "ffff6622", // 藍 (Blue)
+          6: "ffff33ee", // 洋紅 (Magenta)
+          7: "ff00aaff", // 白/黑預設改亮橘黃方便在底圖辨識
+          8: "ff94a3b8", // 灰
+          9: "ffcbd5e1", // 淺灰
+          30: "ff0088ff", // 橘
+          40: "ff00ccff"
+        };
+        const idx = Math.abs(parseInt(aci, 10) || 0);
+        return map[idx] || "ff00aaff";
+      }
+
       function exportKml() {
+        if (activeMode === "dxf") {
+          exportDxfKml();
+          return;
+        }
         if (parsedPoints.length === 0) return;
 
         const lbl = t().kmlLabels;
@@ -1726,6 +2337,102 @@
         chunks.push('  </Document>\n</kml>\n');
 
         const blob = new Blob(chunks, { type: "application/vnd.google-earth.kml+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${currentFileBaseName}_mymaps.kml`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportDxfKml() {
+        if (dxfFeatures.length === 0) return;
+
+        const docName = escapeXml(`${currentFileBaseName}_mymaps`);
+        const styleIds = new Map();
+        const styleChunks = [];
+
+        styleChunks.push(
+          '    <Style id="dxfPointStyle">\n' +
+          '      <IconStyle>\n' +
+          '        <scale>0.9</scale>\n' +
+          '        <Icon><href>http://maps.google.com/mapfiles/kml/pushpin/red-pushpin.png</href></Icon>\n' +
+          '        <hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>\n' +
+          '      </IconStyle>\n' +
+          '      <LabelStyle><scale>0.8</scale></LabelStyle>\n' +
+          '    </Style>\n'
+        );
+
+        const placemarkChunks = [];
+        for (let i = 0; i < dxfFeatures.length; i++) {
+          const f = dxfFeatures[i];
+          const safeName = escapeXml(f.name);
+          const safeLayer = escapeXml(f.layer || "0");
+          const safeType = escapeXml(f.dxfType);
+
+          if (f.geomType === "Point") {
+            const c = f.coords[0];
+            const zStr = c.z.toFixed(3);
+            placemarkChunks.push(
+              '    <Placemark>\n' +
+              `      <name>${safeName}</name>\n` +
+              '      <styleUrl>#dxfPointStyle</styleUrl>\n' +
+              '      <ExtendedData>\n' +
+              `        <Data name="Layer"><value>${safeLayer}</value></Data>\n` +
+              `        <Data name="Type"><value>${safeType}</value></Data>\n` +
+              `        <Data name="Y"><value>${c.y.toFixed(3)}</value></Data>\n` +
+              `        <Data name="X"><value>${c.x.toFixed(3)}</value></Data>\n` +
+              `        <Data name="Z"><value>${zStr}</value></Data>\n` +
+              '      </ExtendedData>\n' +
+              `      <Point><coordinates>${c.lon},${c.lat},${zStr}</coordinates></Point>\n` +
+              '    </Placemark>\n'
+            );
+          } else if (f.geomType === "LineString" && f.coords.length >= 2) {
+            const kmlColor = aciToKmlColor(f.aciColor);
+            let stId = styleIds.get(kmlColor);
+            if (!stId) {
+              stId = `line_${kmlColor}`;
+              styleIds.set(kmlColor, stId);
+              styleChunks.push(
+                `    <Style id="${stId}">\n` +
+                '      <LineStyle>\n' +
+                `        <color>${kmlColor}</color>\n` +
+                '        <width>2.5</width>\n' +
+                '      </LineStyle>\n' +
+                '    </Style>\n'
+              );
+            }
+            const coordStr = f.coords.map(c => `${c.lon},${c.lat},${c.z.toFixed(3)}`).join(" ");
+            placemarkChunks.push(
+              '    <Placemark>\n' +
+              `      <name>${safeName}</name>\n` +
+              `      <styleUrl>#${stId}</styleUrl>\n` +
+              '      <ExtendedData>\n' +
+              `        <Data name="Layer"><value>${safeLayer}</value></Data>\n` +
+              `        <Data name="Type"><value>${safeType}</value></Data>\n` +
+              '      </ExtendedData>\n' +
+              '      <LineString>\n' +
+              '        <tessellate>1</tessellate>\n' +
+              `        <coordinates>${coordStr}</coordinates>\n` +
+              '      </LineString>\n' +
+              '    </Placemark>\n'
+            );
+          }
+        }
+
+        const kmlParts = [
+          '<?xml version="1.0" encoding="UTF-8"?>\n',
+          '<kml xmlns="http://www.opengis.net/kml/2.2">\n',
+          '  <Document>\n',
+          `    <name>${docName}</name>\n`,
+          styleChunks.join(""),
+          placemarkChunks.join(""),
+          '  </Document>\n</kml>\n'
+        ];
+
+        const blob = new Blob(kmlParts, { type: "application/vnd.google-earth.kml+xml;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -1847,7 +2554,11 @@
       });
 
       crsSelect.addEventListener("change", function () {
-        processData();
+        if (activeMode === "dxf" && dxfParsedData) {
+          processDxfData();
+        } else {
+          processData();
+        }
         computeQuickFromInputs(false);
       });
 
@@ -1862,6 +2573,529 @@
       searchInput.addEventListener("input", renderTable);
       btnExportXlsx.addEventListener("click", exportExcel);
       btnExportKml.addEventListener("click", exportKml);
+      btnExportCsv.addEventListener("click", exportCsv);
+      btnCopyScr.addEventListener("click", copyAutoCadCommands);
+
+      /* =====================================================================
+       * 7B. DXF 圖面解析與 TWD97 TM2 -> WGS84 轉換（純前端，支援離線）
+       *     支援圖元：POINT, LINE, LWPOLYLINE, POLYLINE, ARC, CIRCLE, TEXT, MTEXT
+       * ===================================================================== */
+      function cleanDxfText(raw) {
+        if (!raw) return "";
+        return String(raw)
+          .replace(/\\P/gi, " ")
+          .replace(/\\~/g, " ")
+          .replace(/\\[A-Za-z][^;]*;/g, "")
+          .replace(/[{}]/g, "")
+          .replace(/%%[cCdDpP]/g, function (m) {
+            const c = m.charAt(2).toLowerCase();
+            if (c === "d") return "°";
+            if (c === "p") return "±";
+            if (c === "c") return "Ø";
+            return "";
+          })
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      // 依 AutoCAD bulge 值（b = tan(theta/4)）插補圓弧點
+      function expandBulgeSegment(p1, p2, bulge) {
+        if (!bulge || Math.abs(bulge) < 1e-6) return [];
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const chord = Math.hypot(dx, dy);
+        if (chord < 1e-6) return [];
+
+        const theta = 4 * Math.atan(bulge);
+        const radius = chord / (2 * Math.sin(Math.abs(theta) / 2));
+        if (!Number.isFinite(radius) || radius > 1e8) return [];
+
+        const midX = (p1.x + p2.x) / 2;
+        const midY = (p1.y + p2.y) / 2;
+        const distToCenter = (chord / 2) * ((1 - bulge * bulge) / (2 * bulge));
+        const perpX = -dy / chord;
+        const perpY = dx / chord;
+        const cx = midX + perpX * distToCenter;
+        const cy = midY + perpY * distToCenter;
+
+        const startAngle = Math.atan2(p1.y - cy, p1.x - cx);
+        const steps = Math.max(4, Math.min(36, Math.ceil(Math.abs(theta) / (Math.PI / 18))));
+        const pts = [];
+        for (let s = 1; s < steps; s++) {
+          const frac = s / steps;
+          const ang = startAngle + theta * frac;
+          pts.push({
+            x: cx + radius * Math.cos(ang),
+            y: cy + radius * Math.sin(ang),
+            z: p1.z + (p2.z - p1.z) * frac
+          });
+        }
+        return pts;
+      }
+
+      function expandPolylineWithBulge(verts, isClosed) {
+        if (verts.length === 0) return [];
+        const out = [];
+        const len = verts.length;
+        const segCount = isClosed ? len : len - 1;
+        for (let i = 0; i < segCount; i++) {
+          const a = verts[i];
+          const b = verts[(i + 1) % len];
+          out.push({ x: a.x, y: a.y, z: a.z });
+          if (a.bulge && Math.abs(a.bulge) > 1e-6) {
+            const arcPts = expandBulgeSegment(a, b, a.bulge);
+            for (let k = 0; k < arcPts.length; k++) out.push(arcPts[k]);
+          }
+        }
+        if (isClosed) {
+          out.push({ x: verts[0].x, y: verts[0].y, z: verts[0].z });
+        } else {
+          const last = verts[len - 1];
+          out.push({ x: last.x, y: last.y, z: last.z });
+        }
+        return out;
+      }
+
+      function parseDxfText(dxfText) {
+        const lines = dxfText.replace(/^\uFEFF/, "").split(/\r?\n/);
+        const layerColors = {};
+        const entities = [];
+        const counts = {};
+        const layers = new Set();
+
+        let section = "";
+        let inTables = false;
+        let inEntities = false;
+
+        // 狀態暫存
+        let curTableType = "";
+        let curLayerName = "";
+        let curLayerColor = 7;
+
+        let curEnt = null;
+        let curPoly = null; // 處理 POLYLINE + VERTEX + SEQEND
+        let curVertex = null;
+
+        function commitLayer() {
+          if (curLayerName) {
+            layerColors[curLayerName] = curLayerColor;
+          }
+          curLayerName = "";
+          curLayerColor = 7;
+        }
+
+        function commitEntity(ent) {
+          if (!ent || ent.paperSpace) return;
+          const type = ent.type;
+          if (type === "POINT") {
+            if (!Number.isFinite(ent.x) || !Number.isFinite(ent.y)) return;
+            entities.push({
+              type: "POINT",
+              layer: ent.layer || "0",
+              color: ent.color,
+              pts: [{ x: ent.x, y: ent.y, z: ent.z || 0 }]
+            });
+          } else if (type === "TEXT" || type === "MTEXT") {
+            if (!Number.isFinite(ent.x) || !Number.isFinite(ent.y)) return;
+            const txt = cleanDxfText((ent.textPrefix || "") + (ent.text || ""));
+            entities.push({
+              type: type,
+              layer: ent.layer || "0",
+              color: ent.color,
+              text: txt || type,
+              pts: [{ x: ent.x, y: ent.y, z: ent.z || 0 }]
+            });
+          } else if (type === "LINE") {
+            if (!Number.isFinite(ent.x) || !Number.isFinite(ent.y) || !Number.isFinite(ent.x2) || !Number.isFinite(ent.y2)) return;
+            entities.push({
+              type: "LINE",
+              layer: ent.layer || "0",
+              color: ent.color,
+              pts: [
+                { x: ent.x, y: ent.y, z: ent.z || 0 },
+                { x: ent.x2, y: ent.y2, z: ent.z2 || 0 }
+              ]
+            });
+          } else if (type === "LWPOLYLINE") {
+            if (!ent.verts || ent.verts.length < 2) return;
+            const isClosed = (ent.flags & 1) !== 0;
+            const elev = ent.elev || 0;
+            const normVerts = ent.verts.map(v => ({ x: v.x, y: v.y, z: elev, bulge: v.bulge || 0 }));
+            const expanded = expandPolylineWithBulge(normVerts, isClosed);
+            entities.push({
+              type: "LWPOLYLINE",
+              layer: ent.layer || "0",
+              color: ent.color,
+              pts: expanded
+            });
+          } else if (type === "POLYLINE") {
+            if (!ent.verts || ent.verts.length < 2) return;
+            const isClosed = (ent.flags & 1) !== 0;
+            const expanded = expandPolylineWithBulge(ent.verts, isClosed);
+            entities.push({
+              type: "POLYLINE",
+              layer: ent.layer || "0",
+              color: ent.color,
+              pts: expanded
+            });
+          } else if (type === "ARC") {
+            if (!Number.isFinite(ent.x) || !Number.isFinite(ent.y) || !Number.isFinite(ent.r) || ent.r <= 0) return;
+            const sa = (ent.startAngle || 0) * Math.PI / 180;
+            let ea = (ent.endAngle || 0) * Math.PI / 180;
+            while (ea <= sa) ea += 2 * Math.PI;
+            const span = ea - sa;
+            const steps = Math.max(8, Math.min(48, Math.ceil(span / (Math.PI / 18))));
+            const pts = [];
+            for (let s = 0; s <= steps; s++) {
+              const ang = sa + span * (s / steps);
+              pts.push({
+                x: ent.x + ent.r * Math.cos(ang),
+                y: ent.y + ent.r * Math.sin(ang),
+                z: ent.z || 0
+              });
+            }
+            entities.push({
+              type: "ARC",
+              layer: ent.layer || "0",
+              color: ent.color,
+              pts: pts
+            });
+          } else if (type === "CIRCLE") {
+            if (!Number.isFinite(ent.x) || !Number.isFinite(ent.y) || !Number.isFinite(ent.r) || ent.r <= 0) return;
+            const steps = 36;
+            const pts = [];
+            for (let s = 0; s <= steps; s++) {
+              const ang = (2 * Math.PI * s) / steps;
+              pts.push({
+                x: ent.x + ent.r * Math.cos(ang),
+                y: ent.y + ent.r * Math.sin(ang),
+                z: ent.z || 0
+              });
+            }
+            entities.push({
+              type: "CIRCLE",
+              layer: ent.layer || "0",
+              color: ent.color,
+              center: { x: ent.x, y: ent.y, z: ent.z || 0 },
+              pts: pts
+            });
+          } else {
+            return;
+          }
+
+          counts[type] = (counts[type] || 0) + 1;
+          layers.add(ent.layer || "0");
+        }
+
+        const totalLines = lines.length;
+        for (let i = 0; i < totalLines - 1; i += 2) {
+          const code = lines[i].trim();
+          const val = lines[i + 1].trim();
+
+          if (code === "0" && val === "SECTION") {
+            if (i + 3 < totalLines && lines[i + 2].trim() === "2") {
+              section = lines[i + 3].trim().toUpperCase();
+              inTables = section === "TABLES";
+              inEntities = section === "ENTITIES";
+              i += 2;
+            }
+            continue;
+          }
+
+          if (code === "0" && val === "ENDSEC") {
+            if (inTables && curTableType === "LAYER") commitLayer();
+            if (inEntities) {
+              if (curVertex && curPoly) { curPoly.verts.push(curVertex); curVertex = null; }
+              if (curPoly) { commitEntity(curPoly); curPoly = null; }
+              if (curEnt) { commitEntity(curEnt); curEnt = null; }
+            }
+            inTables = false;
+            inEntities = false;
+            section = "";
+            continue;
+          }
+
+          // 讀取圖層顏色
+          if (inTables) {
+            if (code === "0") {
+              if (curTableType === "LAYER") commitLayer();
+              curTableType = val.toUpperCase();
+            } else if (curTableType === "LAYER") {
+              if (code === "2") curLayerName = val;
+              else if (code === "62") curLayerColor = Math.abs(parseInt(val, 10) || 7);
+            }
+            continue;
+          }
+
+          // 讀取 ENTITIES
+          if (inEntities) {
+            if (code === "0") {
+              const tName = val.toUpperCase();
+              if (curPoly) {
+                if (tName === "VERTEX") {
+                  if (curVertex) curPoly.verts.push(curVertex);
+                  curVertex = { x: NaN, y: NaN, z: 0, bulge: 0 };
+                  continue;
+                } else if (tName === "SEQEND") {
+                  if (curVertex) { curPoly.verts.push(curVertex); curVertex = null; }
+                  commitEntity(curPoly);
+                  curPoly = null;
+                  continue;
+                } else {
+                  if (curVertex) { curPoly.verts.push(curVertex); curVertex = null; }
+                  commitEntity(curPoly);
+                  curPoly = null;
+                }
+              }
+
+              if (curEnt) {
+                commitEntity(curEnt);
+                curEnt = null;
+              }
+
+              if (tName === "POLYLINE") {
+                curPoly = { type: "POLYLINE", layer: "0", color: 256, flags: 0, verts: [], paperSpace: false };
+              } else if (
+                tName === "POINT" || tName === "LINE" || tName === "LWPOLYLINE" ||
+                tName === "ARC" || tName === "CIRCLE" || tName === "TEXT" || tName === "MTEXT"
+              ) {
+                curEnt = {
+                  type: tName,
+                  layer: "0",
+                  color: 256,
+                  flags: 0,
+                  elev: 0,
+                  verts: [],
+                  paperSpace: false,
+                  text: "",
+                  textPrefix: ""
+                };
+              }
+              continue;
+            }
+
+            // POLYLINE / VERTEX 屬性
+            if (curPoly) {
+              if (curVertex) {
+                if (code === "10") curVertex.x = Number(val);
+                else if (code === "20") curVertex.y = Number(val);
+                else if (code === "30") curVertex.z = Number(val) || 0;
+                else if (code === "42") curVertex.bulge = Number(val) || 0;
+              } else {
+                if (code === "8") curPoly.layer = val;
+                else if (code === "62") curPoly.color = Math.abs(parseInt(val, 10) || 256);
+                else if (code === "67") curPoly.paperSpace = val === "1";
+                else if (code === "70") curPoly.flags = parseInt(val, 10) || 0;
+              }
+              continue;
+            }
+
+            if (!curEnt) continue;
+
+            if (code === "8") curEnt.layer = val;
+            else if (code === "62") curEnt.color = Math.abs(parseInt(val, 10) || 256);
+            else if (code === "67") curEnt.paperSpace = val === "1";
+            else if (curEnt.type === "LWPOLYLINE") {
+              if (code === "10") {
+                curEnt.verts.push({ x: Number(val), y: NaN, bulge: 0 });
+              } else if (code === "20" && curEnt.verts.length > 0) {
+                curEnt.verts[curEnt.verts.length - 1].y = Number(val);
+              } else if (code === "42" && curEnt.verts.length > 0) {
+                curEnt.verts[curEnt.verts.length - 1].bulge = Number(val) || 0;
+              } else if (code === "38") {
+                curEnt.elev = Number(val) || 0;
+              } else if (code === "70") {
+                curEnt.flags = parseInt(val, 10) || 0;
+              }
+            } else {
+              if (code === "10") curEnt.x = Number(val);
+              else if (code === "20") curEnt.y = Number(val);
+              else if (code === "30") curEnt.z = Number(val) || 0;
+              else if (code === "11") curEnt.x2 = Number(val);
+              else if (code === "21") curEnt.y2 = Number(val);
+              else if (code === "31") curEnt.z2 = Number(val) || 0;
+              else if (code === "40") curEnt.r = Number(val);
+              else if (code === "50") curEnt.startAngle = Number(val) || 0;
+              else if (code === "51") curEnt.endAngle = Number(val) || 0;
+              else if (code === "1") curEnt.text = val;
+              else if (code === "3") curEnt.textPrefix += val;
+            }
+          }
+        }
+
+        return { entities, layerColors, counts, layers };
+      }
+
+      function processDxfData() {
+        if (!dxfParsedData) return;
+        hideError();
+        activeMode = "dxf";
+        swapAlert.style.display = "none";
+
+        const is119 = crsSelect.value === "3825";
+        const lon0Deg = is119 ? 119.0 : 121.0;
+        badgeCrs.textContent = is119 ? "EPSG:3825 → EPSG:4326" : "EPSG:3826 → EPSG:4326";
+
+        const features = [];
+        const tablePoints = [];
+        const ents = dxfParsedData.entities;
+        const layerColors = dxfParsedData.layerColors;
+
+        for (let i = 0; i < ents.length; i++) {
+          const e = ents[i];
+          const aci = (e.color && e.color !== 256) ? e.color : (layerColors[e.layer] || 7);
+          const convCoords = [];
+
+          for (let j = 0; j < e.pts.length; j++) {
+            const pt = e.pts[j];
+            if (!Number.isFinite(pt.x) || !Number.isFinite(pt.y)) continue;
+            const { lat, lon } = twd97ToWgs84(pt.x, pt.y, lon0Deg);
+            if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+            convCoords.push({ lat, lon, x: pt.x, y: pt.y, z: pt.z || 0 });
+          }
+
+          if (convCoords.length === 0) continue;
+
+          if (e.type === "POINT" || e.type === "TEXT" || e.type === "MTEXT") {
+            const label = e.type === "POINT" ? `${e.layer}_PT_${i + 1}` : e.text;
+            const c = convCoords[0];
+            features.push({
+              geomType: "Point",
+              dxfType: e.type,
+              layer: e.layer,
+              aciColor: aci,
+              name: label,
+              coords: [c]
+            });
+            tablePoints.push({ name: label, lat: c.lat, lon: c.lon, y: c.y, x: c.x, z: c.z });
+          } else if (convCoords.length >= 2) {
+            const baseLabel = `${e.layer}_${e.type}_${i + 1}`;
+            features.push({
+              geomType: "LineString",
+              dxfType: e.type,
+              layer: e.layer,
+              aciColor: aci,
+              name: baseLabel,
+              coords: convCoords
+            });
+
+            // 表格與 Excel/CSV 列出代表性座標點（避免圓弧插補產生過多冗餘列）
+            if (e.type === "CIRCLE" && e.center) {
+              const { lat, lon } = twd97ToWgs84(e.center.x, e.center.y, lon0Deg);
+              tablePoints.push({ name: `${baseLabel}_Center`, lat, lon, y: e.center.y, x: e.center.x, z: e.center.z || 0 });
+            } else if (e.type === "ARC") {
+              const mid = convCoords[Math.floor(convCoords.length / 2)];
+              tablePoints.push({ name: `${baseLabel}_Mid`, lat: mid.lat, lon: mid.lon, y: mid.y, x: mid.x, z: mid.z });
+            } else if (e.type === "LINE") {
+              const s = convCoords[0];
+              const end = convCoords[convCoords.length - 1];
+              tablePoints.push({ name: `${baseLabel}_P1`, lat: s.lat, lon: s.lon, y: s.y, x: s.x, z: s.z });
+              tablePoints.push({ name: `${baseLabel}_P2`, lat: end.lat, lon: end.lon, y: end.y, x: end.x, z: end.z });
+            } else {
+              // LWPOLYLINE / POLYLINE：取每條線之起點與終點（若頂點數 <= 20 則全列）
+              if (convCoords.length <= 20) {
+                for (let k = 0; k < convCoords.length; k++) {
+                  const v = convCoords[k];
+                  tablePoints.push({ name: `${baseLabel}_P${k + 1}`, lat: v.lat, lon: v.lon, y: v.y, x: v.x, z: v.z });
+                }
+              } else {
+                const s = convCoords[0];
+                const m = convCoords[Math.floor(convCoords.length / 2)];
+                const end = convCoords[convCoords.length - 1];
+                tablePoints.push({ name: `${baseLabel}_Start`, lat: s.lat, lon: s.lon, y: s.y, x: s.x, z: s.z });
+                tablePoints.push({ name: `${baseLabel}_Mid`, lat: m.lat, lon: m.lon, y: m.y, x: m.x, z: m.z });
+                tablePoints.push({ name: `${baseLabel}_End`, lat: end.lat, lon: end.lon, y: end.y, x: end.x, z: end.z });
+              }
+            }
+          }
+        }
+
+        dxfFeatures = features;
+        parsedPoints = tablePoints;
+        skippedCount = 0;
+
+        if (features.length === 0) {
+          showErrorKey("errEmptyDxf");
+        }
+
+        renderDxfBanner();
+        updateStats();
+        renderTable();
+      }
+
+      function handleDxfFile(file) {
+        if (!file) return;
+        const base = file.name.replace(/\.[^/.]+$/, "").trim();
+        currentFileBaseName = base || "dxf_drawing";
+        dxfFileInfoState = { name: file.name, kb: (file.size / 1024).toFixed(1) };
+        renderDxfFileInfo();
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          dxfRawText = e.target.result || "";
+          try {
+            dxfParsedData = parseDxfText(dxfRawText);
+            processDxfData();
+          } catch (_) {
+            showErrorKey("errReadDxf");
+          }
+        };
+        reader.onerror = function () {
+          showErrorKey("errReadDxf");
+        };
+        reader.readAsText(file, "UTF-8");
+      }
+
+      btnPickDxf.addEventListener("click", function (e) {
+        e.stopPropagation();
+        dxfFileInput.click();
+      });
+
+      dxfDropzone.addEventListener("click", function () {
+        dxfFileInput.click();
+      });
+
+      dxfDropzone.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          dxfFileInput.click();
+        }
+      });
+
+      dxfFileInput.addEventListener("change", function () {
+        if (this.files && this.files[0]) {
+          handleDxfFile(this.files[0]);
+          this.value = "";
+        }
+      });
+
+      dxfDropzone.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        dxfDropzone.classList.add("dragover");
+      });
+
+      dxfDropzone.addEventListener("dragleave", function () {
+        dxfDropzone.classList.remove("dragover");
+      });
+
+      dxfDropzone.addEventListener("drop", function (e) {
+        e.preventDefault();
+        dxfDropzone.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleDxfFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      btnClearDxf.addEventListener("click", function () {
+        dxfRawText = "";
+        dxfParsedData = null;
+        dxfFeatures = [];
+        dxfFileInfoState = null;
+        renderDxfFileInfo();
+        activeMode = "text";
+        renderDxfBanner();
+        processData();
+      });
 
       /* =====================================================================
        * 8. 單點快速定位 / 貼上 LINE 座標訊息（工地手機速查）
