@@ -1374,6 +1374,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
       max-height: 440px;
       background: #ffffff;
     }
@@ -1490,9 +1491,106 @@
       background: #0369a1;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 767px) {
+      .exc-card {
+        padding: 13px 12px;
+      }
+      .exc-upload-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+        gap: 8px;
+      }
+      .exc-upload-bar .paste-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+        width: 100%;
+      }
+      .exc-upload-bar .paste-actions .btn {
+        width: 100%;
+        min-height: 40px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+        padding: 7px 8px;
+        font-size: 0.82rem;
+      }
+      #btnPickExcFile {
+        grid-column: 1 / -1;
+      }
+      .exc-files-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .exc-file-search {
+        max-width: 100%;
+        width: 100%;
+        font-size: 16px;
+        padding: 7px 10px;
+      }
+      .exc-file-item {
+        padding: 8px 9px;
+        align-items: flex-start;
+      }
+      .exc-file-item-name {
+        white-space: normal;
+        word-break: break-word;
+        line-height: 1.35;
+      }
+      .exc-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .exc-toolbar .exc-select,
+      .exc-toolbar .exc-search {
+        width: 100%;
+        min-width: 0;
+      }
+      .exc-active-bar {
+        padding: 11px 10px;
+        gap: 9px;
+      }
       .exc-active-inputs {
         grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .exc-active-inputs .exc-field {
+        grid-column: 1 / -1;
+      }
+      .exc-ref-inline {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+      }
+      .exc-ref-inline .exc-input {
+        width: 100%;
+        min-width: 0;
+      }
+      .btn-apply-all {
+        width: 100%;
+        min-height: 42px;
+        font-size: 0.88rem;
+      }
+      .exc-mini-hero {
+        min-width: 0;
+        padding: 8px 10px;
+      }
+      .exc-mini-val {
+        font-size: 1.12rem;
+        word-break: break-word;
+      }
+      .exc-sheet-wrap {
+        max-height: 380px;
+      }
+      .exc-table {
+        font-size: 0.82rem;
+      }
+      .exc-table thead th,
+      .exc-table tbody td {
+        padding: 6px 6px;
       }
       .exc-input,
       .exc-select,
@@ -4359,14 +4457,14 @@
           keep.push(c);
         }
 
-        // 排序：路名(若有) → 里程 → 開挖深度: → 其餘欄位依原順序
+        // 排序：里程 → 開挖深度: 置於最前（手機開啟免橫向捲動即見），接著路名(若有)與其餘欄位
         const ordered = [];
         const pushUnique = idx => {
           if (idx !== -1 && keep.includes(idx) && !ordered.includes(idx)) ordered.push(idx);
         };
-        pushUnique(m.road);
         pushUnique(m.station);
         pushUnique(m.depth);
+        pushUnique(m.road);
         for (let i = 0; i < keep.length; i++) {
           pushUnique(keep[i]);
         }
