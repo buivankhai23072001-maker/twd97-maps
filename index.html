@@ -1081,6 +1081,739 @@
       color: #9a3412;
     }
 
+    /* App Tiles Dock (Step 3 Volume + Step 4 Excavation) */
+    .app-tiles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .vol-tile-wrap {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    /* Step 4: Excavation App Tile & Card */
+    .exc-tile {
+      border-color: rgba(217, 119, 6, 0.45);
+      border-top-color: #d97706;
+    }
+    .exc-tile:hover {
+      box-shadow: 0 12px 30px rgba(217, 119, 6, 0.22);
+      border-color: #d97706;
+    }
+    .step-num-exc {
+      background: #d97706;
+    }
+    .exc-badge {
+      background: linear-gradient(135deg, #b45309 0%, #ea580c 100%);
+    }
+    .exc-tile-expand {
+      color: #b45309;
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+    .exc-tile-summary {
+      color: #b45309;
+    }
+    .exc-card {
+      border-top: 3px solid #d97706;
+      display: none;
+    }
+    .exc-card.expanded {
+      display: block;
+    }
+    .btn-exc-collapse {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .btn-exc-collapse:hover {
+      background: #ffedd5;
+      color: #7c2d12;
+    }
+    .exc-upload-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px dashed #fdba74;
+      margin-bottom: 12px;
+    }
+    .exc-file-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #9a3412;
+    }
+    .exc-files-panel {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 251, 235, 0.92);
+      border: 1px solid #fde68a;
+    }
+    .exc-files-panel.visible {
+      display: flex;
+    }
+    .exc-files-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .exc-files-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+    .exc-file-search {
+      flex: 1 1 180px;
+      max-width: 280px;
+      border: 1px solid #fcd34d;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+    .exc-file-search:focus {
+      border-color: #d97706;
+    }
+    .exc-file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 152px;
+      overflow-y: auto;
+    }
+    .exc-file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .exc-file-item:hover {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .exc-file-item.active {
+      border-color: #d97706;
+      background: #ffedd5;
+      box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.25);
+    }
+    .exc-file-item-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+    .exc-file-item-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .exc-file-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+    .exc-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+    }
+    .exc-meta-chip.range {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .exc-src-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .exc-src-badge.sys {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .exc-src-badge.local {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .exc-file-item-del {
+      border: none;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .exc-file-item-del:hover {
+      background: #fee2e2;
+    }
+    .exc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .exc-toolbar .exc-select {
+      width: auto;
+      min-width: 170px;
+      min-height: 38px;
+      font-size: 0.86rem;
+    }
+    .exc-toolbar .exc-search {
+      flex: 1 1 200px;
+      min-height: 38px;
+      font-size: 0.86rem;
+    }
+    .exc-active-bar {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(255, 247, 237, 0.94);
+      border: 1.5px solid #fdba74;
+      margin-bottom: 10px;
+    }
+    .exc-active-bar.visible {
+      display: flex;
+    }
+    .exc-active-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .exc-active-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #9a3412;
+    }
+    .exc-active-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+    .exc-mini-hero {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #b45309 0%, #ea580c 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-height: 42px;
+      justify-content: center;
+    }
+    .exc-mini-hero.overdig {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+    }
+    .exc-mini-hero.neutral {
+      background: #ffffff;
+      border: 1.5px solid #fed7aa;
+      color: #0f172a;
+    }
+    .exc-mini-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .exc-mini-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .exc-sheet-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      max-height: 440px;
+      background: #ffffff;
+    }
+    .exc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 620px;
+    }
+    .exc-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #fff7ed;
+      color: #7c2d12;
+      font-weight: 700;
+      padding: 8px 9px;
+      border-bottom: 2px solid #fed7aa;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .exc-table tbody td {
+      padding: 5px 7px;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .exc-table tbody tr {
+      cursor: pointer;
+    }
+    .exc-table tbody tr.selected-row {
+      background: #ffedd5 !important;
+    }
+    .exc-cell-input {
+      width: 86px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: right;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+    }
+    .exc-cell-input.rod-col {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .exc-cell-input:focus {
+      border-color: #ea580c;
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.2);
+      background: #ffffff;
+    }
+    .exc-depth-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.86rem;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .exc-depth-pill.overdig {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+    .exc-targetrod-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .exc-formula-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #7c2d12;
+      background: #ffffff;
+      border: 1px solid #fed7aa;
+      border-radius: 7px;
+      padding: 5px 9px;
+      word-break: break-all;
+    }
+
+    .exc-ref-inline {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .exc-ref-inline .exc-input {
+      flex: 1;
+      min-width: 82px;
+    }
+    .btn-apply-all {
+      background: #0284c7;
+      color: #ffffff;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      min-height: 42px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .btn-apply-all:hover {
+      background: #0369a1;
+    }
+
+    @media (max-width: 720px) {
+      .exc-active-inputs {
+        grid-template-columns: 1fr 1fr;
+      }
+      .exc-input,
+      .exc-select,
+      .exc-cell-input {
+        font-size: 16px;
+      }
+    }
+
+    .vol-tile {
+      width: 256px;
+      max-width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(5, 150, 105, 0.45);
+      border-top: 4px solid var(--success);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      text-align: left;
+    }
+
+    .vol-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(5, 122, 85, 0.22);
+      border-color: var(--success);
+    }
+
+    .vol-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vol-tile-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .vol-m3-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .vol-tile-expand {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--success);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .vol-tile-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .vol-tile-summary {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--success);
+      min-height: 20px;
+    }
+
+    .vol-tile-summary.muted {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .vol-card {
+      border-top: 3px solid var(--success);
+      display: none;
+    }
+
+    .vol-card.expanded {
+      display: block;
+    }
+
+    .vol-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .vol-card-header .card-title {
+      margin-bottom: 0;
+    }
+
+    .btn-vol-collapse {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .btn-vol-collapse:hover {
+      background: #d1fae5;
+      color: #064e3b;
+    }
+
+    .step-num-vol {
+      background: var(--success);
+    }
+
+    .vol-top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .vol-source-note {
+      font-size: 0.82rem;
+      color: #065f46;
+      font-weight: 600;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .vol-paste-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .vol-paste-input {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.92);
+      outline: none;
+    }
+
+    .vol-paste-input:focus {
+      border-color: var(--success);
+      box-shadow: 0 0 0 3px rgba(5, 122, 85, 0.14);
+    }
+
+    .vol-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(236, 253, 245, 0.85);
+      border: 1px solid #a7f3d0;
+    }
+
+    .vol-base-ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #065f46;
+    }
+
+    .vol-base-input {
+      width: 98px;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+      text-align: right;
+      outline: none;
+    }
+
+    .vol-base-input:focus {
+      border-color: var(--success);
+      box-shadow: 0 0 0 2px rgba(5, 122, 85, 0.16);
+    }
+
+    .btn-minz {
+      background: #059669;
+      color: #ffffff;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+    }
+    .btn-minz:hover {
+      background: #047857;
+    }
+
+    .vol-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .vol-stat-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .vol-stat {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d1fae5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .vol-stat.highlight {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      border-color: #065f46;
+      color: #ffffff;
+    }
+
+    .vol-stat-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .vol-stat.highlight .vol-stat-label {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .vol-stat-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .vol-stat.highlight .vol-stat-val {
+      color: #ffffff;
+      font-size: 1.16rem;
+    }
+
+    .vol-warn {
+      font-size: 0.82rem;
+      color: #b45309;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .exc-ref-inline {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .exc-ref-inline .exc-input {
+      flex: 1;
+      min-width: 82px;
+    }
+    .btn-apply-all {
+      background: #0284c7;
+      color: #ffffff;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      min-height: 42px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .btn-apply-all:hover {
+      background: #0369a1;
+    }
+
+    @media (max-width: 720px) {
+      .vol-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .vol-stat.highlight {
+        grid-column: 1 / -1;
+      }
+    }
+
     .footer-note {
       text-align: center;
       font-size: 0.78rem;
@@ -1377,6 +2110,188 @@
       </div>
     </section>
 
+    <!-- Compact App Tiles Dock (Step 3 Volume + Step 4 Excavation) -->
+    <div id="appTilesRow" class="app-tiles-row">
+      <div id="volTileWrap" class="vol-tile-wrap">
+        <button type="button" id="volTileBtn" class="vol-tile" aria-expanded="false" aria-controls="volCardExpanded">
+          <div class="vol-tile-top">
+            <div class="vol-tile-icon">
+              <span class="step-num step-num-vol">3</span>
+              <span class="vol-m3-badge">m³</span>
+            </div>
+            <span id="txtVolExpand" class="vol-tile-expand">展開 ▾</span>
+          </div>
+          <div id="txtVolTileTitle" class="vol-tile-title">土方 / 砂石堆體積計算 (m³)</div>
+          <div id="volTileSummary" class="vol-tile-summary muted">點擊展開計算體積與匯出報表</div>
+        </button>
+      </div>
+
+      <div id="excTileWrap" class="vol-tile-wrap">
+        <button type="button" id="excTileBtn" class="vol-tile exc-tile" aria-expanded="false" aria-controls="excCardExpanded">
+          <div class="vol-tile-top">
+            <div class="vol-tile-icon">
+              <span class="step-num step-num-exc">4</span>
+              <span class="vol-m3-badge exc-badge">⛏️ 開挖</span>
+            </div>
+            <span id="txtExcExpand" class="vol-tile-expand exc-tile-expand">展開 ▾</span>
+          </div>
+          <div id="txtExcTileTitle" class="vol-tile-title">開挖資料查詢與存檔</div>
+          <div id="excTileSummary" class="vol-tile-summary exc-tile-summary muted">尚未儲存開挖表（點擊匯入）</div>
+        </button>
+      </div>
+    </div>
+
+    <section id="volCardExpanded" class="card vol-card">
+      <div class="vol-card-header">
+        <div class="card-title">
+          <span class="step-num step-num-vol">3</span>
+          <span id="txtVolTitle">土方 / 砂石堆體積計算 (m³) — Delaunay TIN 三角網與 Excel 報表</span>
+        </div>
+        <button type="button" id="btnVolCollapse" class="btn btn-vol-collapse">收合 ▴</button>
+      </div>
+
+      <div class="vol-paste-wrap">
+        <div class="vol-top-controls">
+          <span id="volSourceNote" class="vol-source-note">資料來源：尚未匯入點位</span>
+          <div class="paste-actions">
+            <button type="button" class="btn btn-ghost" id="btnVolUseStep1">📥 帶入步驟 1 點位</button>
+            <button type="button" class="btn btn-ghost" id="btnVolClear">清除</button>
+          </div>
+        </div>
+        <textarea id="volRawInput" class="vol-paste-input" spellcheck="false"
+          placeholder="可直接留空自動沿用步驟 1 的點位，或在此單獨貼上料堆測量點（點名, Y 北距, X 東距, Z 高程）：&#10;P1,2769941.038,271016.023,57.264"></textarea>
+      </div>
+
+      <div class="vol-bar">
+        <div class="vol-base-ctrl">
+          <label for="volBaseZ" id="txtVolBaseLabel">基準底高程 Z底 (m)：</label>
+          <input type="number" id="volBaseZ" class="vol-base-input" step="0.001" placeholder="0.000" />
+          <button type="button" id="btnAutoMinZ" class="btn btn-minz">取最小 Z</button>
+        </div>
+        <button type="button" id="btnExportVolXlsx" class="btn btn-success" disabled>
+          📊 匯出體積計算報表 (.xlsx)
+        </button>
+      </div>
+
+      <div id="volWarn" class="vol-warn"></div>
+
+      <div class="vol-grid">
+        <div class="vol-stat">
+          <span id="txtVolLblTri" class="vol-stat-label">三角網數量 (TIN)</span>
+          <span id="volValTri" class="vol-stat-val">0</span>
+        </div>
+        <div class="vol-stat">
+          <span id="txtVolLblArea" class="vol-stat-label">底面總面積 (m²)</span>
+          <span id="volValArea" class="vol-stat-val">—</span>
+        </div>
+        <div class="vol-stat">
+          <span id="txtVolLblAvgH" class="vol-stat-label">平均高度 (m)</span>
+          <span id="volValAvgH" class="vol-stat-val">—</span>
+        </div>
+        <div class="vol-stat">
+          <span id="txtVolLblUpperArea" class="vol-stat-label">上層平面面積 S上 (m²)</span>
+          <span id="volValUpperArea" class="vol-stat-val">—</span>
+          <span id="volValUpperCount" class="vol-stat-sub"></span>
+        </div>
+        <div class="vol-stat">
+          <span id="txtVolLblLowerArea" class="vol-stat-label">下層平面面積 S下 (m²)</span>
+          <span id="volValLowerArea" class="vol-stat-val">—</span>
+          <span id="volValLowerCount" class="vol-stat-sub"></span>
+        </div>
+        <div class="vol-stat highlight">
+          <span id="txtVolLblVolume" class="vol-stat-label">總估算體積 (m³)</span>
+          <span id="volValVolume" class="vol-stat-val">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Interactive Excel Spreadsheet for Field Excavation -->
+    <section id="excCardExpanded" class="card exc-card">
+      <div class="vol-card-header">
+        <div class="card-title">
+          <span class="step-num step-num-exc">4</span>
+          <span id="txtExcTitle">開挖資料查詢與存檔（網頁直接填表計算・即時存檔）</span>
+        </div>
+        <button type="button" id="btnExcCollapse" class="btn btn-exc-collapse">收合 ▴</button>
+      </div>
+
+      <div class="exc-upload-bar">
+        <div id="excFileStatus" class="exc-file-status">尚未載入開挖資料表（支援多選 .xlsx / .csv，自動存於本機瀏覽器）</div>
+        <div class="paste-actions">
+          <button type="button" class="btn btn-scr" id="btnPickExcFile">📂 新增開挖 Excel（可多選）</button>
+          <button type="button" class="btn btn-success" id="btnExportExcXlsx" disabled>📥 下載已填寫 Excel (.xlsx)</button>
+          <button type="button" class="btn btn-ghost" id="btnClearExcData" disabled>🗑️ 清除全部檔案</button>
+          <input type="file" id="excFileInput" accept=".xlsx,.xls,.csv,text/csv" multiple hidden />
+        </div>
+      </div>
+
+      <!-- Multi-file Saved Library & Quick Search -->
+      <div id="excFilesPanel" class="exc-files-panel">
+        <div class="exc-files-head">
+          <span id="excFilesCount" class="exc-files-count">已存檔案：0 個</span>
+          <input type="text" id="excFileSearchInput" class="exc-file-search" autocomplete="off"
+            placeholder="🔍 搜尋已存檔名..." />
+        </div>
+        <div id="excFileList" class="exc-file-list"></div>
+      </div>
+
+      <div class="exc-toolbar">
+        <select id="excSheetSelect" class="exc-select" disabled>
+          <option value="">—</option>
+        </select>
+        <input type="text" id="excSearchInput" class="exc-input exc-search" autocomplete="off"
+          placeholder="篩選里程 / 路名..." disabled />
+      </div>
+
+      <!-- Quick-Edit Bar for Selected Row (Thumb-Friendly on Mobile) -->
+      <div id="excActiveBar" class="exc-active-bar">
+        <div class="exc-active-top">
+          <span id="excActiveTitle" class="exc-active-title">目前選取列：—</span>
+        </div>
+        <div class="exc-active-inputs">
+          <div class="exc-field">
+            <label for="excRodInput" id="txtExcRodLbl">尺高 (m)</label>
+            <input type="text" id="excRodInput" class="exc-input" inputmode="decimal" autocomplete="off" placeholder="1.450" />
+          </div>
+          <div class="exc-field">
+            <label for="excRefInput" id="txtExcRefLbl">參考高程 (m)</label>
+            <div class="exc-ref-inline">
+              <input type="text" id="excRefInput" class="exc-input" inputmode="decimal" autocomplete="off" placeholder="60.500" />
+              <button type="button" id="btnExcApplyAllRef" class="btn btn-apply-all" title="套用至全部列">⬇ 套用至全部列</button>
+            </div>
+          </div>
+          <div id="excDepthBox" class="exc-mini-hero">
+            <span id="txtExcDepthLbl" class="exc-mini-lbl">開挖深度 (m)</span>
+            <span id="excDepthVal" class="exc-mini-val">—</span>
+          </div>
+          <div class="exc-mini-hero neutral">
+            <span id="txtExcTargetLbl" class="exc-mini-lbl">目標高程</span>
+            <span id="excTargetVal" class="exc-mini-val">—</span>
+          </div>
+        </div>
+        <div id="excFormulaLine" class="exc-formula-line"></div>
+      </div>
+
+      <!-- Full Interactive Excel Table -->
+      <div class="exc-sheet-wrap">
+        <table class="exc-table">
+          <thead id="excTableHead">
+            <tr>
+              <th>#</th>
+              <th id="thExcEmpty">請先匯入開挖 Excel (.xlsx / .csv)</th>
+            </tr>
+          </thead>
+          <tbody id="excTableBody">
+            <tr>
+              <td colspan="2" class="empty-state" id="tdExcEmpty">
+                尚未載入開挖資料表。點擊上方「選擇開挖 Excel」即可顯示完整表格並直接於格子內輸入尺高即時計算。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <div id="txtFooter" class="footer-note">
       轉換演算法：Krüger / Karney 橫麥卡托反算（GRS80，k₀ = 0.9999，橫坐標偏移 FE = 250000 m）— 與 PROJ / pyproj EPSG:3826 → EPSG:4326 一致。全程於瀏覽器本機端運算，不需上傳資料。
     </div>
@@ -1414,6 +2329,65 @@
           btnCopyScrDone: "✓ 已複製！",
           scrCopyToastMsg: "✓ 已複製！請點擊 AutoCAD 指令列並按 Ctrl + V",
           scrHintHtml: "點擊複製後，切換至 AutoCAD 下方指令列按 <code>Ctrl + V</code> 即可自動繪製",
+          volTitle: "土方 / 砂石堆體積計算 (m³) — Delaunay TIN 三角網與 Excel 報表",
+          volTileTitle: "土方 / 砂石堆體積計算 (m³)",
+          volExpand: "展開 ▾",
+          volCollapse: "收合 ▴",
+          volTileIdle: "點擊展開計算體積與匯出報表",
+          volBaseLabel: "基準底高程 Z底 (m)：",
+          btnAutoMinZ: "取最小 Z",
+          btnVolUseStep1: "📥 帶入步驟 1 點位",
+          btnVolClear: "清除",
+          volRawPlaceholder: "可直接留空自動沿用步驟 1 的點位，或在此單獨貼上料堆測量點（點名, Y 北距, X 東距, Z 高程）：\nP1,2769941.038,271016.023,57.264",
+          btnExportVolXlsx: "📊 匯出體積計算報表 (.xlsx)",
+          volLblTri: "三角網數量 (TIN)",
+          volLblArea: "底面總面積 (m²)",
+          volLblAvgH: "平均高度 (m)",
+          volLblUpperArea: "上層平面面積 S上 (m²)",
+          volLblLowerArea: "下層平面面積 S下 (m²)",
+          volPtsUnit: n => `${n} 點`,
+          volLblVolume: "總估算體積 (m³)",
+          volSrcEmpty: "資料來源：尚未匯入含 Z 高程之點位",
+          volSrcStep1: n => `資料來源：自動沿用步驟 1（${n} 點有效高程）`,
+          volSrcCustom: n => `資料來源：本區獨立貼上資料（${n} 點有效高程）`,
+          volNeedMorePts: "需至少 3 個不共線且含有效高程 Z 的點位才能建立 Delaunay TIN 三角網計算體積。",
+          volZeroWarn: "提示：所有三角網平均高程均低於或等於基準底高程 Z底，計算體積為 0.000 m³。",
+          excTileTitle: "開挖資料查詢與存檔",
+          excTileIdle: "尚未儲存開挖表（點擊匯入）",
+          excTileSaved: (count, name) => count > 1 ? `已存 ${count} 檔｜${name}` : `${name}`,
+          excTitle: "開挖資料查詢與存檔（支援多檔管理・網頁填表即時計算）",
+          excFileEmpty: "尚未載入開挖資料表（支援多選 .xlsx / .csv，自動存於本機瀏覽器）",
+          excFileSavedStatus: (name, sheets, rows, time) => `✓ 目前開啟：${name}（${sheets} 工作表／${rows} 列，儲存：${time}）`,
+          btnPickExcFile: "📂 新增開挖 Excel（可多選）",
+          btnExportExcXlsx: "📥 下載已填寫 Excel (.xlsx)",
+          btnClearExcData: "🗑️ 清除全部檔案",
+          excFilesCount: n => `已存檔案清單：共 ${n} 個檔案`,
+          excFileSearchPlaceholder: "🔍 搜尋已存檔名...",
+          excFileMeta: (sheets, rows) => `${sheets} 工作表・${rows} 列`,
+          excFileRange: (r) => `里程 ${r}`,
+          excFileSysUnloaded: "系統內建檔案（點擊立即載入）",
+          excFileSysLoading: "正在載入系統檔案...",
+          excFileSysErr: "無法載入系統檔案，請確認 data_excavation/ 內已上傳該檔。",
+          excBadgeSys: "系統內建",
+          excBadgeLocal: "本機已存",
+          excFileActiveTag: "開啟中",
+          excFileDelTitle: "刪除此檔案",
+          excFileNoMatch: "找不到符合檔名的已存檔案。",
+          excSearchPlaceholder: "篩選里程 / 路名 / 關鍵字...",
+          excActiveRowTitle: (rowNum, label) => `目前選取第 ${rowNum} 列：${label}`,
+          excRodLbl: "尺高 (m)",
+          excRefLbl: "參考高程 (m)",
+          btnExcApplyAllRef: "⬇ 套用至全部列",
+          excDepthLbl: "開挖深度 (m)",
+          excDepthOverLbl: "開挖深度 (⚠ 超挖)",
+          excTargetLbl: "目標高程",
+          excEmptyTh: "請先匯入開挖 Excel (.xlsx / .csv)",
+          excEmptyTd: "尚未載入開挖資料表。點擊上方「選擇開挖 Excel」即可顯示完整表格並直接於格子內輸入尺高即時計算。",
+          excNoFilterMatch: "找不到符合篩選條件的資料列。",
+          excFormulaNeedRodRef: (target) => `目標高程 = ${target} m（輸入「尺高」與「參考高程」即自動計算開挖深度）`,
+          excFormulaFull: (ref, rod, cur, target, depth) => `驗算：(${ref} + ${rod}) - ${target} = ${cur} - ${target} = ${depth} m`,
+          excErrRead: "無法讀取開挖檔案，請確認為標準 .xlsx 或 .csv 格式。",
+          excErrNoData: "此檔案中沒有可讀取的資料列。",
           btnOpenMyMaps: "🗺️ 開啟 Google My Maps",
           myMapsGuideHtml: "<strong>匯入 Google My Maps 步驟：</strong>① 點擊右側按鈕開啟 Google My Maps → ② 建立新地圖（或開啟現有地圖）→ ③ 在左側圖層點擊「<strong>匯入</strong>」，直接拖曳剛剛下載的 <strong>.kml</strong>（推薦，完整保留點、線、弧與文字）或 <strong>.xlsx / .csv</strong> 檔案即可顯示。",
           errReadDxf: "無法讀取 DXF 檔案，請確認為標準 ASCII 格式之 .dxf 圖面檔。",
@@ -1495,6 +2469,65 @@
           btnCopyScrDone: "✓ Đã copy!",
           scrCopyToastMsg: "✓ Đã copy! Nhấp vào khung lệnh AutoCAD và nhấn Ctrl + V",
           scrHintHtml: "Bấm Copy, chuyển sang thanh lệnh AutoCAD phía dưới và nhấn <code>Ctrl + V</code> để vẽ ngay",
+          volTitle: "Tính khối lượng đống vật liệu (m³) — Lưới tam giác Delaunay TIN & Báo cáo Excel",
+          volTileTitle: "Tính khối lượng đống sỏi m³",
+          volExpand: "Mở rộng ▾",
+          volCollapse: "Thu gọn ▴",
+          volTileIdle: "Bấm để mở tính khối lượng & xuất Excel",
+          volBaseLabel: "Cao độ đáy chuẩn Zđáy (m):",
+          btnAutoMinZ: "Lấy Z nhỏ nhất",
+          btnVolUseStep1: "📥 Lấy điểm từ Bước 1",
+          btnVolClear: "Xóa",
+          volRawPlaceholder: "Để trống sẽ tự dùng điểm từ Bước 1, hoặc dán riêng danh sách điểm đo đống sỏi (Tên, Y Bắc, X Đông, Z):\nP1,2769941.038,271016.023,57.264",
+          btnExportVolXlsx: "📊 Xuất Excel báo cáo m³ (.xlsx)",
+          volLblTri: "Số tam giác lưới (TIN)",
+          volLblArea: "Tổng diện tích đáy (m²)",
+          volLblAvgH: "Chiều cao trung bình (m)",
+          volLblUpperArea: "Diện tích tầng trên S上 (m²)",
+          volLblLowerArea: "Diện tích tầng dưới S下 (m²)",
+          volPtsUnit: n => `${n} điểm`,
+          volLblVolume: "Tổng khối lượng (m³)",
+          volSrcEmpty: "Nguồn dữ liệu: Chưa có điểm đo có cao độ Z",
+          volSrcStep1: n => `Nguồn dữ liệu: Tự động dùng từ Bước 1 (${n} điểm có Z)`,
+          volSrcCustom: n => `Nguồn dữ liệu: Dán riêng tại mục này (${n} điểm có Z)`,
+          volNeedMorePts: "Cần ít nhất 3 điểm không thẳng hàng và có cao độ Z hợp lệ để chia lưới tam giác Delaunay TIN.",
+          volZeroWarn: "Lưu ý: Cao độ trung bình các tam giác đều nhỏ hơn hoặc bằng Zđáy chuẩn, tổng khối lượng = 0.000 m³.",
+          excTileTitle: "Bảng tính đào cống (Excel)",
+          excTileIdle: "Chưa lưu bảng đào (bấm để nạp)",
+          excTileSaved: (count, name) => count > 1 ? `${count} file｜${name}` : `${name}`,
+          excTitle: "Bảng tính Excel đào cống/mương (Lưu nhiều file・Tự tính trên web)",
+          excFileEmpty: "Chưa nạp bảng đào (chọn nhiều file .xlsx / .csv, tự lưu trên máy)",
+          excFileSavedStatus: (name, sheets, rows, time) => `✓ Đang mở: ${name} (${sheets} sheet / ${rows} dòng, lưu: ${time})`,
+          btnPickExcFile: "📂 Thêm Excel đào (chọn nhiều file)",
+          btnExportExcXlsx: "📥 Tải Excel đã nhập (.xlsx)",
+          btnClearExcData: "🗑️ Xóa tất cả file",
+          excFilesCount: n => `Danh sách đã lưu: ${n} file`,
+          excFileSearchPlaceholder: "🔍 Tìm nhanh theo tên file đã lưu...",
+          excFileMeta: (sheets, rows) => `${sheets} sheet・${rows} dòng`,
+          excFileRange: (r) => `Lý trình ${r}`,
+          excFileSysUnloaded: "File có sẵn trên hệ thống (bấm để mở)",
+          excFileSysLoading: "Đang tải file hệ thống...",
+          excFileSysErr: "Không tải được file hệ thống, vui lòng kiểm tra thư mục data_excavation/.",
+          excBadgeSys: "Hệ thống",
+          excBadgeLocal: "Máy này",
+          excFileActiveTag: "Đang mở",
+          excFileDelTitle: "Xóa file này",
+          excFileNoMatch: "Không tìm thấy file nào khớp tên tìm kiếm.",
+          excSearchPlaceholder: "Lọc nhanh theo lý trình (里程) / tên đường (路名)...",
+          excActiveRowTitle: (rowNum, label) => `Đang chọn dòng ${rowNum}: ${label}`,
+          excRodLbl: "Chiều cao mia 尺高 (m)",
+          excRefLbl: "Cao độ tham chiếu 參考高程 (m)",
+          btnExcApplyAllRef: "⬇ Áp dụng mọi dòng",
+          excDepthLbl: "Độ sâu đào 開挖深度 (m)",
+          excDepthOverLbl: "Độ sâu đào (⚠ Đào quá)",
+          excTargetLbl: "Cao độ mục tiêu",
+          excEmptyTh: "Vui lòng chọn file Excel bảng đào (.xlsx / .csv)",
+          excEmptyTd: "Chưa nạp bảng đào. Bấm nút \"Chọn bảng đào Excel\" ở trên để hiển thị toàn bộ bảng và nhập số trực tiếp như trên Excel.",
+          excNoFilterMatch: "Không có dòng nào khớp với từ khóa lọc.",
+          excFormulaNeedRodRef: (target) => `Cao độ mục tiêu = ${target} m (Nhập 尺高 và 參考高程 để tự nhảy độ sâu đào)`,
+          excFormulaFull: (ref, rod, cur, target, depth) => `Kiểm tra: (${ref} + ${rod}) - ${target} = ${cur} - ${target} = ${depth} m`,
+          excErrRead: "Không thể đọc file bảng đào. Hãy kiểm tra đúng định dạng .xlsx hoặc .csv.",
+          excErrNoData: "Không tìm thấy dòng dữ liệu nào trong file.",
           btnOpenMyMaps: "🗺️ Mở Google My Maps",
           myMapsGuideHtml: "<strong>Cách nhập vào Google My Maps:</strong> ① Bấm nút bên cạnh để mở Google My Maps → ② Tạo bản đồ mới (hoặc mở bản đồ sẵn có) → ③ Ở lớp bản đồ bên trái bấm <strong>Nhập (Import)</strong> và kéo thả file <strong>.kml</strong> vừa tải (khuyên dùng — giữ đủ điểm, đường, cung tròn và chữ) hoặc file <strong>.xlsx / .csv</strong>.",
           errReadDxf: "Không thể đọc file DXF. Vui lòng kiểm tra file đúng định dạng ASCII .dxf.",
@@ -1683,6 +2716,72 @@
       const scrCopyToast = document.getElementById("scrCopyToast");
       const scrTextHeight = document.getElementById("scrTextHeight");
       let scrCopyTimer = null;
+
+      // Step 3: Independent Delaunay TIN Volume Calculator DOM refs & state
+      const volTileWrap = document.getElementById("volTileWrap");
+      const volTileBtn = document.getElementById("volTileBtn");
+      const volTileSummary = document.getElementById("volTileSummary");
+      const volCardExpanded = document.getElementById("volCardExpanded");
+      const btnVolCollapse = document.getElementById("btnVolCollapse");
+      const volRawInput = document.getElementById("volRawInput");
+      const volSourceNote = document.getElementById("volSourceNote");
+      const btnVolUseStep1 = document.getElementById("btnVolUseStep1");
+      const btnVolClear = document.getElementById("btnVolClear");
+      const volBaseZ = document.getElementById("volBaseZ");
+      const btnAutoMinZ = document.getElementById("btnAutoMinZ");
+      const btnExportVolXlsx = document.getElementById("btnExportVolXlsx");
+      const volWarn = document.getElementById("volWarn");
+      const volValTri = document.getElementById("volValTri");
+      const volValArea = document.getElementById("volValArea");
+      const volValAvgH = document.getElementById("volValAvgH");
+      const volValUpperArea = document.getElementById("volValUpperArea");
+      const volValUpperCount = document.getElementById("volValUpperCount");
+      const volValLowerArea = document.getElementById("volValLowerArea");
+      const volValLowerCount = document.getElementById("volValLowerCount");
+      const volValVolume = document.getElementById("volValVolume");
+      let volResult = null;
+      let volWarnKey = null;
+      let volSourceState = { mode: "empty", count: 0 };
+
+      // Step 4: Multi-file Interactive Excavation Excel DOM refs & state
+      const EXC_LEGACY_KEY = "twd97_excavation_sheet_v2";
+      const EXC_FALLBACK_KEY = "twd97_excavation_files_v3";
+      const EXC_ACTIVE_KEY = "twd97_excavation_active_id";
+      const EXC_IDB_NAME = "twd97_exc_files_db";
+      const EXC_IDB_STORE = "files";
+      const excTileWrap = document.getElementById("excTileWrap");
+      const excTileBtn = document.getElementById("excTileBtn");
+      const excTileSummary = document.getElementById("excTileSummary");
+      const excCardExpanded = document.getElementById("excCardExpanded");
+      const btnExcCollapse = document.getElementById("btnExcCollapse");
+      const excFileStatus = document.getElementById("excFileStatus");
+      const btnPickExcFile = document.getElementById("btnPickExcFile");
+      const btnExportExcXlsx = document.getElementById("btnExportExcXlsx");
+      const btnClearExcData = document.getElementById("btnClearExcData");
+      const excFileInput = document.getElementById("excFileInput");
+      const excFilesPanel = document.getElementById("excFilesPanel");
+      const excFilesCount = document.getElementById("excFilesCount");
+      const excFileSearchInput = document.getElementById("excFileSearchInput");
+      const excFileList = document.getElementById("excFileList");
+      const excSheetSelect = document.getElementById("excSheetSelect");
+      const excSearchInput = document.getElementById("excSearchInput");
+      const excActiveBar = document.getElementById("excActiveBar");
+      const excActiveTitle = document.getElementById("excActiveTitle");
+      const excRodInput = document.getElementById("excRodInput");
+      const excRefInput = document.getElementById("excRefInput");
+      const btnExcApplyAllRef = document.getElementById("btnExcApplyAllRef");
+      const excDepthBox = document.getElementById("excDepthBox");
+      const excDepthVal = document.getElementById("excDepthVal");
+      const excTargetVal = document.getElementById("excTargetVal");
+      const excFormulaLine = document.getElementById("excFormulaLine");
+      const excTableHead = document.getElementById("excTableHead");
+      const excTableBody = document.getElementById("excTableBody");
+
+      let excFiles = [];       // Array of { id, fileName, savedAt, sheets }
+      let excActiveFileId = null;
+      let excDb = null;        // Reference to currently active file in excFiles
+      let excSelectedRowIdx = -1;
+      let excSaveTimer = null;
       const searchInput = document.getElementById("searchInput");
       const previewBody = document.getElementById("previewBody");
       const langZhBtn = document.getElementById("langZhBtn");
@@ -1756,6 +2855,49 @@
           scrCopyToast.textContent = dict.scrCopyToastMsg;
         }
         document.getElementById("txtScrHint").innerHTML = dict.scrHintHtml;
+        document.getElementById("txtVolTitle").textContent = dict.volTitle;
+        document.getElementById("txtVolTileTitle").textContent = dict.volTileTitle;
+        document.getElementById("txtVolExpand").textContent = dict.volExpand;
+        btnVolCollapse.textContent = dict.volCollapse;
+        renderVolTileSummary();
+        document.getElementById("txtVolBaseLabel").textContent = dict.volBaseLabel;
+        btnAutoMinZ.textContent = dict.btnAutoMinZ;
+        btnVolUseStep1.textContent = dict.btnVolUseStep1;
+        btnVolClear.textContent = dict.btnVolClear;
+        volRawInput.placeholder = dict.volRawPlaceholder;
+        btnExportVolXlsx.textContent = dict.btnExportVolXlsx;
+        document.getElementById("txtVolLblTri").textContent = dict.volLblTri;
+        document.getElementById("txtVolLblArea").textContent = dict.volLblArea;
+        document.getElementById("txtVolLblAvgH").textContent = dict.volLblAvgH;
+        document.getElementById("txtVolLblUpperArea").textContent = dict.volLblUpperArea;
+        document.getElementById("txtVolLblLowerArea").textContent = dict.volLblLowerArea;
+        document.getElementById("txtVolLblVolume").textContent = dict.volLblVolume;
+        if (volResult) {
+          volValUpperCount.textContent = dict.volPtsUnit(volResult.upperCount);
+          volValLowerCount.textContent = dict.volPtsUnit(volResult.lowerCount);
+        }
+        renderVolSourceNote();
+        if (volWarnKey) {
+          volWarn.textContent = dict[volWarnKey];
+        }
+        // Step 4 Excavation i18n
+        document.getElementById("txtExcExpand").textContent = dict.volExpand;
+        document.getElementById("txtExcTileTitle").textContent = dict.excTileTitle;
+        document.getElementById("txtExcTitle").textContent = dict.excTitle;
+        btnExcCollapse.textContent = dict.volCollapse;
+        btnPickExcFile.textContent = dict.btnPickExcFile;
+        btnExportExcXlsx.textContent = dict.btnExportExcXlsx;
+        btnClearExcData.textContent = dict.btnClearExcData;
+        excFileSearchInput.placeholder = dict.excFileSearchPlaceholder;
+        excSearchInput.placeholder = dict.excSearchPlaceholder;
+        document.getElementById("txtExcRodLbl").textContent = dict.excRodLbl;
+        document.getElementById("txtExcRefLbl").textContent = dict.excRefLbl;
+        btnExcApplyAllRef.textContent = dict.btnExcApplyAllRef;
+        document.getElementById("txtExcTargetLbl").textContent = dict.excTargetLbl;
+        renderExcStatus();
+        renderExcFileList();
+        renderExcActiveBar();
+        if (!excDb) renderExcTable();
         document.getElementById("btnOpenMyMaps").textContent = dict.btnOpenMyMaps;
         document.getElementById("txtMyMapsGuide").innerHTML = dict.myMapsGuideHtml;
         searchInput.placeholder = dict.searchPlaceholder;
@@ -1967,7 +3109,515 @@
 
         checkSwapWarning(points);
         updateStats();
+        computeVolumeSummary(true);
         renderTable();
+      }
+
+      /* =====================================================================
+       * 4B. 獨立體積計算模組 (Delaunay TIN 三角網 + 2 Sheet Excel 報表)
+       *     採用 Bowyer-Watson 演算法搭配區域座標平移，避免大數座標浮點精度誤差
+       * ===================================================================== */
+      function renderVolSourceNote() {
+        const dict = t();
+        if (volSourceState.mode === "custom") {
+          volSourceNote.textContent = dict.volSrcCustom(volSourceState.count);
+        } else if (volSourceState.mode === "step1") {
+          volSourceNote.textContent = dict.volSrcStep1(volSourceState.count);
+        } else {
+          volSourceNote.textContent = dict.volSrcEmpty;
+        }
+      }
+
+      function renderVolTileSummary() {
+        if (volResult && Number.isFinite(volResult.totalVolume)) {
+          volTileSummary.textContent = `${volResult.totalVolume.toFixed(3)} m³`;
+          volTileSummary.classList.remove("muted");
+        } else {
+          volTileSummary.textContent = t().volTileIdle;
+          volTileSummary.classList.add("muted");
+        }
+      }
+
+      function parseCustomVolPoints(rawText) {
+        const text = rawText.replace(/^\uFEFF/, "");
+        const lines = text.split(/\r?\n/);
+        const pts = [];
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
+          const cols = tokenizeLine(line);
+          if (cols.length < 4) continue;
+          const name = cols[0];
+          const c1 = parseNumberStrict(cols[1]);
+          const c2 = parseNumberStrict(cols[2]);
+          const z = parseNumberStrict(cols[3]);
+          if (!name || Number.isNaN(c1) || Number.isNaN(c2) || Number.isNaN(z)) continue;
+          // 依現行欄位格式判斷 Y/X（若 Y < 1,000,000 且 X > 2,000,000 自動對應台灣 TWD97）
+          let y = c1, x = c2;
+          if (currentPreset === "NXYZ" || currentPreset === "NXY") {
+            x = c1; y = c2;
+          }
+          pts.push({ name: String(name), y, x, z });
+        }
+        return pts;
+      }
+
+      function getActiveVolPoints() {
+        const customText = volRawInput.value.trim();
+        if (customText !== "") {
+          const pts = parseCustomVolPoints(customText);
+          volSourceState = { mode: "custom", count: pts.length };
+          return pts;
+        }
+        const zPts = [];
+        for (let i = 0; i < parsedPoints.length; i++) {
+          const p = parsedPoints[i];
+          if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(p.z)) continue;
+          const hasExplicitZ = (typeof p.zRaw === "string" && p.zRaw !== "") || (p.zRaw === undefined && p.z !== 0);
+          if (hasExplicitZ) {
+            zPts.push({ name: p.name, y: p.y, x: p.x, z: p.z });
+          }
+        }
+        volSourceState = zPts.length > 0 ? { mode: "step1", count: zPts.length } : { mode: "empty", count: 0 };
+        return zPts;
+      }
+
+      // 合併完全重疊之 (X, Y) 點位，避免三角網退化
+      function deduplicateXYPoints(rawPts) {
+        const map = new Map();
+        for (let i = 0; i < rawPts.length; i++) {
+          const p = rawPts[i];
+          const key = `${p.x.toFixed(4)},${p.y.toFixed(4)}`;
+          const ex = map.get(key);
+          if (!ex) {
+            map.set(key, { name: p.name, x: p.x, y: p.y, zSum: p.z, cnt: 1 });
+          } else {
+            ex.zSum += p.z;
+            ex.cnt += 1;
+          }
+        }
+        const out = [];
+        map.forEach(v => {
+          out.push({ name: v.name, x: v.x, y: v.y, z: v.zSum / v.cnt });
+        });
+        return out;
+      }
+
+      // Bowyer-Watson Delaunay Triangulation (2D X-Y 平面，內部平移至原點確保精度)
+      function delaunayTriangulate(pts) {
+        const n = pts.length;
+        if (n < 3) return [];
+
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (let i = 0; i < n; i++) {
+          if (pts[i].x < minX) minX = pts[i].x;
+          if (pts[i].x > maxX) maxX = pts[i].x;
+          if (pts[i].y < minY) minY = pts[i].y;
+          if (pts[i].y > maxY) maxY = pts[i].y;
+        }
+        const ox = (minX + maxX) / 2;
+        const oy = (minY + maxY) / 2;
+        const span = Math.max(maxX - minX, maxY - minY, 1.0);
+
+        // 建立區域平移點陣列 + 3 個超級三角形頂點
+        const coords = new Array(n + 3);
+        for (let i = 0; i < n; i++) {
+          coords[i] = { x: pts[i].x - ox, y: pts[i].y - oy };
+        }
+        const M = span * 20;
+        coords[n]     = { x: -M, y: -M };
+        coords[n + 1] = { x:  M, y: -M };
+        coords[n + 2] = { x:  0, y:  M * 2 };
+
+        function makeTri(i0, i1, i2) {
+          const a = coords[i0], b = coords[i1], c = coords[i2];
+          const ax = a.x, ay = a.y;
+          const bx = b.x, by = b.y;
+          const cx = c.x, cy = c.y;
+          const d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+          if (Math.abs(d) < 1e-12) return null;
+          const a2 = ax * ax + ay * ay;
+          const b2 = bx * bx + by * by;
+          const c2 = cx * cx + cy * cy;
+          const ux = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d;
+          const uy = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d;
+          const r2 = (ax - ux) * (ax - ux) + (ay - uy) * (ay - uy);
+          return { a: i0, b: i1, c: i2, ux, uy, r2 };
+        }
+
+        let triangles = [makeTri(n, n + 1, n + 2)];
+
+        for (let pIdx = 0; pIdx < n; pIdx++) {
+          const px = coords[pIdx].x;
+          const py = coords[pIdx].y;
+          const bad = [];
+          const good = [];
+
+          for (let tIdx = 0; tIdx < triangles.length; tIdx++) {
+            const tri = triangles[tIdx];
+            const dx = px - tri.ux;
+            const dy = py - tri.uy;
+            if (dx * dx + dy * dy <= tri.r2 * (1 + 1e-12)) {
+              bad.push(tri);
+            } else {
+              good.push(tri);
+            }
+          }
+
+          // 找出壞三角形的外部邊界（只出現 1 次的邊）
+          const edgeMap = new Map();
+          for (let bIdx = 0; bIdx < bad.length; bIdx++) {
+            const tri = bad[bIdx];
+            const edges = [[tri.a, tri.b], [tri.b, tri.c], [tri.c, tri.a]];
+            for (let eIdx = 0; eIdx < 3; eIdx++) {
+              const u = edges[eIdx][0], v = edges[eIdx][1];
+              const key = u < v ? `${u}_${v}` : `${v}_${u}`;
+              if (edgeMap.has(key)) {
+                edgeMap.delete(key);
+              } else {
+                edgeMap.set(key, [u, v]);
+              }
+            }
+          }
+
+          edgeMap.forEach(edge => {
+            const nt = makeTri(edge[0], edge[1], pIdx);
+            if (nt) good.push(nt);
+          });
+
+          triangles = good;
+        }
+
+        // 移除包含超級三角形頂點的三角形
+        const result = [];
+        for (let i = 0; i < triangles.length; i++) {
+          const tri = triangles[i];
+          if (tri.a < n && tri.b < n && tri.c < n) {
+            result.push([tri.a, tri.b, tri.c]);
+          }
+        }
+        return result;
+      }
+
+      function setVolWarn(key) {
+        volWarnKey = key;
+        if (!key) {
+          volWarn.textContent = "";
+          volWarn.style.display = "none";
+        } else {
+          volWarn.textContent = t()[key];
+          volWarn.style.display = "block";
+        }
+      }
+
+      // 計算一組點圍成之閉合平面多邊形面積（依重心極角排序避免自交）
+      function computePolygonArea(pts) {
+        if (!pts || pts.length < 3) return 0;
+        let sumX = 0, sumY = 0;
+        for (let i = 0; i < pts.length; i++) {
+          sumX += pts[i].x;
+          sumY += pts[i].y;
+        }
+        const cx = sumX / pts.length;
+        const cy = sumY / pts.length;
+        const ordered = pts.slice().sort(function (a, b) {
+          const angA = Math.atan2(a.y - cy, a.x - cx);
+          const angB = Math.atan2(b.y - cy, b.x - cx);
+          if (angA !== angB) return angA - angB;
+          const dA = (a.x - cx) * (a.x - cx) + (a.y - cy) * (a.y - cy);
+          const dB = (b.x - cx) * (b.x - cx) + (b.y - cy) * (b.y - cy);
+          return dA - dB;
+        });
+        let shoelace = 0;
+        for (let i = 0; i < ordered.length; i++) {
+          const p1 = ordered[i];
+          const p2 = ordered[(i + 1) % ordered.length];
+          shoelace += p1.x * p2.y - p2.x * p1.y;
+        }
+        return Math.abs(shoelace) / 2.0;
+      }
+
+      // 分類上層 (U 開頭或高於平均高程) 與下層 (D 開頭或其餘下層點)
+      function classifyUpperLower(pts) {
+        if (!pts || pts.length === 0) {
+          return { upperPts: [], lowerPts: [], upperArea: 0, lowerArea: 0 };
+        }
+        const uMatches = pts.filter(p => /^u/i.test(String(p.name).trim()));
+        const dMatches = pts.filter(p => /^d/i.test(String(p.name).trim()));
+        let sumZ = 0;
+        for (let i = 0; i < pts.length; i++) sumZ += pts[i].z;
+        const meanZ = sumZ / pts.length;
+
+        const upperPts = uMatches.length > 0
+          ? uMatches
+          : pts.filter(p => p.z > meanZ);
+
+        const lowerPts = dMatches.length > 0
+          ? dMatches
+          : (uMatches.length > 0
+              ? pts.filter(p => !/^u/i.test(String(p.name).trim()))
+              : pts.filter(p => p.z <= meanZ));
+
+        return {
+          upperPts,
+          lowerPts,
+          upperArea: computePolygonArea(upperPts),
+          lowerArea: computePolygonArea(lowerPts)
+        };
+      }
+
+      function computeVolumeSummary(autoFillMinZ) {
+        const rawPts = getActiveVolPoints();
+        renderVolSourceNote();
+
+        const resetVolDisplay = function () {
+          volValTri.textContent = "0";
+          volValArea.textContent = "—";
+          volValAvgH.textContent = "—";
+          volValUpperArea.textContent = "—";
+          volValUpperCount.textContent = "";
+          volValLowerArea.textContent = "—";
+          volValLowerCount.textContent = "";
+          volValVolume.textContent = "—";
+          btnExportVolXlsx.disabled = true;
+          renderVolTileSummary();
+        };
+
+        if (rawPts.length === 0) {
+          volResult = null;
+          resetVolDisplay();
+          setVolWarn(null);
+          return;
+        }
+
+        const uniquePts = deduplicateXYPoints(rawPts);
+        let minZ = Infinity;
+        for (let i = 0; i < uniquePts.length; i++) {
+          if (uniquePts[i].z < minZ) minZ = uniquePts[i].z;
+        }
+
+        if (autoFillMinZ || volBaseZ.value.trim() === "") {
+          volBaseZ.value = minZ.toFixed(3);
+        }
+
+        let baseZ = parseNumberStrict(volBaseZ.value);
+        if (Number.isNaN(baseZ)) baseZ = minZ;
+
+        if (uniquePts.length < 3) {
+          volResult = null;
+          resetVolDisplay();
+          setVolWarn("volNeedMorePts");
+          return;
+        }
+
+        const triIndices = delaunayTriangulate(uniquePts);
+        const triList = [];
+        let totalArea = 0;
+        let totalVolume = 0;
+
+        for (let i = 0; i < triIndices.length; i++) {
+          const p1 = uniquePts[triIndices[i][0]];
+          const p2 = uniquePts[triIndices[i][1]];
+          const p3 = uniquePts[triIndices[i][2]];
+
+          const area = Math.abs((p2.x - p1.x) * (p3.y - p1.y) - (p3.x - p1.x) * (p2.y - p1.y)) / 2.0;
+          if (area < 1e-6) continue;
+
+          const avgZ = (p1.z + p2.z + p3.z) / 3.0;
+          const height = Math.max(0, avgZ - baseZ);
+          const volume = area * height;
+
+          totalArea += area;
+          totalVolume += volume;
+          triList.push({
+            idx: triList.length + 1,
+            p1Name: p1.name,
+            p2Name: p2.name,
+            p3Name: p3.name,
+            area,
+            avgZ,
+            height,
+            volume
+          });
+        }
+
+        if (triList.length === 0) {
+          volResult = null;
+          resetVolDisplay();
+          setVolWarn("volNeedMorePts");
+          return;
+        }
+
+        const avgHeight = totalArea > 0 ? totalVolume / totalArea : 0;
+        const layers = classifyUpperLower(uniquePts);
+
+        volResult = {
+          points: rawPts,
+          uniquePts,
+          triangles: triList,
+          baseZ,
+          minZ,
+          totalArea,
+          avgHeight,
+          totalVolume,
+          upperArea: layers.upperArea,
+          upperCount: layers.upperPts.length,
+          lowerArea: layers.lowerArea,
+          lowerCount: layers.lowerPts.length
+        };
+
+        const dict = t();
+        volValTri.textContent = triList.length.toLocaleString(dict.locale);
+        volValArea.textContent = `${totalArea.toFixed(2)} m²`;
+        volValAvgH.textContent = `${avgHeight.toFixed(3)} m`;
+        volValUpperArea.textContent = layers.upperPts.length >= 3 ? `${layers.upperArea.toFixed(2)} m²` : "—";
+        volValUpperCount.textContent = dict.volPtsUnit(layers.upperPts.length);
+        volValLowerArea.textContent = layers.lowerPts.length >= 3 ? `${layers.lowerArea.toFixed(2)} m²` : "—";
+        volValLowerCount.textContent = dict.volPtsUnit(layers.lowerPts.length);
+        volValVolume.textContent = `${totalVolume.toFixed(3)} m³`;
+        btnExportVolXlsx.disabled = false;
+        renderVolTileSummary();
+
+        if (totalVolume <= 0) {
+          setVolWarn("volZeroWarn");
+        } else {
+          setVolWarn(null);
+        }
+      }
+
+      /* =====================================================================
+       * 4C. 匯出體積計算報表 Excel (.xlsx) — 精簡 2 頁報表，清楚易驗算
+       *     Sheet 1: 原始座標（項次, 點名, Y, X, Z）
+       *     Sheet 2: 體積計算報告（含上層/下層平面面積 + 機算驗算式 + Excel 公式）
+       * ===================================================================== */
+      function exportVolumeExcel() {
+        if (!volResult || volResult.triangles.length === 0) return;
+        if (typeof XLSX === "undefined") {
+          showErrorKey("errNoXlsx");
+          return;
+        }
+
+        const S1_NAME = "原始座標";
+        const S2_NAME = "體積計算報告";
+        const today = new Date();
+        const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+        const ptCount = volResult.points.length;
+
+        const setCell = (ws, r, c, obj) => {
+          ws[XLSX.utils.encode_cell({ r, c })] = obj;
+        };
+
+        /* ---------- Sheet 1: 原始座標 ---------- */
+        const ws1 = {};
+        const ptHeaders = ["項次", "點名", "Y", "X", "Z"];
+        for (let c = 0; c < ptHeaders.length; c++) {
+          setCell(ws1, 0, c, { v: ptHeaders[c], t: "s" });
+        }
+
+        for (let i = 0; i < ptCount; i++) {
+          const r = i + 1;
+          const p = volResult.points[i];
+          setCell(ws1, r, 0, { v: i + 1, t: "n", z: "0" });
+          setCell(ws1, r, 1, { v: String(p.name), t: "s", z: "@" });
+          setCell(ws1, r, 2, { v: p.y, t: "n", z: "0.000" });
+          setCell(ws1, r, 3, { v: p.x, t: "n", z: "0.000" });
+          setCell(ws1, r, 4, { v: p.z, t: "n", z: "0.000" });
+        }
+
+        ws1["!ref"] = XLSX.utils.encode_range({
+          s: { r: 0, c: 0 },
+          e: { r: ptCount, c: 4 }
+        });
+        ws1["!cols"] = [
+          { wch: 8 },
+          { wch: 22 },
+          { wch: 16 },
+          { wch: 16 },
+          { wch: 14 }
+        ];
+
+        /* ---------- Sheet 2: 體積計算報告 ---------- */
+        const ws2 = {};
+        const equivAvgZ = volResult.baseZ + volResult.avgHeight;
+        const projLabel = currentFileBaseName && currentFileBaseName !== "toa_do"
+          ? currentFileBaseName
+          : "土方 / 砂石堆體積計算";
+
+        // Row 1 (r=0): Title
+        setCell(ws2, 0, 0, { v: "土方 / 砂石堆體積計算報告", t: "s" });
+
+        // Rows 3..6 (r=2..5): General Info
+        setCell(ws2, 2, 0, { v: "工程項目", t: "s" });
+        setCell(ws2, 2, 1, { v: projLabel, t: "s" });
+
+        setCell(ws2, 3, 0, { v: "計算日期", t: "s" });
+        setCell(ws2, 3, 1, { v: dateStr, t: "s" });
+
+        setCell(ws2, 4, 0, { v: "基準底高程 Z底 (m)", t: "s" });
+        setCell(ws2, 4, 1, { v: volResult.baseZ, t: "n", z: "0.000" }); // B5
+
+        setCell(ws2, 5, 0, { v: "測量總點數", t: "s" });
+        setCell(ws2, 5, 1, { t: "n", f: `COUNTA('${S1_NAME}'!B2:B${ptCount + 1})`, v: ptCount, z: "0" }); // B6
+
+        // Row 8 (r=7): Core Calculation Table Header
+        const calcHeaders = ["計算項目", "數值", "單位", "計算式 / 機算驗算"];
+        for (let c = 0; c < calcHeaders.length; c++) {
+          setCell(ws2, 7, c, { v: calcHeaders[c], t: "s" });
+        }
+
+        // Row 9 (r=8): Total Area S -> B9
+        setCell(ws2, 8, 0, { v: "總投影面積 S (m²)", t: "s" });
+        setCell(ws2, 8, 1, { v: volResult.totalArea, t: "n", z: "0.000" });
+        setCell(ws2, 8, 2, { v: "m²", t: "s" });
+        setCell(ws2, 8, 3, { v: `Delaunay TIN 總面積（共 ${volResult.triangles.length} 個三角網）`, t: "s" });
+
+        // Row 10 (r=9): Upper Layer Area S上 -> B10
+        setCell(ws2, 9, 0, { v: "上層平面面積 S上 (m²)", t: "s" });
+        setCell(ws2, 9, 1, { v: volResult.upperArea, t: "n", z: "0.000" });
+        setCell(ws2, 9, 2, { v: "m²", t: "s" });
+        setCell(ws2, 9, 3, { v: `上層點位共 ${volResult.upperCount} 點（極角閉合多邊形）`, t: "s" });
+
+        // Row 11 (r=10): Lower Layer Area S下 -> B11
+        setCell(ws2, 10, 0, { v: "下層平面面積 S下 (m²)", t: "s" });
+        setCell(ws2, 10, 1, { v: volResult.lowerArea, t: "n", z: "0.000" });
+        setCell(ws2, 10, 2, { v: "m²", t: "s" });
+        setCell(ws2, 10, 3, { v: `下層點位共 ${volResult.lowerCount} 點（極角閉合多邊形）`, t: "s" });
+
+        // Row 12 (r=11): Mean Elevation Z_tb -> B12
+        setCell(ws2, 11, 0, { v: "平均高程 Ztb (m)", t: "s" });
+        setCell(ws2, 11, 1, { v: equivAvgZ, t: "n", z: "0.000" });
+        setCell(ws2, 11, 2, { v: "m", t: "s" });
+        setCell(ws2, 11, 3, { v: "面積加權平均高程", t: "s" });
+
+        // Row 13 (r=12): Height Delta H -> B13 = MAX(0, B12 - B5)
+        setCell(ws2, 12, 0, { v: "計算高度 ΔH (m)", t: "s" });
+        setCell(ws2, 12, 1, { t: "n", f: "MAX(0,B12-B5)", v: volResult.avgHeight, z: "0.000" });
+        setCell(ws2, 12, 2, { v: "m", t: "s" });
+        setCell(ws2, 12, 3, { v: `${equivAvgZ.toFixed(3)} - ${volResult.baseZ.toFixed(3)} = ${volResult.avgHeight.toFixed(3)}`, t: "s" });
+
+        // Row 14 (r=13): Total Volume V -> B14 = B9 * B13
+        setCell(ws2, 13, 0, { v: "總估算體積 V (m³)", t: "s" });
+        setCell(ws2, 13, 1, { t: "n", f: "B9*B13", v: volResult.totalVolume, z: "0.000" });
+        setCell(ws2, 13, 2, { v: "m³", t: "s" });
+        setCell(ws2, 13, 3, { v: `${volResult.totalArea.toFixed(3)} × ${volResult.avgHeight.toFixed(3)} = ${volResult.totalVolume.toFixed(3)}`, t: "s" });
+
+        ws2["!ref"] = XLSX.utils.encode_range({
+          s: { r: 0, c: 0 },
+          e: { r: 13, c: 3 }
+        });
+        ws2["!cols"] = [
+          { wch: 26 },
+          { wch: 18 },
+          { wch: 10 },
+          { wch: 42 }
+        ];
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws1, S1_NAME);
+        XLSX.utils.book_append_sheet(wb, ws2, S2_NAME);
+
+        const outName = `${currentFileBaseName}_volume_report.xlsx`;
+        XLSX.writeFile(wb, outName);
       }
 
       function checkSwapWarning(points) {
@@ -2576,6 +4226,1189 @@
       btnExportCsv.addEventListener("click", exportCsv);
       btnCopyScr.addEventListener("click", copyAutoCadCommands);
 
+      volTileBtn.addEventListener("click", function () {
+        volTileWrap.style.display = "none";
+        volCardExpanded.classList.add("expanded");
+        volTileBtn.setAttribute("aria-expanded", "true");
+      });
+
+      btnVolCollapse.addEventListener("click", function () {
+        volCardExpanded.classList.remove("expanded");
+        volTileWrap.style.display = "flex";
+        volTileBtn.setAttribute("aria-expanded", "false");
+      });
+
+      volRawInput.addEventListener("input", function () {
+        computeVolumeSummary(true);
+      });
+
+      btnVolUseStep1.addEventListener("click", function () {
+        volRawInput.value = "";
+        computeVolumeSummary(true);
+      });
+
+      btnVolClear.addEventListener("click", function () {
+        volRawInput.value = "";
+        volBaseZ.value = "";
+        computeVolumeSummary(true);
+      });
+
+      volBaseZ.addEventListener("input", function () {
+        computeVolumeSummary(false);
+      });
+
+      btnAutoMinZ.addEventListener("click", function () {
+        const pts = getActiveVolPoints();
+        if (pts.length === 0) return;
+        let minZ = Infinity;
+        for (let i = 0; i < pts.length; i++) {
+          if (pts[i].z < minZ) minZ = pts[i].z;
+        }
+        if (Number.isFinite(minZ)) {
+          volBaseZ.value = minZ.toFixed(3);
+          computeVolumeSummary(false);
+        }
+      });
+
+      btnExportVolXlsx.addEventListener("click", exportVolumeExcel);
+
+      /* =====================================================================
+       * 7C. 互動式開挖 Excel 表格（直接填寫尺高／參考高程、即時計算並存檔 localStorage）
+       * ===================================================================== */
+      function parseCellFloat(v) {
+        if (v === null || v === undefined || v === "") return NaN;
+        if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
+        const cleaned = String(v).trim().replace(/,/g, "");
+        if (!cleaned) return NaN;
+        const num = Number(cleaned);
+        return Number.isFinite(num) ? num : NaN;
+      }
+
+      function detectExcHeaderAndCols(rows2D) {
+        const maxScan = Math.min(rows2D.length, 15);
+        for (let r = 0; r < maxScan; r++) {
+          const row = rows2D[r] || [];
+          const map = { road: -1, station: -1, pc: -1, dig007: -1, rod: -1, refElev: -1, curElev: -1, depth: -1 };
+          let hitCount = 0;
+          for (let c = 0; c < row.length; c++) {
+            const rawH = String(row[c] ?? "").trim();
+            const h = rawH.replace(/\s+/g, "").toLowerCase();
+            if (!h) continue;
+            if (map.road === -1 && (h.includes("路名") || h.includes("路段") || h.includes("線別") || h.includes("road") || h.includes("tuyến"))) {
+              map.road = c; hitCount++;
+            } else if (map.station === -1 && (h.includes("里程") || h.includes("樁號") || h.includes("桩号") || h === "sta" || h.includes("station") || h.includes("lýtrình"))) {
+              map.station = c; hitCount++;
+            } else if (map.dig007 === -1 && (h.includes("開挖-0.07") || h.includes("开挖-0.07") || h.includes("-0.07") || h.includes("開挖高程") || h.includes("目標高程"))) {
+              map.dig007 = c; hitCount++;
+            } else if (map.depth === -1 && (h.includes("開挖深度") || h.includes("开挖深度") || h.includes("挖深") || h.includes("depth"))) {
+              map.depth = c; hitCount++;
+            } else if (map.pc === -1 && (h === "pc" || h.includes("pc高程") || h.includes("pc(") || h.includes("設計底") || h.includes("管底"))) {
+              map.pc = c; hitCount++;
+            } else if (h === "尺高" || (map.rod === -1 && (h.includes("尺高") || h.includes("標尺") || h.includes("rod") || h.includes("mia")) && !/^尺高[:：]$/.test(rawH))) {
+              map.rod = c; hitCount++;
+            } else if (map.refElev === -1 && (h.includes("參考高程") || h.includes("参考高程") || h.includes("基準高程") || h.includes("視準高") || h.includes("儀器高") || h === "ih" || h === "bm")) {
+              map.refElev = c; hitCount++;
+            }
+          }
+          if (hitCount >= 2 || map.station !== -1 || map.rod !== -1) {
+            return { headerRow: r, colMap: map };
+          }
+        }
+        return {
+          headerRow: 0,
+          colMap: { road: -1, station: -1, pc: -1, dig007: -1, rod: -1, refElev: -1, curElev: -1, depth: -1 }
+        };
+      }
+
+      function ensureExcWorkingCols(sheet) {
+        const m = sheet.colMap;
+        const hasExcSchema = m.pc !== -1 || m.dig007 !== -1 || m.station !== -1 || m.rod !== -1;
+        if (!hasExcSchema) return;
+
+        // 僅在缺少核心輸入／結果欄時才補齊，不自動新增 實測高程 與 目標尺高
+        const addCol = (key, title) => {
+          if (m[key] === -1) {
+            m[key] = sheet.headers.length;
+            sheet.headers.push(title);
+            for (let r = 0; r < sheet.rows.length; r++) {
+              sheet.rows[r].push("");
+            }
+          }
+        };
+        addCol("rod", "尺高");
+        addCol("refElev", "參考高程");
+        addCol("depth", "開挖深度:");
+      }
+
+      // 取得精簡後的顯示欄位順序：過濾 Col 11 / 尺高: / Col 13 / 實測高程 / 目標尺高，並將「里程」緊鄰「開挖深度:」
+      function getVisibleExcColumns(sheet) {
+        const m = sheet.colMap;
+        const keep = [];
+        for (let c = 0; c < sheet.headers.length; c++) {
+          const h = String(sheet.headers[c] ?? "").trim();
+          const hNorm = h.replace(/\s+/g, "");
+          const isKeyCol = (c === m.road || c === m.station || c === m.pc || c === m.dig007 || c === m.rod || c === m.refElev || c === m.depth);
+
+          // 排除 實測高程、目標尺高、應讀尺高
+          if (hNorm === "實測高程" || hNorm === "目標尺高" || hNorm === "應讀尺高") continue;
+          // 排除重複標籤欄「尺高:」（非主尺高欄）
+          if (/^尺高[:：]$/.test(hNorm) && c !== m.rod) continue;
+          // 排除未命名空白輔助欄（如 Col 11、Col 13）
+          if (/^Col\d+$/i.test(hNorm) && !isKeyCol) continue;
+
+          keep.push(c);
+        }
+
+        // 排序：路名(若有) → 里程 → 開挖深度: → 其餘欄位依原順序
+        const ordered = [];
+        const pushUnique = idx => {
+          if (idx !== -1 && keep.includes(idx) && !ordered.includes(idx)) ordered.push(idx);
+        };
+        pushUnique(m.road);
+        pushUnique(m.station);
+        pushUnique(m.depth);
+        for (let i = 0; i < keep.length; i++) {
+          pushUnique(keep[i]);
+        }
+        return ordered;
+      }
+
+      function buildInteractiveSheet(sheetName, rows2D) {
+        if (!rows2D || rows2D.length === 0) return null;
+        let maxCols = 0;
+        for (let r = 0; r < rows2D.length; r++) {
+          const row = rows2D[r] || [];
+          for (let c = row.length - 1; c >= 0; c--) {
+            if (row[c] !== "" && row[c] !== null && row[c] !== undefined) {
+              if (c + 1 > maxCols) maxCols = c + 1;
+              break;
+            }
+          }
+        }
+        if (maxCols === 0) return null;
+
+        const { headerRow, colMap } = detectExcHeaderAndCols(rows2D);
+        const rawHeader = rows2D[headerRow] || [];
+        const headers = [];
+        for (let c = 0; c < maxCols; c++) {
+          const label = String(rawHeader[c] ?? "").trim();
+          headers.push(label || `Col ${c + 1}`);
+        }
+
+        const dataRows = [];
+        for (let r = headerRow + 1; r < rows2D.length; r++) {
+          const src = rows2D[r] || [];
+          let hasAny = false;
+          const rowOut = new Array(maxCols).fill("");
+          for (let c = 0; c < Math.min(src.length, maxCols); c++) {
+            const val = src[c];
+            if (val !== "" && val !== null && val !== undefined) {
+              hasAny = true;
+              rowOut[c] = typeof val === "number" ? Number(val.toFixed(4)) : String(val).trim();
+            }
+          }
+          if (hasAny) dataRows.push(rowOut);
+        }
+
+        if (dataRows.length === 0) return null;
+        const sheetObj = { name: sheetName, headers, colMap, rows: dataRows };
+        ensureExcWorkingCols(sheetObj);
+        recalcAllExcRows(sheetObj, false);
+        return sheetObj;
+      }
+
+      function getEffectiveRefElev(sheet, rowIdx) {
+        const m = sheet.colMap;
+        // 1. 優先使用本列自己的 參考高程
+        if (m.refElev !== -1) {
+          const own = parseCellFloat(sheet.rows[rowIdx][m.refElev]);
+          if (!Number.isNaN(own)) return own;
+        }
+        // 2. 其次使用上方快速輸入列的 參考高程
+        const topRef = parseCellFloat(excRefInput.value);
+        if (!Number.isNaN(topRef)) return topRef;
+        // 3. 最後往下延用表格中最近一筆非空的 參考高程（如 Excel 首列填寫儀器高）
+        if (m.refElev !== -1) {
+          for (let r = rowIdx - 1; r >= 0; r--) {
+            const prev = parseCellFloat(sheet.rows[r][m.refElev]);
+            if (!Number.isNaN(prev)) return prev;
+          }
+          for (let r = rowIdx + 1; r < sheet.rows.length; r++) {
+            const nxt = parseCellFloat(sheet.rows[r][m.refElev]);
+            if (!Number.isNaN(nxt)) return nxt;
+          }
+        }
+        return NaN;
+      }
+
+      function recalcExcRow(sheet, rowIdx) {
+        if (!sheet || !sheet.rows[rowIdx]) return null;
+        const row = sheet.rows[rowIdx];
+        const m = sheet.colMap;
+
+        const pc = m.pc !== -1 ? parseCellFloat(row[m.pc]) : NaN;
+        let dig007 = m.dig007 !== -1 ? parseCellFloat(row[m.dig007]) : NaN;
+        if (Number.isNaN(dig007) && !Number.isNaN(pc)) {
+          dig007 = Number((pc - 0.07).toFixed(3));
+          if (m.dig007 !== -1 && (row[m.dig007] === "" || row[m.dig007] === null)) {
+            row[m.dig007] = dig007.toFixed(3);
+          }
+        }
+
+        const targetElev = !Number.isNaN(dig007) ? dig007 : (!Number.isNaN(pc) ? pc - 0.07 : NaN);
+        const rod = m.rod !== -1 ? parseCellFloat(row[m.rod]) : NaN;
+        const refElev = getEffectiveRefElev(sheet, rowIdx);
+
+        let curElev = NaN;
+        let depth = m.depth !== -1 ? parseCellFloat(row[m.depth]) : NaN;
+        let targetRod = NaN;
+
+        if (!Number.isNaN(refElev) && !Number.isNaN(targetElev)) {
+          targetRod = Number((refElev - targetElev).toFixed(3));
+          if (m.targetRod !== -1) row[m.targetRod] = targetRod.toFixed(3);
+        } else if (m.targetRod !== -1) {
+          row[m.targetRod] = "";
+        }
+
+        if (!Number.isNaN(refElev) && !Number.isNaN(rod)) {
+          curElev = Number((refElev + rod).toFixed(3));
+          if (m.curElev !== -1) row[m.curElev] = curElev.toFixed(3);
+          if (!Number.isNaN(targetElev)) {
+            depth = Number((curElev - targetElev).toFixed(3));
+            if (m.depth !== -1) row[m.depth] = depth.toFixed(3);
+          }
+        } else {
+          if (m.curElev !== -1) row[m.curElev] = "";
+        }
+
+        return { pc, dig007, targetElev, rod, refElev, curElev, depth, targetRod };
+      }
+
+      function recalcAllExcRows(sheet, syncDom) {
+        if (!sheet) return;
+        for (let r = 0; r < sheet.rows.length; r++) {
+          recalcExcRow(sheet, r);
+          if (syncDom) updateExcRowDom(sheet, r);
+        }
+      }
+
+      function getActiveExcSheet() {
+        if (!excDb || !excDb.sheets || excDb.sheets.length === 0) return null;
+        const idx = parseInt(excSheetSelect.value, 10);
+        return excDb.sheets[Number.isNaN(idx) ? 0 : idx] || excDb.sheets[0];
+      }
+
+      function getExcTotalRows(db) {
+        if (!db || !db.sheets) return 0;
+        let total = 0;
+        for (let i = 0; i < db.sheets.length; i++) total += db.sheets[i].rows.length;
+        return total;
+      }
+
+      function parseExcStationNum(raw) {
+        if (raw === null || raw === undefined) return NaN;
+        if (typeof raw === "number") return Number.isFinite(raw) ? raw : NaN;
+        const s = String(raw).trim().replace(/,/g, "");
+        if (!s) return NaN;
+        const kmMatch = s.match(/^(\d*)\s*[kK]\s*\+\s*(-?\d+(?:\.\d+)?)$/);
+        if (kmMatch) {
+          const km = kmMatch[1] ? Number(kmMatch[1]) : 0;
+          return km * 1000 + Number(kmMatch[2]);
+        }
+        const n = Number(s);
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function getExcStationRange(fileObj) {
+        if (!fileObj || !Array.isArray(fileObj.sheets)) return "";
+        let minVal = Infinity, maxVal = -Infinity;
+        let minLabel = "", maxLabel = "";
+
+        for (let s = 0; s < fileObj.sheets.length; s++) {
+          const sh = fileObj.sheets[s];
+          const stCol = sh && sh.colMap ? sh.colMap.station : -1;
+          if (stCol === -1 || !Array.isArray(sh.rows)) continue;
+          for (let r = 0; r < sh.rows.length; r++) {
+            const raw = sh.rows[r][stCol];
+            const num = parseExcStationNum(raw);
+            if (Number.isNaN(num)) continue;
+            const lbl = String(raw).trim();
+            if (num < minVal) { minVal = num; minLabel = lbl; }
+            if (num > maxVal) { maxVal = num; maxLabel = lbl; }
+          }
+        }
+        if (!Number.isFinite(minVal) || !Number.isFinite(maxVal)) return "";
+        return minLabel === maxLabel ? minLabel : `${minLabel} ~ ${maxLabel}`;
+      }
+
+      /* ---------- IndexedDB + localStorage 備援多檔儲存層 ---------- */
+      const ExcStorage = (function () {
+        let dbPromise = null;
+        function openDb() {
+          if (dbPromise) return dbPromise;
+          dbPromise = new Promise(function (resolve, reject) {
+            if (typeof indexedDB === "undefined") { reject(new Error("no idb")); return; }
+            try {
+              const req = indexedDB.open(EXC_IDB_NAME, 1);
+              req.onupgradeneeded = function (e) {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains(EXC_IDB_STORE)) {
+                  db.createObjectStore(EXC_IDB_STORE, { keyPath: "id" });
+                }
+              };
+              req.onsuccess = function () { resolve(req.result); };
+              req.onerror = function () { reject(req.error); };
+            } catch (err) {
+              reject(err);
+            }
+          });
+          return dbPromise;
+        }
+
+        function lsRead() {
+          try {
+            const raw = localStorage.getItem(EXC_FALLBACK_KEY);
+            return raw ? JSON.parse(raw) : [];
+          } catch (_) { return []; }
+        }
+        function lsWrite(list) {
+          try { localStorage.setItem(EXC_FALLBACK_KEY, JSON.stringify(list)); } catch (_) {}
+        }
+
+        return {
+          getAll: function () {
+            return openDb().then(db => new Promise((resolve, reject) => {
+              const tx = db.transaction(EXC_IDB_STORE, "readonly");
+              const req = tx.objectStore(EXC_IDB_STORE).getAll();
+              req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+              req.onerror = () => reject(req.error);
+            })).catch(() => lsRead());
+          },
+          put: function (fileObj) {
+            return openDb().then(db => new Promise((resolve, reject) => {
+              const tx = db.transaction(EXC_IDB_STORE, "readwrite");
+              tx.objectStore(EXC_IDB_STORE).put(fileObj);
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => reject(tx.error);
+            })).catch(() => {
+              const list = lsRead();
+              const idx = list.findIndex(f => f.id === fileObj.id);
+              if (idx >= 0) list[idx] = fileObj; else list.push(fileObj);
+              lsWrite(list);
+            });
+          },
+          remove: function (id) {
+            return openDb().then(db => new Promise((resolve, reject) => {
+              const tx = db.transaction(EXC_IDB_STORE, "readwrite");
+              tx.objectStore(EXC_IDB_STORE).delete(id);
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => reject(tx.error);
+            })).catch(() => {
+              lsWrite(lsRead().filter(f => f.id !== id));
+            });
+          },
+          clearAll: function () {
+            return openDb().then(db => new Promise((resolve, reject) => {
+              const tx = db.transaction(EXC_IDB_STORE, "readwrite");
+              tx.objectStore(EXC_IDB_STORE).clear();
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => reject(tx.error);
+            })).catch(() => {
+              try { localStorage.removeItem(EXC_FALLBACK_KEY); } catch (_) {}
+            });
+          }
+        };
+      })();
+
+      function saveActiveExcNow() {
+        if (!excDb) return Promise.resolve();
+        return ExcStorage.put(excDb);
+      }
+
+      function scheduleSaveExcDb() {
+        if (!excDb) return;
+        if (excSaveTimer) clearTimeout(excSaveTimer);
+        excSaveTimer = setTimeout(function () {
+          excSaveTimer = null;
+          saveActiveExcNow();
+        }, 250);
+      }
+
+      function renderExcStatus() {
+        const dict = t();
+        if (!excFiles || excFiles.length === 0 || !excDb) {
+          excFileStatus.textContent = dict.excFileEmpty;
+          excTileSummary.textContent = dict.excTileIdle;
+          excTileSummary.classList.add("muted");
+          btnClearExcData.disabled = true;
+          btnExportExcXlsx.disabled = true;
+          return;
+        }
+        const totalRows = getExcTotalRows(excDb);
+        excFileStatus.textContent = dict.excFileSavedStatus(excDb.fileName, excDb.sheets.length, totalRows, excDb.savedAt);
+        excTileSummary.textContent = dict.excTileSaved(excFiles.length, excDb.fileName);
+        excTileSummary.classList.remove("muted");
+        btnClearExcData.disabled = false;
+        btnExportExcXlsx.disabled = false;
+      }
+
+      // 系統內建開挖檔案設定（亦可直接放於同目錄 data_excavation/manifest.json）
+      const SYSTEM_EXC_DIR = "data_excavation/";
+      const SYSTEM_EXC_FILES = [
+        // 範例："A11_排水開挖.xlsx", "RD01_開挖.csv"
+      ];
+
+      function renderExcFileList() {
+        const dict = t();
+        if (!excFiles || excFiles.length === 0) {
+          excFilesPanel.classList.remove("visible");
+          excFileList.innerHTML = "";
+          return;
+        }
+        excFilesPanel.classList.add("visible");
+        excFilesCount.textContent = dict.excFilesCount(excFiles.length);
+
+        const kw = excFileSearchInput.value.trim().toLowerCase();
+        const filtered = kw
+          ? excFiles.filter(f => f.fileName.toLowerCase().includes(kw))
+          : excFiles;
+
+        if (filtered.length === 0) {
+          excFileList.innerHTML = `<div style="font-size:0.8rem;color:#64748b;padding:6px 4px;">${escapeHtml(dict.excFileNoMatch)}</div>`;
+          return;
+        }
+
+        const html = [];
+        for (let i = 0; i < filtered.length; i++) {
+          const f = filtered[i];
+          const isAct = f.id === excActiveFileId;
+          const isSys = f.source === "system";
+          const hasSheets = Array.isArray(f.sheets) && f.sheets.length > 0;
+          const rowsCnt = hasSheets ? getExcTotalRows(f) : 0;
+          const srcBadge = isSys
+            ? `<span class="exc-src-badge sys">${escapeHtml(dict.excBadgeSys)}</span>`
+            : `<span class="exc-src-badge local">${escapeHtml(dict.excBadgeLocal)}</span>`;
+          const tag = isAct ? ` <span style="color:#b45309;font-size:0.74rem;">● ${escapeHtml(dict.excFileActiveTag)}</span>` : "";
+          let metaHtml = "";
+          if (hasSheets) {
+            const chips = [];
+            chips.push(`<span class="exc-meta-chip">📋 ${escapeHtml(dict.excFileMeta(f.sheets.length, rowsCnt))}</span>`);
+            const stRange = getExcStationRange(f);
+            if (stRange) {
+              chips.push(`<span class="exc-meta-chip range">📍 ${escapeHtml(dict.excFileRange(stRange))}</span>`);
+            }
+            if (f.savedAt) {
+              chips.push(`<span>🕒 ${escapeHtml(f.savedAt)}</span>`);
+            }
+            metaHtml = chips.join("");
+          } else {
+            metaHtml = `<span>${escapeHtml(dict.excFileSysUnloaded)}</span>`;
+          }
+          const delBtnHtml = isSys
+            ? ""
+            : `<button type="button" class="exc-file-item-del" data-del-id="${escapeHtml(f.id)}" title="${escapeHtml(dict.excFileDelTitle)}">✕</button>`;
+
+          html.push(
+            `<div class="exc-file-item${isAct ? " active" : ""}" data-file-id="${escapeHtml(f.id)}">` +
+              `<div class="exc-file-item-main">` +
+                `<div class="exc-file-item-name">📄 ${escapeHtml(f.fileName)}${srcBadge}${tag}</div>` +
+                `<div class="exc-file-item-meta">${metaHtml}</div>` +
+              `</div>` +
+              delBtnHtml +
+            `</div>`
+          );
+        }
+        excFileList.innerHTML = html.join("");
+      }
+
+      function fetchAndParseSystemExcFile(fileObj) {
+        if (!fileObj || !fileObj.url) return Promise.resolve(false);
+        const isCsv = /\.csv$/i.test(fileObj.fileName);
+        if (!isCsv && typeof XLSX === "undefined") {
+          showErrorKey("errNoXlsx");
+          return Promise.resolve(false);
+        }
+        excFileStatus.textContent = t().excFileSysLoading;
+        return fetch(fileObj.url, { cache: "no-cache" })
+          .then(res => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return isCsv ? res.text() : res.arrayBuffer();
+          })
+          .then(payload => {
+            const sheetsOut = [];
+            if (isCsv) {
+              const txt = String(payload || "").replace(/^\uFEFF/, "");
+              const rows2D = txt.split(/\r?\n/).map(line => line.split(",").map(s => s.trim().replace(/^"|"$/g, "")));
+              const sh = buildInteractiveSheet(fileObj.fileName.replace(/\.csv$/i, ""), rows2D);
+              if (sh) sheetsOut.push(sh);
+            } else {
+              const wb = XLSX.read(new Uint8Array(payload), { type: "array" });
+              for (let i = 0; i < wb.SheetNames.length; i++) {
+                const sName = wb.SheetNames[i];
+                const ws = wb.Sheets[sName];
+                const rows2D = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" });
+                const sh = buildInteractiveSheet(sName, rows2D);
+                if (sh) sheetsOut.push(sh);
+              }
+            }
+            if (sheetsOut.length === 0) return false;
+            fileObj.sheets = sheetsOut;
+            fileObj.loaded = true;
+            return true;
+          })
+          .catch(() => {
+            excFileStatus.textContent = t().excFileSysErr;
+            return false;
+          });
+      }
+
+      function switchExcFile(fileId) {
+        const target = excFiles.find(f => f.id === fileId);
+        if (!target) return Promise.resolve();
+        // 切換前先即時儲存目前正在編輯的檔案
+        saveActiveExcNow();
+
+        const activate = function () {
+          excActiveFileId = target.id;
+          excDb = target;
+          try { localStorage.setItem(EXC_ACTIVE_KEY, excActiveFileId); } catch (_) {}
+          for (let i = 0; i < excDb.sheets.length; i++) {
+            ensureExcWorkingCols(excDb.sheets[i]);
+            recalcAllExcRows(excDb.sheets[i], false);
+          }
+          renderExcStatus();
+          renderExcFileList();
+          populateExcSheets();
+        };
+
+        if (target.source === "system" && (!target.sheets || target.sheets.length === 0)) {
+          return fetchAndParseSystemExcFile(target).then(ok => {
+            if (ok) activate();
+          });
+        }
+        activate();
+        return Promise.resolve();
+      }
+
+      function deleteExcFile(fileId) {
+        ExcStorage.remove(fileId).then(function () {
+          excFiles = excFiles.filter(f => f.id !== fileId);
+          if (excActiveFileId === fileId) {
+            if (excFiles.length > 0) {
+              excActiveFileId = excFiles[0].id;
+              excDb = excFiles[0];
+              try { localStorage.setItem(EXC_ACTIVE_KEY, excActiveFileId); } catch (_) {}
+            } else {
+              excActiveFileId = null;
+              excDb = null;
+              try { localStorage.removeItem(EXC_ACTIVE_KEY); } catch (_) {}
+              excRodInput.value = "";
+              excRefInput.value = "";
+            }
+            populateExcSheets();
+          }
+          renderExcStatus();
+          renderExcFileList();
+        });
+      }
+
+      function populateExcSheets() {
+        excSheetSelect.innerHTML = "";
+        excSelectedRowIdx = -1;
+        if (!excDb || !excDb.sheets || excDb.sheets.length === 0) {
+          excSheetSelect.innerHTML = '<option value="">—</option>';
+          excSheetSelect.disabled = true;
+          excSearchInput.value = "";
+          excSearchInput.disabled = true;
+          excActiveBar.classList.remove("visible");
+          renderExcTable();
+          return;
+        }
+
+        for (let i = 0; i < excDb.sheets.length; i++) {
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = `${excDb.sheets[i].name} (${excDb.sheets[i].rows.length})`;
+          excSheetSelect.appendChild(opt);
+        }
+        excSheetSelect.disabled = false;
+        excSearchInput.disabled = false;
+        excSelectedRowIdx = 0;
+        renderExcTable();
+        renderExcActiveBar();
+      }
+
+      function getRowDisplayLabel(sheet, rowIdx) {
+        const row = sheet.rows[rowIdx];
+        const m = sheet.colMap;
+        const parts = [];
+        if (m.road !== -1 && row[m.road] !== "") parts.push(row[m.road]);
+        if (m.station !== -1 && row[m.station] !== "") parts.push(row[m.station]);
+        if (parts.length > 0) return parts.join(" / ");
+        return String(row[0] ?? `#${rowIdx + 1}`);
+      }
+
+      function renderExcActiveBar() {
+        const dict = t();
+        const sheet = getActiveExcSheet();
+        if (!sheet || excSelectedRowIdx < 0 || excSelectedRowIdx >= sheet.rows.length) {
+          excActiveBar.classList.remove("visible");
+          return;
+        }
+
+        const calc = recalcExcRow(sheet, excSelectedRowIdx);
+        const row = sheet.rows[excSelectedRowIdx];
+        const m = sheet.colMap;
+
+        excActiveTitle.textContent = dict.excActiveRowTitle(excSelectedRowIdx + 1, getRowDisplayLabel(sheet, excSelectedRowIdx));
+
+        if (document.activeElement !== excRodInput) {
+          excRodInput.value = m.rod !== -1 ? String(row[m.rod] ?? "") : "";
+        }
+        if (document.activeElement !== excRefInput) {
+          excRefInput.value = m.refElev !== -1 ? String(row[m.refElev] ?? "") : "";
+        }
+
+        excTargetVal.textContent = !Number.isNaN(calc.targetElev) ? `${calc.targetElev.toFixed(3)} m` : "—";
+        excDepthBox.className = "exc-mini-hero";
+        document.getElementById("txtExcDepthLbl").textContent = dict.excDepthLbl;
+
+        if (!Number.isNaN(calc.depth)) {
+          excDepthVal.textContent = `${calc.depth.toFixed(3)} m`;
+          if (calc.depth < 0) {
+            excDepthBox.className = "exc-mini-hero overdig";
+            document.getElementById("txtExcDepthLbl").textContent = dict.excDepthOverLbl;
+          }
+        } else {
+          excDepthVal.textContent = "—";
+        }
+
+        if (!Number.isNaN(calc.refElev) && !Number.isNaN(calc.rod) && !Number.isNaN(calc.targetElev)) {
+          excFormulaLine.textContent = dict.excFormulaFull(
+            calc.refElev.toFixed(3),
+            calc.rod.toFixed(3),
+            calc.curElev.toFixed(3),
+            calc.targetElev.toFixed(3),
+            calc.depth.toFixed(3)
+          );
+          excFormulaLine.style.display = "block";
+        } else if (!Number.isNaN(calc.targetElev)) {
+          excFormulaLine.textContent = dict.excFormulaNeedRodRef(calc.targetElev.toFixed(3));
+          excFormulaLine.style.display = "block";
+        } else {
+          excFormulaLine.style.display = "none";
+        }
+
+        excActiveBar.classList.add("visible");
+      }
+
+      function updateExcRowDom(sheet, rowIdx) {
+        const tr = excTableBody.querySelector(`tr[data-row-idx="${rowIdx}"]`);
+        if (!tr) return;
+        const row = sheet.rows[rowIdx];
+        const m = sheet.colMap;
+        const calc = recalcExcRow(sheet, rowIdx);
+
+        if (m.curElev !== -1) {
+          const td = tr.querySelector(`td[data-col-idx="${m.curElev}"]`);
+          if (td) td.textContent = row[m.curElev] ?? "";
+        }
+        if (m.dig007 !== -1) {
+          const inp = tr.querySelector(`input[data-col-idx="${m.dig007}"]`);
+          if (inp && document.activeElement !== inp) inp.value = row[m.dig007] ?? "";
+        }
+        if (m.rod !== -1) {
+          const inp = tr.querySelector(`input[data-col-idx="${m.rod}"]`);
+          if (inp && document.activeElement !== inp) inp.value = row[m.rod] ?? "";
+        }
+        if (m.refElev !== -1) {
+          const inp = tr.querySelector(`input[data-col-idx="${m.refElev}"]`);
+          if (inp && document.activeElement !== inp) inp.value = row[m.refElev] ?? "";
+        }
+        if (m.depth !== -1) {
+          const td = tr.querySelector(`td[data-col-idx="${m.depth}"]`);
+          if (td) {
+            if (!Number.isNaN(calc.depth)) {
+              const cls = calc.depth < 0 ? "exc-depth-pill overdig" : "exc-depth-pill";
+              td.innerHTML = `<span class="${cls}">${calc.depth.toFixed(3)}</span>`;
+            } else {
+              td.textContent = row[m.depth] ?? "";
+            }
+          }
+        }
+        if (m.targetRod !== -1) {
+          const td = tr.querySelector(`td[data-col-idx="${m.targetRod}"]`);
+          if (td) {
+            if (!Number.isNaN(calc.targetRod)) {
+              td.innerHTML = `<span class="exc-targetrod-pill">${calc.targetRod.toFixed(3)}</span>`;
+            } else {
+              td.textContent = row[m.targetRod] ?? "";
+            }
+          }
+        }
+      }
+
+      function renderExcTable() {
+        const dict = t();
+        const sheet = getActiveExcSheet();
+        if (!sheet) {
+          excTableHead.innerHTML = `<tr><th>#</th><th>${escapeHtml(dict.excEmptyTh)}</th></tr>`;
+          excTableBody.innerHTML = `<tr><td colspan="2" class="empty-state">${escapeHtml(dict.excEmptyTd)}</td></tr>`;
+          return;
+        }
+
+        const m = sheet.colMap;
+        const visCols = getVisibleExcColumns(sheet);
+        const editableCols = new Set([m.rod, m.refElev, m.pc, m.dig007].filter(c => c !== -1));
+
+        // 標題列（精簡顯示欄位，里程緊鄰開挖深度:）
+        let thHtml = '<tr><th style="width:42px;">#</th>';
+        for (let i = 0; i < visCols.length; i++) {
+          const c = visCols[i];
+          thHtml += `<th>${escapeHtml(sheet.headers[c])}</th>`;
+        }
+        thHtml += "</tr>";
+        excTableHead.innerHTML = thHtml;
+
+        // 篩選資料列
+        const kw = excSearchInput.value.trim().toLowerCase();
+        const matchedIndices = [];
+        for (let r = 0; r < sheet.rows.length; r++) {
+          if (!kw) {
+            matchedIndices.push(r);
+          } else {
+            const joined = sheet.rows[r].join(" ").toLowerCase();
+            if (joined.includes(kw)) matchedIndices.push(r);
+          }
+        }
+
+        if (matchedIndices.length === 0) {
+          excTableBody.innerHTML = `<tr><td colspan="${visCols.length + 1}" class="empty-state">${escapeHtml(dict.excNoFilterMatch)}</td></tr>`;
+          return;
+        }
+
+        const MAX_SHOW = 500;
+        const slice = matchedIndices.slice(0, MAX_SHOW);
+        const rowsHtml = new Array(slice.length);
+
+        for (let i = 0; i < slice.length; i++) {
+          const rIdx = slice[i];
+          const row = sheet.rows[rIdx];
+          const selCls = rIdx === excSelectedRowIdx ? ' class="selected-row"' : "";
+          let tr = `<tr data-row-idx="${rIdx}"${selCls}><td style="color:#64748b;">${rIdx + 1}</td>`;
+
+          for (let j = 0; j < visCols.length; j++) {
+            const c = visCols[j];
+            const val = row[c] ?? "";
+            if (c === m.depth) {
+              const num = parseCellFloat(val);
+              if (!Number.isNaN(num)) {
+                const pillCls = num < 0 ? "exc-depth-pill overdig" : "exc-depth-pill";
+                tr += `<td data-col-idx="${c}"><span class="${pillCls}">${num.toFixed(3)}</span></td>`;
+              } else {
+                tr += `<td data-col-idx="${c}">${escapeHtml(val)}</td>`;
+              }
+            } else if (editableCols.has(c)) {
+              const extraCls = c === m.rod ? " rod-col" : "";
+              tr += `<td data-col-idx="${c}"><input type="text" inputmode="decimal" class="exc-cell-input${extraCls}" data-row-idx="${rIdx}" data-col-idx="${c}" value="${escapeHtml(val)}" /></td>`;
+            } else {
+              tr += `<td data-col-idx="${c}">${escapeHtml(val)}</td>`;
+            }
+          }
+          tr += "</tr>";
+          rowsHtml[i] = tr;
+        }
+
+        excTableBody.innerHTML = rowsHtml.join("");
+      }
+
+      function selectExcRow(rowIdx) {
+        const sheet = getActiveExcSheet();
+        if (!sheet || rowIdx < 0 || rowIdx >= sheet.rows.length) return;
+        const prev = excTableBody.querySelector("tr.selected-row");
+        if (prev) prev.classList.remove("selected-row");
+        excSelectedRowIdx = rowIdx;
+        const cur = excTableBody.querySelector(`tr[data-row-idx="${rowIdx}"]`);
+        if (cur) cur.classList.add("selected-row");
+        renderExcActiveBar();
+      }
+
+      function exportExcExcel() {
+        if (!excDb || !excDb.sheets || excDb.sheets.length === 0) return;
+        if (typeof XLSX === "undefined") {
+          showErrorKey("errNoXlsx");
+          return;
+        }
+
+        const wb = XLSX.utils.book_new();
+        for (let s = 0; s < excDb.sheets.length; s++) {
+          const sh = excDb.sheets[s];
+          const visCols = getVisibleExcColumns(sh);
+          const ws = {};
+          for (let j = 0; j < visCols.length; j++) {
+            ws[XLSX.utils.encode_cell({ r: 0, c: j })] = { v: sh.headers[visCols[j]], t: "s" };
+          }
+          for (let r = 0; r < sh.rows.length; r++) {
+            const row = sh.rows[r];
+            for (let j = 0; j < visCols.length; j++) {
+              const c = visCols[j];
+              const rawVal = row[c];
+              if (rawVal === "" || rawVal === null || rawVal === undefined) continue;
+              const num = parseCellFloat(rawVal);
+              const isStationCol = c === sh.colMap.station || c === sh.colMap.road;
+              if (!isStationCol && !Number.isNaN(num)) {
+                ws[XLSX.utils.encode_cell({ r: r + 1, c: j })] = { v: num, t: "n", z: "0.000" };
+              } else {
+                ws[XLSX.utils.encode_cell({ r: r + 1, c: j })] = { v: String(rawVal), t: "s" };
+              }
+            }
+          }
+          ws["!ref"] = XLSX.utils.encode_range({
+            s: { r: 0, c: 0 },
+            e: { r: sh.rows.length, c: Math.max(0, visCols.length - 1) }
+          });
+          ws["!cols"] = visCols.map(() => ({ wch: 14 }));
+          const safeSheetName = sh.name.slice(0, 31) || `Sheet${s + 1}`;
+          XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
+        }
+
+        const base = excDb.fileName.replace(/\.[^/.]+$/, "").trim() || "excavation";
+        XLSX.writeFile(wb, `${base}_filled.xlsx`);
+      }
+
+      function loadSystemExcManifest() {
+        // 本機 file:// 模式下跳過 fetch，避免跨域或紅字錯誤
+        if (window.location.protocol === "file:") {
+          return Promise.resolve([]);
+        }
+        return fetch(SYSTEM_EXC_DIR + "manifest.json", { cache: "no-cache" })
+          .then(res => (res.ok ? res.json() : null))
+          .then(data => {
+            if (!data) return [];
+            const arr = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : []);
+            return arr.filter(x => typeof x === "string" && x.trim() !== "").map(x => x.trim());
+          })
+          .catch(() => []);
+      }
+
+      function loadExcDbFromLocalStorage() {
+        Promise.all([ExcStorage.getAll(), loadSystemExcManifest()]).then(function ([list, manifestFiles]) {
+          excFiles = Array.isArray(list) ? list : [];
+
+          // 若新儲存區為空，自動遷移舊版單檔資料 (twd97_excavation_sheet_v2)
+          if (excFiles.length === 0) {
+            try {
+              const legacyRaw = localStorage.getItem(EXC_LEGACY_KEY);
+              if (legacyRaw) {
+                const legacy = JSON.parse(legacyRaw);
+                if (legacy && Array.isArray(legacy.sheets) && legacy.sheets.length > 0) {
+                  const migrated = {
+                    id: "exc_" + Date.now(),
+                    source: "local",
+                    fileName: legacy.fileName || "excavation.xlsx",
+                    savedAt: legacy.savedAt || "",
+                    sheets: legacy.sheets
+                  };
+                  excFiles.push(migrated);
+                  ExcStorage.put(migrated);
+                  localStorage.removeItem(EXC_LEGACY_KEY);
+                }
+              }
+            } catch (_) {}
+          }
+
+          // 標記已存本機檔案來源
+          for (let f = 0; f < excFiles.length; f++) {
+            if (!excFiles[f].source) excFiles[f].source = "local";
+          }
+
+          // 合併系統內建檔案清單（manifest.json + SYSTEM_EXC_FILES）
+          const sysNames = Array.from(new Set([...SYSTEM_EXC_FILES, ...manifestFiles]));
+          for (let i = 0; i < sysNames.length; i++) {
+            const fname = sysNames[i];
+            const sysId = "sys_" + fname;
+            const existing = excFiles.find(f => f.id === sysId || f.fileName === fname);
+            if (existing) {
+              // 若本機已有編輯存檔，保留編輯內容並標記為系統內建
+              existing.source = "system";
+              existing.url = SYSTEM_EXC_DIR + encodeURIComponent(fname);
+            } else {
+              excFiles.push({
+                id: sysId,
+                source: "system",
+                fileName: fname,
+                url: SYSTEM_EXC_DIR + encodeURIComponent(fname),
+                savedAt: "",
+                loaded: false,
+                sheets: []
+              });
+            }
+          }
+
+          if (excFiles.length === 0) {
+            renderExcStatus();
+            renderExcFileList();
+            return;
+          }
+
+          // 排序：系統內建置頂或依時間新到舊
+          excFiles.sort((a, b) => {
+            if (a.source === "system" && b.source !== "system") return -1;
+            if (a.source !== "system" && b.source === "system") return 1;
+            return String(b.savedAt || "").localeCompare(String(a.savedAt || ""));
+          });
+
+          for (let f = 0; f < excFiles.length; f++) {
+            const shs = excFiles[f].sheets || [];
+            for (let i = 0; i < shs.length; i++) {
+              ensureExcWorkingCols(shs[i]);
+              recalcAllExcRows(shs[i], false);
+            }
+          }
+
+          let savedActiveId = null;
+          try { savedActiveId = localStorage.getItem(EXC_ACTIVE_KEY); } catch (_) {}
+          const found = excFiles.find(f => f.id === savedActiveId) || excFiles[0];
+          if (found.source === "system" && (!found.sheets || found.sheets.length === 0)) {
+            renderExcFileList();
+            switchExcFile(found.id);
+          } else {
+            excActiveFileId = found.id;
+            excDb = found;
+            renderExcStatus();
+            renderExcFileList();
+            populateExcSheets();
+          }
+        });
+      }
+
+      function parseSingleExcFile(file, timeStr) {
+        return new Promise(function (resolve) {
+          const isCsv = /\.csv$/i.test(file.name);
+          if (!isCsv && typeof XLSX === "undefined") {
+            showErrorKey("errNoXlsx");
+            resolve(null);
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            try {
+              const sheetsOut = [];
+              if (isCsv) {
+                const txt = String(e.target.result || "").replace(/^\uFEFF/, "");
+                const rows2D = txt.split(/\r?\n/).map(line => line.split(",").map(s => s.trim().replace(/^"|"$/g, "")));
+                const sh = buildInteractiveSheet(file.name.replace(/\.csv$/i, ""), rows2D);
+                if (sh) sheetsOut.push(sh);
+              } else {
+                const data = new Uint8Array(e.target.result);
+                const wb = XLSX.read(data, { type: "array" });
+                for (let i = 0; i < wb.SheetNames.length; i++) {
+                  const sName = wb.SheetNames[i];
+                  const ws = wb.Sheets[sName];
+                  const rows2D = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" });
+                  const sh = buildInteractiveSheet(sName, rows2D);
+                  if (sh) sheetsOut.push(sh);
+                }
+              }
+              if (sheetsOut.length === 0) { resolve(null); return; }
+              resolve({ fileName: file.name, savedAt: timeStr, sheets: sheetsOut });
+            } catch (_) {
+              resolve(null);
+            }
+          };
+          reader.onerror = function () { resolve(null); };
+          if (isCsv) reader.readAsText(file, "UTF-8");
+          else reader.readAsArrayBuffer(file);
+        });
+      }
+
+      function handleExcFiles(fileList) {
+        if (!fileList || fileList.length === 0) return;
+        const now = new Date();
+        const timeStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+        // 切換/新增前先保存目前檔案
+        saveActiveExcNow();
+
+        const arr = Array.from(fileList);
+        Promise.all(arr.map(f => parseSingleExcFile(f, timeStr))).then(function (results) {
+          const valid = results.filter(Boolean);
+          if (valid.length === 0) {
+            excFileStatus.textContent = t().excErrNoData;
+            return;
+          }
+
+          let lastAddedId = null;
+          const saveJobs = [];
+          for (let i = 0; i < valid.length; i++) {
+            const item = valid[i];
+            const existingIdx = excFiles.findIndex(f => f.fileName === item.fileName);
+            let fileObj;
+            if (existingIdx >= 0) {
+              fileObj = { id: excFiles[existingIdx].id, source: excFiles[existingIdx].source || "local", url: excFiles[existingIdx].url, fileName: item.fileName, savedAt: item.savedAt, sheets: item.sheets };
+              excFiles.splice(existingIdx, 1);
+            } else {
+              fileObj = { id: `exc_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`, source: "local", fileName: item.fileName, savedAt: item.savedAt, sheets: item.sheets };
+            }
+            excFiles.unshift(fileObj);
+            lastAddedId = fileObj.id;
+            saveJobs.push(ExcStorage.put(fileObj));
+          }
+
+          Promise.all(saveJobs).then(function () {
+            if (lastAddedId) switchExcFile(lastAddedId);
+          });
+        });
+      }
+
+      excTileBtn.addEventListener("click", function () {
+        excTileWrap.style.display = "none";
+        excCardExpanded.classList.add("expanded");
+        excTileBtn.setAttribute("aria-expanded", "true");
+      });
+
+      btnExcCollapse.addEventListener("click", function () {
+        excCardExpanded.classList.remove("expanded");
+        excTileWrap.style.display = "flex";
+        excTileBtn.setAttribute("aria-expanded", "false");
+      });
+
+      btnPickExcFile.addEventListener("click", function () {
+        excFileInput.click();
+      });
+
+      excFileInput.addEventListener("change", function () {
+        if (this.files && this.files.length > 0) {
+          handleExcFiles(this.files);
+          this.value = "";
+        }
+      });
+
+      btnExportExcXlsx.addEventListener("click", exportExcExcel);
+
+      btnClearExcData.addEventListener("click", function () {
+        ExcStorage.clearAll().then(function () {
+          excFiles = [];
+          excActiveFileId = null;
+          excDb = null;
+          excSelectedRowIdx = -1;
+          try {
+            localStorage.removeItem(EXC_ACTIVE_KEY);
+            localStorage.removeItem(EXC_LEGACY_KEY);
+            localStorage.removeItem(EXC_FALLBACK_KEY);
+          } catch (_) {}
+          excRodInput.value = "";
+          excRefInput.value = "";
+          excFileSearchInput.value = "";
+          renderExcStatus();
+          renderExcFileList();
+          populateExcSheets();
+          // 重新載入系統內建檔案清單（保留 GitHub Pages 內建檔）
+          loadExcDbFromLocalStorage();
+        });
+      });
+
+      excFileSearchInput.addEventListener("input", renderExcFileList);
+
+      excFileList.addEventListener("click", function (e) {
+        const delBtn = e.target.closest("button[data-del-id]");
+        if (delBtn) {
+          e.stopPropagation();
+          deleteExcFile(delBtn.dataset.delId);
+          return;
+        }
+        const item = e.target.closest(".exc-file-item[data-file-id]");
+        if (item) {
+          const fid = item.dataset.fileId;
+          if (fid && fid !== excActiveFileId) {
+            switchExcFile(fid);
+          }
+        }
+      });
+
+      excSheetSelect.addEventListener("change", function () {
+        excSelectedRowIdx = 0;
+        recalcAllExcRows(getActiveExcSheet(), false);
+        renderExcTable();
+        renderExcActiveBar();
+      });
+
+      excSearchInput.addEventListener("input", renderExcTable);
+
+      // 點擊表格列選取並連動上方快速輸入列
+      excTableBody.addEventListener("click", function (e) {
+        const tr = e.target.closest("tr[data-row-idx]");
+        if (!tr) return;
+        const rIdx = parseInt(tr.dataset.rowIdx, 10);
+        if (!Number.isNaN(rIdx)) selectExcRow(rIdx);
+      });
+
+      // 直接在表格格子內輸入數字即時計算並存檔（若修改參考高程則同步重算全部列）
+      excTableBody.addEventListener("input", function (e) {
+        const inp = e.target.closest("input.exc-cell-input");
+        if (!inp) return;
+        const sheet = getActiveExcSheet();
+        if (!sheet) return;
+        const rIdx = parseInt(inp.dataset.rowIdx, 10);
+        const cIdx = parseInt(inp.dataset.colIdx, 10);
+        if (Number.isNaN(rIdx) || Number.isNaN(cIdx)) return;
+
+        sheet.rows[rIdx][cIdx] = inp.value;
+        if (cIdx === sheet.colMap.refElev) {
+          recalcAllExcRows(sheet, true);
+        } else {
+          recalcExcRow(sheet, rIdx);
+          updateExcRowDom(sheet, rIdx);
+        }
+        if (excSelectedRowIdx !== rIdx) selectExcRow(rIdx);
+        else renderExcActiveBar();
+        scheduleSaveExcDb();
+      });
+
+      // 上方手機快速輸入列雙向連動表格
+      excRodInput.addEventListener("input", function () {
+        const sheet = getActiveExcSheet();
+        if (!sheet || excSelectedRowIdx < 0 || sheet.colMap.rod === -1) return;
+        sheet.rows[excSelectedRowIdx][sheet.colMap.rod] = excRodInput.value;
+        recalcExcRow(sheet, excSelectedRowIdx);
+        updateExcRowDom(sheet, excSelectedRowIdx);
+        renderExcActiveBar();
+        scheduleSaveExcDb();
+      });
+
+      excRefInput.addEventListener("input", function () {
+        const sheet = getActiveExcSheet();
+        if (!sheet || excSelectedRowIdx < 0 || sheet.colMap.refElev === -1) return;
+        sheet.rows[excSelectedRowIdx][sheet.colMap.refElev] = excRefInput.value;
+        recalcAllExcRows(sheet, true);
+        renderExcActiveBar();
+        scheduleSaveExcDb();
+      });
+
+      // 套用 尺高 與 參考高程 至目前工作表全部列並立即重算全表（如 Excel 向下填滿公式）
+      btnExcApplyAllRef.addEventListener("click", function () {
+        const sheet = getActiveExcSheet();
+        if (!sheet) return;
+        const rodVal = excRodInput.value.trim();
+        const refVal = excRefInput.value.trim();
+        if (!rodVal && !refVal) return;
+
+        for (let r = 0; r < sheet.rows.length; r++) {
+          if (rodVal && sheet.colMap.rod !== -1) {
+            sheet.rows[r][sheet.colMap.rod] = rodVal;
+          }
+          if (refVal && sheet.colMap.refElev !== -1) {
+            sheet.rows[r][sheet.colMap.refElev] = refVal;
+          }
+        }
+        recalcAllExcRows(sheet, true);
+        renderExcActiveBar();
+        scheduleSaveExcDb();
+      });
+
+      // 頁面載入時自動恢復本機已儲存的開挖資料表
+      loadExcDbFromLocalStorage();
+
       /* =====================================================================
        * 7B. DXF 圖面解析與 TWD97 TM2 -> WGS84 轉換（純前端，支援離線）
        *     支援圖元：POINT, LINE, LWPOLYLINE, POLYLINE, ARC, CIRCLE, TEXT, MTEXT
@@ -3020,6 +5853,7 @@
 
         renderDxfBanner();
         updateStats();
+        computeVolumeSummary(true);
         renderTable();
       }
 
