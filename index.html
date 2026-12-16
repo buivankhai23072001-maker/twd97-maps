@@ -1292,6 +1292,89 @@
     .exc-file-item-del:hover {
       background: #fee2e2;
     }
+    /* Permanent System Document Library (檔案庫 / Tài liệu) */
+    .exc-lib-panel {
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(240, 249, 255, 0.94);
+      border: 1.5px solid #bae6fd;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .exc-lib-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .exc-lib-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0369a1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .exc-lib-search {
+      flex: 1 1 170px;
+      max-width: 260px;
+      border: 1px solid #7dd3fc;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+    .exc-lib-search:focus {
+      border-color: #0284c7;
+    }
+    .exc-lib-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .exc-lib-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+    }
+    .exc-lib-name {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-word;
+      flex: 1;
+      min-width: 0;
+    }
+    .btn-lib-load {
+      background: #0284c7;
+      color: #ffffff;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .btn-lib-load:hover {
+      background: #0369a1;
+    }
+    .exc-clear-note {
+      width: 100%;
+      font-size: 0.75rem;
+      color: #9a3412;
+      opacity: 0.88;
+      margin-top: -2px;
+    }
     .exc-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -1526,13 +1609,19 @@
         align-items: stretch;
         gap: 6px;
       }
-      .exc-file-search {
+      .exc-file-search,
+      .exc-lib-search {
         flex: none;
         max-width: 100%;
         width: 100%;
         height: 40px;
         font-size: 16px;
         padding: 6px 10px;
+      }
+      .exc-lib-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
       }
       .exc-file-item {
         padding: 8px 9px;
@@ -1970,6 +2059,248 @@
         width: 100%;
       }
     }
+    /* =====================================================================
+     * iPhone-style App Launcher Grid & Sticky Quick-Switch Nav Bar
+     * ===================================================================== */
+    .launcher-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 8px 0 6px;
+    }
+
+    .launcher-view.hidden {
+      display: none;
+    }
+
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .launcher-tile {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 20px 14px 16px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 9px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .launcher-tile:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.28);
+    }
+
+    .launcher-tile:active {
+      transform: scale(0.97);
+    }
+
+    .launcher-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.95rem;
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+    }
+
+    .launcher-icon.ic-quick {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    }
+
+    .launcher-icon.ic-batch {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    }
+
+    .launcher-icon.ic-volume {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    }
+
+    .launcher-icon.ic-exc {
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    }
+
+    .launcher-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .launcher-sub {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    .launcher-badge {
+      display: none;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fff7ed;
+      color: #b45309;
+      border: 1px solid #fdba74;
+    }
+
+    .launcher-badge.vol {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #6ee7b7;
+    }
+
+    .launcher-badge.visible {
+      display: inline-block;
+    }
+
+    /* Sticky Top Navigation Bar (Shown inside an App View) */
+    .app-nav-bar {
+      display: none;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 7px 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .app-nav-bar.visible {
+      display: flex;
+    }
+
+    .btn-back-home {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-back-home:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .app-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .app-nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .app-nav-tab:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .app-nav-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* App View Containers */
+    .app-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .app-view.active {
+      display: flex;
+    }
+
+    /* Inside their own App Views, Volume & Excavation cards are always expanded */
+    #viewVolume .vol-card,
+    #viewExcavation .exc-card {
+      display: block;
+    }
+
+    @media (max-width: 767px) {
+      .launcher-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .launcher-tile {
+        padding: 16px 10px 14px;
+        border-radius: 18px;
+        gap: 7px;
+      }
+      .launcher-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 15px;
+        font-size: 1.7rem;
+      }
+      .launcher-title {
+        font-size: 0.92rem;
+      }
+      .launcher-sub {
+        font-size: 0.72rem;
+      }
+      .app-nav-bar {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      .app-nav-tabs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+      .app-nav-tab {
+        padding: 6px 4px;
+        font-size: 0.72rem;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1998,7 +2329,50 @@
       </header>
     </div>
 
-    <!-- Quick Single-Point Field Lookup -->
+    <!-- Home Screen: iPhone-style App Launcher Grid -->
+    <div id="appLauncherView" class="launcher-view">
+      <div class="launcher-grid">
+        <button type="button" class="launcher-tile" data-open-app="quick">
+          <div class="launcher-icon ic-quick">⚡</div>
+          <div id="txtApp1Title" class="launcher-title">單點速查</div>
+          <div id="txtApp1Sub" class="launcher-sub">貼上 LINE 座標秒開 Google 地圖與導航</div>
+        </button>
+
+        <button type="button" class="launcher-tile" data-open-app="batch">
+          <div class="launcher-icon ic-batch">🗺️</div>
+          <div id="txtApp2Title" class="launcher-title">座標轉換</div>
+          <div id="txtApp2Sub" class="launcher-sub">匯入 TXT / CSV / DXF 轉 KML・Excel・AutoCAD</div>
+        </button>
+
+        <button type="button" class="launcher-tile" data-open-app="volume">
+          <div class="launcher-icon ic-volume">📐</div>
+          <div id="txtApp3Title" class="launcher-title">土方體積</div>
+          <div id="txtApp3Sub" class="launcher-sub">Delaunay TIN 體積計算與 Excel 報表</div>
+          <span id="launcherVolBadge" class="launcher-badge vol"></span>
+        </button>
+
+        <button type="button" class="launcher-tile" data-open-app="excavation">
+          <div class="launcher-icon ic-exc">⛏️</div>
+          <div id="txtApp4Title" class="launcher-title">開挖資料</div>
+          <div id="txtApp4Sub" class="launcher-sub">現場填尺高・自動計算全表開挖深度</div>
+          <span id="launcherExcBadge" class="launcher-badge"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Navigation Bar (Shown inside any App View) -->
+    <nav id="appNavBar" class="app-nav-bar" aria-label="App navigation">
+      <button type="button" id="btnBackHome" class="btn-back-home">← 主畫面</button>
+      <div class="app-nav-tabs" id="appNavTabs">
+        <button type="button" class="app-nav-tab" data-nav-app="quick" id="navTabQuick">⚡ 單點速查</button>
+        <button type="button" class="app-nav-tab" data-nav-app="batch" id="navTabBatch">🗺️ 座標轉換</button>
+        <button type="button" class="app-nav-tab" data-nav-app="volume" id="navTabVolume">📐 土方體積</button>
+        <button type="button" class="app-nav-tab" data-nav-app="excavation" id="navTabExc">⛏️ 開挖資料</button>
+      </div>
+    </nav>
+
+    <!-- App 1 View: Quick Single-Point Field Lookup -->
+    <div id="viewQuick" class="app-view">
     <section class="card quick-card">
       <div class="card-title">
         <span class="step-badge-quick">⚡</span>
@@ -2058,7 +2432,10 @@
         </div>
       </div>
     </section>
+    </div>
 
+    <!-- App 2 View: Batch Coordinate Conversion (Step 1 + Step 2) -->
+    <div id="viewBatch" class="app-view">
     <!-- Step 1: Input -->
     <section class="card">
       <div class="card-title">
@@ -2213,38 +2590,16 @@
         </a>
       </div>
     </section>
-
-    <!-- Compact App Tiles Dock (Step 3 Volume + Step 4 Excavation) -->
-    <div id="appTilesRow" class="app-tiles-row">
-      <div id="volTileWrap" class="vol-tile-wrap">
-        <button type="button" id="volTileBtn" class="vol-tile" aria-expanded="false" aria-controls="volCardExpanded">
-          <div class="vol-tile-top">
-            <div class="vol-tile-icon">
-              <span class="step-num step-num-vol">3</span>
-              <span class="vol-m3-badge">m³</span>
-            </div>
-            <span id="txtVolExpand" class="vol-tile-expand">展開 ▾</span>
-          </div>
-          <div id="txtVolTileTitle" class="vol-tile-title">土方 / 砂石堆體積計算 (m³)</div>
-          <div id="volTileSummary" class="vol-tile-summary muted">點擊展開計算體積與匯出報表</div>
-        </button>
-      </div>
-
-      <div id="excTileWrap" class="vol-tile-wrap">
-        <button type="button" id="excTileBtn" class="vol-tile exc-tile" aria-expanded="false" aria-controls="excCardExpanded">
-          <div class="vol-tile-top">
-            <div class="vol-tile-icon">
-              <span class="step-num step-num-exc">4</span>
-              <span class="vol-m3-badge exc-badge">⛏️ 開挖</span>
-            </div>
-            <span id="txtExcExpand" class="vol-tile-expand exc-tile-expand">展開 ▾</span>
-          </div>
-          <div id="txtExcTileTitle" class="vol-tile-title">開挖資料查詢與存檔</div>
-          <div id="excTileSummary" class="vol-tile-summary exc-tile-summary muted">尚未儲存開挖表（點擊匯入）</div>
-        </button>
-      </div>
     </div>
 
+    <!-- Hidden legacy tile refs (replaced by Home Launcher Grid above) -->
+    <div id="appTilesRow" class="app-tiles-row" style="display:none !important;">
+      <div id="volTileWrap" class="vol-tile-wrap"><button type="button" id="volTileBtn"><span id="txtVolExpand"></span><span id="txtVolTileTitle"></span><span id="volTileSummary"></span></button></div>
+      <div id="excTileWrap" class="vol-tile-wrap"><button type="button" id="excTileBtn"><span id="txtExcExpand"></span><span id="txtExcTileTitle"></span><span id="excTileSummary"></span></button></div>
+    </div>
+
+    <!-- App 3 View: Volume Calculator -->
+    <div id="viewVolume" class="app-view">
     <section id="volCardExpanded" class="card vol-card">
       <div class="vol-card-header">
         <div class="card-title">
@@ -2308,8 +2663,10 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- Step 4: Interactive Excel Spreadsheet for Field Excavation -->
+    <!-- App 4 View: Interactive Excel Spreadsheet for Field Excavation -->
+    <div id="viewExcavation" class="app-view">
     <section id="excCardExpanded" class="card exc-card">
       <div class="vol-card-header">
         <div class="card-title">
@@ -2324,12 +2681,23 @@
         <div class="paste-actions">
           <button type="button" class="btn btn-scr" id="btnPickExcFile">📂 新增開挖 Excel（可多選）</button>
           <button type="button" class="btn btn-success" id="btnExportExcXlsx" disabled>📥 下載已填寫 Excel (.xlsx)</button>
-          <button type="button" class="btn btn-ghost" id="btnClearExcData" disabled>🗑️ 清除全部檔案</button>
+          <button type="button" class="btn btn-ghost" id="btnClearExcData" disabled>🧹 清除畫面清單</button>
           <input type="file" id="excFileInput" accept=".xlsx,.xls,.csv,text/csv" multiple hidden />
         </div>
+        <div id="txtExcClearNote" class="exc-clear-note">※「清除畫面清單」僅清理目前工作畫面與暫存，不會刪除下方「檔案庫」內的系統原始檔案。</div>
       </div>
 
-      <!-- Multi-file Saved Library & Quick Search -->
+      <!-- Permanent System Document Library (檔案庫 / Tài liệu) -->
+      <div id="excLibPanel" class="exc-lib-panel">
+        <div class="exc-lib-head">
+          <span id="txtExcLibTitle" class="exc-lib-title">📚 檔案庫（系統內建資料，隨時可重新載入）</span>
+          <input type="text" id="excLibSearchInput" class="exc-lib-search" autocomplete="off"
+            placeholder="🔍 搜尋檔案庫..." />
+        </div>
+        <div id="excLibList" class="exc-lib-list"></div>
+      </div>
+
+      <!-- Multi-file Workspace Saved List & Quick Search -->
       <div id="excFilesPanel" class="exc-files-panel">
         <div class="exc-files-head">
           <span id="excFilesCount" class="exc-files-count">已存檔案：0 個</span>
@@ -2395,6 +2763,7 @@
         </table>
       </div>
     </section>
+    </div>
 
     <div id="txtFooter" class="footer-note">
       轉換演算法：Krüger / Karney 橫麥卡托反算（GRS80，k₀ = 0.9999，橫坐標偏移 FE = 250000 m）— 與 PROJ / pyproj EPSG:3826 → EPSG:4326 一致。全程於瀏覽器本機端運算，不需上傳資料。
@@ -2464,8 +2833,14 @@
           excFileSavedStatus: (name, sheets, rows, time) => `✓ 目前開啟：${name}（${sheets} 工作表／${rows} 列，儲存：${time}）`,
           btnPickExcFile: "📂 新增開挖 Excel（可多選）",
           btnExportExcXlsx: "📥 下載已填寫 Excel (.xlsx)",
-          btnClearExcData: "🗑️ 清除全部檔案",
-          excFilesCount: n => `已存檔案清單：共 ${n} 個檔案`,
+          btnClearExcData: "🧹 清除畫面清單",
+          excClearNote: "※「清除畫面清單」僅清理目前工作畫面與暫存，不會刪除下方「檔案庫」內的系統原始檔案。",
+          excLibTitle: n => `📚 檔案庫（系統內建 ${n} 檔，隨時可重新載入）`,
+          excLibSearchPlaceholder: "🔍 搜尋檔案庫...",
+          btnLibLoad: "📥 載入到畫面",
+          excLibEmpty: "目前系統檔案庫尚無預設檔案（可將 Excel 放入 data_excavation/ 並更新 manifest.json）。",
+          excLibNoMatch: "檔案庫中找不到符合檔名的資料。",
+          excFilesCount: n => `目前畫面工作清單：共 ${n} 個檔案`,
           excFileSearchPlaceholder: "🔍 搜尋已存檔名...",
           excFileMeta: (sheets, rows) => `${sheets} 工作表・${rows} 列`,
           excFileRange: (r) => `里程 ${r}`,
@@ -2493,6 +2868,19 @@
           excErrRead: "無法讀取開挖檔案，請確認為標準 .xlsx 或 .csv 格式。",
           excErrNoData: "此檔案中沒有可讀取的資料列。",
           btnOpenMyMaps: "🗺️ 開啟 Google My Maps",
+          app1Title: "單點速查",
+          app1Sub: "貼上 LINE 座標秒開 Google 地圖與導航",
+          app2Title: "座標轉換",
+          app2Sub: "匯入 TXT / CSV / DXF 轉 KML・Excel・AutoCAD",
+          app3Title: "土方體積",
+          app3Sub: "Delaunay TIN 體積計算與 Excel 報表",
+          app4Title: "開挖資料",
+          app4Sub: "現場填尺高・自動計算全表開挖深度",
+          btnBackHome: "← 主畫面",
+          navTabQuick: "⚡ 單點速查",
+          navTabBatch: "🗺️ 座標轉換",
+          navTabVolume: "📐 土方體積",
+          navTabExc: "⛏️ 開挖資料",
           myMapsGuideHtml: "<strong>匯入 Google My Maps 步驟：</strong>① 點擊右側按鈕開啟 Google My Maps → ② 建立新地圖（或開啟現有地圖）→ ③ 在左側圖層點擊「<strong>匯入</strong>」，直接拖曳剛剛下載的 <strong>.kml</strong>（推薦，完整保留點、線、弧與文字）或 <strong>.xlsx / .csv</strong> 檔案即可顯示。",
           errReadDxf: "無法讀取 DXF 檔案，請確認為標準 ASCII 格式之 .dxf 圖面檔。",
           errEmptyDxf: "此 DXF 檔案中未找到支援的圖元（POINT、LINE、LWPOLYLINE、POLYLINE、ARC、CIRCLE、TEXT/MTEXT），請確認檔案是否為 ASCII DXF 且圖元位於模型空間。",
@@ -2604,8 +2992,14 @@
           excFileSavedStatus: (name, sheets, rows, time) => `✓ Đang mở: ${name} (${sheets} sheet / ${rows} dòng, lưu: ${time})`,
           btnPickExcFile: "📂 Thêm Excel đào (chọn nhiều file)",
           btnExportExcXlsx: "📥 Tải Excel đã nhập (.xlsx)",
-          btnClearExcData: "🗑️ Xóa tất cả file",
-          excFilesCount: n => `Danh sách đã lưu: ${n} file`,
+          btnClearExcData: "🧹 Xóa màn hình",
+          excClearNote: "※ \"Xóa màn hình\" chỉ dọn vùng làm việc hiện tại và bộ nhớ tạm, không xóa file gốc trong mục \"Tài liệu\".",
+          excLibTitle: n => `📚 Tài liệu (Kho hệ thống: ${n} file — nạp lại bất cứ lúc nào)`,
+          excLibSearchPlaceholder: "🔍 Tìm trong kho tài liệu...",
+          btnLibLoad: "📥 Nạp vào màn hình",
+          excLibEmpty: "Kho tài liệu hệ thống chưa có file mặc định (có thể thêm file vào data_excavation/manifest.json).",
+          excLibNoMatch: "Không tìm thấy file nào khớp trong kho tài liệu.",
+          excFilesCount: n => `Danh sách đang làm việc: ${n} file`,
           excFileSearchPlaceholder: "🔍 Tìm nhanh theo tên file đã lưu...",
           excFileMeta: (sheets, rows) => `${sheets} sheet・${rows} dòng`,
           excFileRange: (r) => `Lý trình ${r}`,
@@ -2633,6 +3027,19 @@
           excErrRead: "Không thể đọc file bảng đào. Hãy kiểm tra đúng định dạng .xlsx hoặc .csv.",
           excErrNoData: "Không tìm thấy dòng dữ liệu nào trong file.",
           btnOpenMyMaps: "🗺️ Mở Google My Maps",
+          app1Title: "Tra nhanh 1 điểm",
+          app1Sub: "Dán tin nhắn LINE mở Google Maps & dẫn đường",
+          app2Title: "Đổi tọa độ & Maps",
+          app2Sub: "Nhập TXT / CSV / DXF → KML・Excel・AutoCAD",
+          app3Title: "Tính khối lượng m³",
+          app3Sub: "Lưới tam giác Delaunay TIN & Báo cáo Excel",
+          app4Title: "Bảng tính đào",
+          app4Sub: "Nhập chiều cao mia・Tự tính độ sâu đào",
+          btnBackHome: "← Màn hình chính",
+          navTabQuick: "⚡ 1 điểm",
+          navTabBatch: "🗺️ Tọa độ",
+          navTabVolume: "📐 Khối lượng",
+          navTabExc: "⛏️ Đào cống",
           myMapsGuideHtml: "<strong>Cách nhập vào Google My Maps:</strong> ① Bấm nút bên cạnh để mở Google My Maps → ② Tạo bản đồ mới (hoặc mở bản đồ sẵn có) → ③ Ở lớp bản đồ bên trái bấm <strong>Nhập (Import)</strong> và kéo thả file <strong>.kml</strong> vừa tải (khuyên dùng — giữ đủ điểm, đường, cung tròn và chữ) hoặc file <strong>.xlsx / .csv</strong>.",
           errReadDxf: "Không thể đọc file DXF. Vui lòng kiểm tra file đúng định dạng ASCII .dxf.",
           errEmptyDxf: "Không tìm thấy đối tượng hỗ trợ (POINT, LINE, LWPOLYLINE, POLYLINE, ARC, CIRCLE, TEXT/MTEXT) trong file DXF này. Hãy kiểm tra file là ASCII DXF và đối tượng nằm trong Model Space.",
@@ -2867,6 +3274,9 @@
       const excFilesCount = document.getElementById("excFilesCount");
       const excFileSearchInput = document.getElementById("excFileSearchInput");
       const excFileList = document.getElementById("excFileList");
+      const excLibPanel = document.getElementById("excLibPanel");
+      const excLibSearchInput = document.getElementById("excLibSearchInput");
+      const excLibList = document.getElementById("excLibList");
       const excSheetSelect = document.getElementById("excSheetSelect");
       const excSearchInput = document.getElementById("excSearchInput");
       const excActiveBar = document.getElementById("excActiveBar");
@@ -2881,7 +3291,8 @@
       const excTableHead = document.getElementById("excTableHead");
       const excTableBody = document.getElementById("excTableBody");
 
-      let excFiles = [];       // Array of { id, fileName, savedAt, sheets }
+      let excSystemLibrary = []; // Permanent catalog from data_excavation/manifest.json + SYSTEM_EXC_FILES
+      let excFiles = [];       // Active workspace files saved in IndexedDB
       let excActiveFileId = null;
       let excDb = null;        // Reference to currently active file in excFiles
       let excSelectedRowIdx = -1;
@@ -2992,6 +3403,8 @@
         btnPickExcFile.textContent = dict.btnPickExcFile;
         btnExportExcXlsx.textContent = dict.btnExportExcXlsx;
         btnClearExcData.textContent = dict.btnClearExcData;
+        document.getElementById("txtExcClearNote").textContent = dict.excClearNote;
+        excLibSearchInput.placeholder = dict.excLibSearchPlaceholder;
         excFileSearchInput.placeholder = dict.excFileSearchPlaceholder;
         excSearchInput.placeholder = dict.excSearchPlaceholder;
         document.getElementById("txtExcRodLbl").textContent = dict.excRodLbl;
@@ -2999,10 +3412,25 @@
         btnExcApplyAllRef.textContent = dict.btnExcApplyAllRef;
         document.getElementById("txtExcTargetLbl").textContent = dict.excTargetLbl;
         renderExcStatus();
+        renderExcLibrary();
         renderExcFileList();
         renderExcActiveBar();
         if (!excDb) renderExcTable();
         document.getElementById("btnOpenMyMaps").textContent = dict.btnOpenMyMaps;
+        // App Launcher & Sticky Nav i18n
+        document.getElementById("txtApp1Title").textContent = dict.app1Title;
+        document.getElementById("txtApp1Sub").textContent = dict.app1Sub;
+        document.getElementById("txtApp2Title").textContent = dict.app2Title;
+        document.getElementById("txtApp2Sub").textContent = dict.app2Sub;
+        document.getElementById("txtApp3Title").textContent = dict.app3Title;
+        document.getElementById("txtApp3Sub").textContent = dict.app3Sub;
+        document.getElementById("txtApp4Title").textContent = dict.app4Title;
+        document.getElementById("txtApp4Sub").textContent = dict.app4Sub;
+        document.getElementById("btnBackHome").textContent = dict.btnBackHome;
+        document.getElementById("navTabQuick").textContent = dict.navTabQuick;
+        document.getElementById("navTabBatch").textContent = dict.navTabBatch;
+        document.getElementById("navTabVolume").textContent = dict.navTabVolume;
+        document.getElementById("navTabExc").textContent = dict.navTabExc;
         document.getElementById("txtMyMapsGuide").innerHTML = dict.myMapsGuideHtml;
         searchInput.placeholder = dict.searchPlaceholder;
         document.getElementById("txtTableHint").textContent = dict.tableHint;
@@ -3233,12 +3661,22 @@
       }
 
       function renderVolTileSummary() {
+        const volBadge = document.getElementById("launcherVolBadge");
         if (volResult && Number.isFinite(volResult.totalVolume)) {
-          volTileSummary.textContent = `${volResult.totalVolume.toFixed(3)} m³`;
+          const vText = `${volResult.totalVolume.toFixed(3)} m³`;
+          volTileSummary.textContent = vText;
           volTileSummary.classList.remove("muted");
+          if (volBadge) {
+            volBadge.textContent = vText;
+            volBadge.classList.add("visible");
+          }
         } else {
           volTileSummary.textContent = t().volTileIdle;
           volTileSummary.classList.add("muted");
+          if (volBadge) {
+            volBadge.textContent = "";
+            volBadge.classList.remove("visible");
+          }
         }
       }
 
@@ -4740,12 +5178,17 @@
 
       function renderExcStatus() {
         const dict = t();
+        const excBadge = document.getElementById("launcherExcBadge");
         if (!excFiles || excFiles.length === 0 || !excDb) {
           excFileStatus.textContent = dict.excFileEmpty;
           excTileSummary.textContent = dict.excTileIdle;
           excTileSummary.classList.add("muted");
           btnClearExcData.disabled = true;
           btnExportExcXlsx.disabled = true;
+          if (excBadge) {
+            excBadge.textContent = "";
+            excBadge.classList.remove("visible");
+          }
           return;
         }
         const totalRows = getExcTotalRows(excDb);
@@ -4754,6 +5197,11 @@
         excTileSummary.classList.remove("muted");
         btnClearExcData.disabled = false;
         btnExportExcXlsx.disabled = false;
+        if (excBadge) {
+          excBadge.textContent = `📄 ${excDb.fileName}`;
+          excBadge.title = excDb.fileName;
+          excBadge.classList.add("visible");
+        }
       }
 
       // 系統內建開挖檔案設定（亦可直接放於同目錄 data_excavation/manifest.json）
@@ -4761,6 +5209,68 @@
       const SYSTEM_EXC_FILES = [
         // 範例："A11_排水開挖.xlsx", "RD01_開挖.csv"
       ];
+
+      function renderExcLibrary() {
+        const dict = t();
+        document.getElementById("txtExcLibTitle").textContent = dict.excLibTitle(excSystemLibrary.length);
+
+        if (excSystemLibrary.length === 0) {
+          excLibList.innerHTML = `<div style="font-size:0.78rem;color:#64748b;padding:4px 2px;">${escapeHtml(dict.excLibEmpty)}</div>`;
+          return;
+        }
+
+        const kw = excLibSearchInput.value.trim().toLowerCase();
+        const filtered = kw
+          ? excSystemLibrary.filter(item => item.fileName.toLowerCase().includes(kw))
+          : excSystemLibrary;
+
+        if (filtered.length === 0) {
+          excLibList.innerHTML = `<div style="font-size:0.78rem;color:#64748b;padding:4px 2px;">${escapeHtml(dict.excLibNoMatch)}</div>`;
+          return;
+        }
+
+        const html = [];
+        for (let i = 0; i < filtered.length; i++) {
+          const item = filtered[i];
+          html.push(
+            `<div class="exc-lib-item">` +
+              `<span class="exc-lib-name">📄 ${escapeHtml(item.fileName)} <span class="exc-src-badge sys">${escapeHtml(dict.excBadgeSys)}</span></span>` +
+              `<button type="button" class="btn btn-lib-load" data-lib-file="${escapeHtml(item.fileName)}">${escapeHtml(dict.btnLibLoad)}</button>` +
+            `</div>`
+          );
+        }
+        excLibList.innerHTML = html.join("");
+      }
+
+      function loadSystemFileIntoWorkspace(fileName) {
+        const libItem = excSystemLibrary.find(x => x.fileName === fileName);
+        if (!libItem) return Promise.resolve();
+
+        // 若已在目前畫面清單中且已有資料，直接切換開啟；否則重新從系統檔案庫載入
+        const existing = excFiles.find(f => f.fileName === fileName && Array.isArray(f.sheets) && f.sheets.length > 0);
+        if (existing) {
+          return switchExcFile(existing.id);
+        }
+
+        const now = new Date();
+        const timeStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        const freshObj = {
+          id: "sys_" + fileName,
+          source: "system",
+          fileName: fileName,
+          url: libItem.url,
+          savedAt: timeStr,
+          sheets: []
+        };
+
+        return fetchAndParseSystemExcFile(freshObj).then(ok => {
+          if (!ok) return;
+          excFiles = excFiles.filter(f => f.id !== freshObj.id && f.fileName !== fileName);
+          excFiles.unshift(freshObj);
+          ExcStorage.put(freshObj);
+          switchExcFile(freshObj.id);
+        });
+      }
 
       function renderExcFileList() {
         const dict = t();
@@ -4808,9 +5318,8 @@
           } else {
             metaHtml = `<span>${escapeHtml(dict.excFileSysUnloaded)}</span>`;
           }
-          const delBtnHtml = isSys
-            ? ""
-            : `<button type="button" class="exc-file-item-del" data-del-id="${escapeHtml(f.id)}" title="${escapeHtml(dict.excFileDelTitle)}">✕</button>`;
+          // 任何檔案都可從「目前畫面工作清單」移除（系統原始檔永遠保留於上方檔案庫）
+          const delBtnHtml = `<button type="button" class="exc-file-item-del" data-del-id="${escapeHtml(f.id)}" title="${escapeHtml(dict.excFileDelTitle)}">✕</button>`;
 
           html.push(
             `<div class="exc-file-item${isAct ? " active" : ""}" data-file-id="${escapeHtml(f.id)}">` +
@@ -5191,6 +5700,15 @@
 
       function loadExcDbFromLocalStorage() {
         Promise.all([ExcStorage.getAll(), loadSystemExcManifest()]).then(function ([list, manifestFiles]) {
+          // 1. 獨立建立「檔案庫 (系統原始檔清單)」，絕不受「清除畫面清單」影響
+          const sysNames = Array.from(new Set([...SYSTEM_EXC_FILES, ...manifestFiles]));
+          excSystemLibrary = sysNames.map(fname => ({
+            fileName: fname,
+            url: SYSTEM_EXC_DIR + encodeURIComponent(fname)
+          }));
+          renderExcLibrary();
+
+          // 2. 讀取目前工作畫面清單 (IndexedDB)
           excFiles = Array.isArray(list) ? list : [];
 
           // 若新儲存區為空，自動遷移舊版單檔資料 (twd97_excavation_sheet_v2)
@@ -5215,48 +5733,8 @@
             } catch (_) {}
           }
 
-          // 標記已存本機檔案來源
           for (let f = 0; f < excFiles.length; f++) {
             if (!excFiles[f].source) excFiles[f].source = "local";
-          }
-
-          // 合併系統內建檔案清單（manifest.json + SYSTEM_EXC_FILES）
-          const sysNames = Array.from(new Set([...SYSTEM_EXC_FILES, ...manifestFiles]));
-          for (let i = 0; i < sysNames.length; i++) {
-            const fname = sysNames[i];
-            const sysId = "sys_" + fname;
-            const existing = excFiles.find(f => f.id === sysId || f.fileName === fname);
-            if (existing) {
-              // 若本機已有編輯存檔，保留編輯內容並標記為系統內建
-              existing.source = "system";
-              existing.url = SYSTEM_EXC_DIR + encodeURIComponent(fname);
-            } else {
-              excFiles.push({
-                id: sysId,
-                source: "system",
-                fileName: fname,
-                url: SYSTEM_EXC_DIR + encodeURIComponent(fname),
-                savedAt: "",
-                loaded: false,
-                sheets: []
-              });
-            }
-          }
-
-          if (excFiles.length === 0) {
-            renderExcStatus();
-            renderExcFileList();
-            return;
-          }
-
-          // 排序：系統內建置頂或依時間新到舊
-          excFiles.sort((a, b) => {
-            if (a.source === "system" && b.source !== "system") return -1;
-            if (a.source !== "system" && b.source === "system") return 1;
-            return String(b.savedAt || "").localeCompare(String(a.savedAt || ""));
-          });
-
-          for (let f = 0; f < excFiles.length; f++) {
             const shs = excFiles[f].sheets || [];
             for (let i = 0; i < shs.length; i++) {
               ensureExcWorkingCols(shs[i]);
@@ -5264,19 +5742,25 @@
             }
           }
 
-          let savedActiveId = null;
-          try { savedActiveId = localStorage.getItem(EXC_ACTIVE_KEY); } catch (_) {}
-          const found = excFiles.find(f => f.id === savedActiveId) || excFiles[0];
-          if (found.source === "system" && (!found.sheets || found.sheets.length === 0)) {
-            renderExcFileList();
-            switchExcFile(found.id);
-          } else {
-            excActiveFileId = found.id;
-            excDb = found;
+          if (excFiles.length === 0) {
+            excActiveFileId = null;
+            excDb = null;
             renderExcStatus();
             renderExcFileList();
             populateExcSheets();
+            return;
           }
+
+          excFiles.sort((a, b) => String(b.savedAt || "").localeCompare(String(a.savedAt || "")));
+
+          let savedActiveId = null;
+          try { savedActiveId = localStorage.getItem(EXC_ACTIVE_KEY); } catch (_) {}
+          const found = excFiles.find(f => f.id === savedActiveId) || excFiles[0];
+          excActiveFileId = found.id;
+          excDb = found;
+          renderExcStatus();
+          renderExcFileList();
+          populateExcSheets();
         });
       }
 
@@ -5384,6 +5868,7 @@
 
       btnExportExcXlsx.addEventListener("click", exportExcExcel);
 
+      // 「清除畫面清單」僅清理目前工作畫面與本機暫存，完全保留「檔案庫」內的系統檔案
       btnClearExcData.addEventListener("click", function () {
         ExcStorage.clearAll().then(function () {
           excFiles = [];
@@ -5399,11 +5884,18 @@
           excRefInput.value = "";
           excFileSearchInput.value = "";
           renderExcStatus();
+          renderExcLibrary();
           renderExcFileList();
           populateExcSheets();
-          // 重新載入系統內建檔案清單（保留 GitHub Pages 內建檔）
-          loadExcDbFromLocalStorage();
         });
+      });
+
+      excLibSearchInput.addEventListener("input", renderExcLibrary);
+
+      excLibList.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-lib-file]");
+        if (!btn) return;
+        loadSystemFileIntoWorkspace(btn.dataset.libFile);
       });
 
       excFileSearchInput.addEventListener("input", renderExcFileList);
@@ -6223,6 +6715,55 @@
           onCopied();
         }
       });
+
+      /* =====================================================================
+       * 9. App Launcher 畫面切換控制（主畫面網格 <-> 各獨立功能頁面）
+       * ===================================================================== */
+      const appLauncherView = document.getElementById("appLauncherView");
+      const appNavBar = document.getElementById("appNavBar");
+      const btnBackHome = document.getElementById("btnBackHome");
+      const appViewsMap = {
+        quick: document.getElementById("viewQuick"),
+        batch: document.getElementById("viewBatch"),
+        volume: document.getElementById("viewVolume"),
+        excavation: document.getElementById("viewExcavation")
+      };
+
+      function openAppView(appId) {
+        const isHome = !appId || !appViewsMap[appId];
+        appLauncherView.classList.toggle("hidden", !isHome);
+        appNavBar.classList.toggle("visible", !isHome);
+
+        Object.keys(appViewsMap).forEach(key => {
+          appViewsMap[key].classList.toggle("active", key === appId);
+        });
+
+        document.querySelectorAll(".app-nav-tab").forEach(tab => {
+          tab.classList.toggle("active", tab.dataset.navApp === appId);
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      appLauncherView.addEventListener("click", function (e) {
+        const tile = e.target.closest(".launcher-tile[data-open-app]");
+        if (!tile) return;
+        openAppView(tile.dataset.openApp);
+      });
+
+      btnBackHome.addEventListener("click", function () {
+        openAppView(null);
+      });
+
+      document.getElementById("appNavTabs").addEventListener("click", function (e) {
+        const tab = e.target.closest(".app-nav-tab[data-nav-app]");
+        if (!tab) return;
+        openAppView(tab.dataset.navApp);
+      });
+
+      // 讓功能 3 與功能 4 右上角「收合」按鈕也直接返回主畫面
+      btnVolCollapse.addEventListener("click", function () { openAppView(null); });
+      btnExcCollapse.addEventListener("click", function () { openAppView(null); });
     })();
   </script>
 </body>
